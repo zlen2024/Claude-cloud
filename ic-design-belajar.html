@@ -9,11 +9,11 @@
 :root{
   --bg:#0f1720;--card:#17212d;--card2:#1e2b3a;--ink:#e8eef5;--mut:#9fb0c3;--line:#2b3b4e;
   --acc:#2dd4bf;--acc2:#38bdf8;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--hi:#f472b6;
-  --code:#0b1118;--r:14px;
+  --code:#0b1118;--r:14px;--onacc:#04201c;
 }
 @media (prefers-color-scheme:light){
   :root{--bg:#f3f6fa;--card:#ffffff;--card2:#eef3f8;--ink:#15202b;--mut:#51606f;--line:#d3dce6;
-  --acc:#0d9488;--acc2:#0369a1;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--hi:#be185d;--code:#0f1a26}
+  --acc:#0f766e;--acc2:#0369a1;--onacc:#ffffff;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--hi:#be185d;--code:#0f1a26}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -25,15 +25,15 @@ header#top .t{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hid
 header#top .p{font-size:12px;color:var(--mut)}
 #bar{position:fixed;left:0;top:0;height:3px;background:var(--acc);width:0;z-index:30;transition:width .3s}
 main{max-width:760px;margin:0 auto;padding:14px 14px 30px}
-nav#bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);
+nav#bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;background:var(--card);border-top:1px solid var(--line);
   display:flex;gap:8px;padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:20}
-nav#bottom button{flex:1}
+nav#bottom button{flex:1;white-space:nowrap;padding-left:8px;padding-right:8px}nav#bottom #home{flex:0 0 56px}
 button,.btn{font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;
   padding:11px 14px;min-height:46px;cursor:pointer;touch-action:manipulation}
 button:active{transform:scale(.97)}
-button.pri{background:var(--acc);color:#04201c;border-color:transparent;font-weight:700}
-button.on{background:var(--acc);color:#04201c;border-color:transparent;font-weight:700}
-button.sm{min-height:38px;padding:6px 11px;font-size:14px}
+button.pri{background:var(--acc);color:var(--onacc);border-color:transparent;font-weight:700}
+button.on{background:var(--acc);color:var(--onacc);border-color:transparent;font-weight:700}
+button.sm{min-height:44px;padding:6px 11px;font-size:14px}
 button:disabled{opacity:.4}
 h1{font-size:26px;line-height:1.2;margin:6px 0 8px}
 h2{font-size:20px;margin:26px 0 8px;display:flex;gap:8px;align-items:center}
@@ -44,7 +44,7 @@ a{color:var(--acc2)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:12px 0}
 .card.lab{border-color:var(--acc);background:linear-gradient(180deg,var(--card),var(--card2))}
 .tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
-  color:#04201c;background:var(--acc);border-radius:99px;padding:2px 9px;margin-bottom:6px}
+  color:var(--onacc);background:var(--acc);border-radius:99px;padding:2px 9px;margin-bottom:6px}
 .tag.q{background:var(--warn)}.tag.n{background:var(--acc2)}.tag.w{background:var(--hi)}
 .callout{border-left:4px solid var(--acc2);background:var(--card2);border-radius:8px;padding:10px 12px;margin:12px 0}
 .callout.sw{border-color:var(--hi)}
@@ -53,7 +53,7 @@ a{color:var(--acc2)}
 code,.code{font-family:ui-monospace,Menlo,Consolas,monospace}
 code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:.92em}
 pre.code{background:var(--code);color:#d7e3f1;border:1px solid var(--line);border-radius:12px;padding:12px;
-  overflow-x:auto;font-size:13.5px;line-height:1.5;margin:10px 0;white-space:pre}
+  font-size:13.5px;line-height:1.5;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 pre.code .hl{background:rgba(45,212,191,.28);display:inline-block;width:100%}
 pre.code .k{color:#7dd3fc}.cm{color:#7f93a8}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
@@ -63,8 +63,8 @@ pre.code .k{color:#7dd3fc}.cm{color:#7f93a8}
   align-items:center;justify-content:center;border:2px solid var(--line);background:var(--card2);color:var(--mut);cursor:pointer;
   user-select:none}
 .bit small{font:11px system-ui;color:var(--mut);margin-top:1px}
-.bit.on{background:var(--acc);color:#04201c;border-color:transparent}
-.bit.on small{color:#04201c}
+.bit.on{background:var(--acc);color:var(--onacc);border-color:transparent}
+.bit.on small{color:var(--onacc)}
 .bit.ro{cursor:default}
 .led{width:34px;height:34px;border-radius:50%;background:var(--card2);border:2px solid var(--line);display:inline-block;vertical-align:middle}
 .led.on{background:var(--ok);box-shadow:0 0 14px var(--ok);border-color:transparent}
@@ -99,8 +99,8 @@ label.l{display:block;font-size:13px;color:var(--mut);margin-top:6px}
 .chitem .tt b{display:block}
 .chitem .tt span{font-size:13px;color:var(--mut)}
 .ring{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
-.stepper{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
-.stepper button{flex:none;font-size:13px;min-height:40px}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:6px}
+.stepper button{font-size:14px}
 .pill{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:13px}
 .score{font:800 44px system-ui;color:var(--acc)}
 .key{display:inline-block;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;font-size:.9em}
@@ -109,6 +109,12 @@ details{background:var(--card2);border-radius:10px;padding:8px 12px;margin:8px 0
 summary{cursor:pointer;font-weight:600}
 .fade{animation:fd .25s}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.zoom{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);overflow:auto;-webkit-overflow-scrolling:touch}
+.zoom img{width:max(100%,900px);display:block;background:#fff}
+.zoom .zx{position:fixed;top:10px;right:10px;background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:700}
+img.slide{cursor:zoom-in}
+button:focus-visible,input:focus-visible,summary:focus-visible,img:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 
 </style>
 </head>
@@ -137,7 +143,7 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 function svg(w, hgt, inner) {
   const s = document.createElementNS(SVGNS, 'svg');
   s.setAttribute('viewBox', `0 0 ${w} ${hgt}`);
-  s.setAttribute('role', 'img');
+  s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Rajah litar');
   s.innerHTML = inner;
   return s;
 }
@@ -162,8 +168,12 @@ function code(src, hl) {
   });
   return h('pre', { class: 'code', html: lines.join('\n') });
 }
+function zoom(src, alt) {
+  const o = h('div', { class: 'zoom', role: 'dialog', 'aria-label': 'Imej diperbesar', onclick: () => o.remove() }, h('img', { src, alt }), h('div', { class: 'zx' }, '✕ Tutup'));
+  document.body.append(o);
+}
 function figure(key, cap) {
-  return h('figure', {}, h('img', { class: 'slide', src: IMG[key], alt: cap, loading: 'lazy' }), h('figcaption', {}, '📎 Dari nota asal: ' + cap));
+  return h('figure', {}, h('img', { class: 'slide', src: IMG[key], alt: cap, loading: 'lazy', tabindex: 0, onclick: () => zoom(IMG[key], cap), onkeydown: e => { if (e.key === 'Enter') zoom(IMG[key], cap); } }), h('figcaption', {}, '📎 Dari nota asal: ' + cap + ' (ketuk untuk besarkan)'));
 }
 const ms = (cb, ms) => { const id = setInterval(cb, ms); return id; };
 const alive = e => e.isConnected;
@@ -177,38 +187,35 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 /* ---- quiz ---- */
 const QUIZ_REG = {}; // chapter -> [ids] (also persisted in S.qc)
 let curChapter = 0;
-function quiz(id, q, opts, ans, why) {
-  (QUIZ_REG[curChapter] = QUIZ_REG[curChapter] || []).includes(id) || QUIZ_REG[curChapter].push(id);
-  S.qc = S.qc || {}; S.qc[curChapter] = QUIZ_REG[curChapter].slice();
+function quiz(id, q, opts, ans, why, hint) {
+  regTask(id);
   const box = h('div', { class: 'card' });
-  const out = h('div');
-  box.append(h('span', { class: 'tag q' }, 'Latihan'), h('div', { html: '<b>' + q + '</b>' }), out);
-  const btns = opts.map((o, i) => h('button', {
-    class: 'opt', html: o, onclick: () => pick(i)
-  }));
-  out.append(...btns);
-  const fb = h('div');
-  out.append(fb);
-  function pick(i) {
-    const ok = i === ans;
-    btns.forEach((b, j) => { b.disabled = true; b.classList.toggle('right', j === ans); if (j === i && !ok) b.classList.add('wrong'); });
+  const order = opts.map((o, i) => [o, i]).sort(() => Math.random() - .5);
+  let wrong = 0;
+  const fb = h('div', { 'aria-live': 'polite' });
+  const btns = order.map(([o, i], k) => h('button', { class: 'opt', html: o, onclick: () => pick(k) }));
+  const done = S.q[id] && S.q[id].ok;
+  box.append(h('span', { class: 'tag q' }, done ? 'Latihan ✓' : 'Latihan'), h('div', { html: '<b>' + q + '</b>' }), ...btns, fb);
+  function pick(k) {
+    const ok = order[k][1] === ans;
     fb.innerHTML = '';
-    fb.append(h('div', { class: 'exp fade' },
-      h('div', { class: 'res ' + (ok ? 'ok' : 'bad') }, ok ? '✅ Betul!' : '❌ Belum tepat'),
-      h('div', { html: why })));
-    if (!ok) fb.append(h('button', { class: 'sm', onclick: reset }, '↻ Cuba lagi'));
-    if (!(S.q[id] && S.q[id].ok)) S.q[id] = { ok, tries: ((S.q[id] || {}).tries || 0) + 1 };
-    if (ok) S.q[id].ok = true;
-    save(); refreshProgress();
+    if (ok) {
+      btns.forEach((b, j) => { b.disabled = true; if (order[j][1] === ans) b.classList.add('right'); });
+      fb.append(h('div', { class: 'exp fade' }, h('div', { class: 'res ok' }, wrong ? '✅ Betul (selepas cuba lagi)' : '✅ Betul!'), h('div', { html: why })));
+      if (!(S.q[id] && S.q[id].ok)) { S.q[id] = { ok: true, first: wrong === 0 }; save(); refreshProgress(); box.querySelector('.tag').textContent = 'Latihan ✓'; }
+    } else {
+      wrong++; btns[k].disabled = true; btns[k].classList.add('wrong');
+      const left = btns.filter(b => !b.disabled).length;
+      fb.append(h('div', { class: 'exp fade' }, h('div', { class: 'res bad' }, '❌ Belum tepat. Pilihan itu dikeluarkan; cuba lagi.'),
+        h('div', { html: '💡 ' + (hint || 'Baca semula bahagian di atas atau cuba makmal berkaitan, kemudian pilih semula.') })));
+      if (left === 1) btns.find(b => !b.disabled).click();
+    }
   }
-  function reset() { btns.forEach(b => { b.disabled = false; b.classList.remove('right', 'wrong'); }); fb.innerHTML = ''; }
-  if (S.q[id] && S.q[id].ok) { /* show done state quietly */ box.querySelector('.tag').textContent = 'Latihan ✓'; }
   return box;
 }
-
 /* ---- waveform canvas ---- */
 function waveCanvas(height = 150) {
-  const c = h('canvas', { class: 'wave' });
+  const c = h('canvas', { class: 'wave', role: 'img', 'aria-label': 'Rajah gelombang' });
   c.style.height = height + 'px';
   return c;
 }
@@ -218,7 +225,7 @@ function drawWave(c, sigs, steps, opt = {}) {
   c.width = W * dpr; c.height = Hh * dpr;
   const g = c.getContext('2d'); g.scale(dpr, dpr);
   g.clearRect(0, 0, W, Hh);
-  const lm = 44, rm = 8, tm = 8, bm = opt.axis ? 18 : 6;
+  const lm = 54, rm = 8, tm = 8, bm = opt.axis ? 18 : 6;
   const lane = (Hh - tm - bm) / sigs.length;
   const dx = (W - lm - rm) / steps;
   g.font = '12px system-ui'; g.textBaseline = 'middle';
@@ -289,7 +296,7 @@ const app = () => $('#app');
 function chapterProgress(i) {
   const ids = (S.qc || {})[i];
   if (!ids || !ids.length) return S.visited[i] ? 1 : 0;
-  const d = ids.filter(id => S.q[id] && S.q[id].ok).length;
+  const d = ids.reduce((a, id) => a + (S.q[id] && S.q[id].ok ? (S.q[id].first ? 1 : 0.5) : 0), 0);
   return d / ids.length;
 }
 function refreshProgress() {
@@ -309,6 +316,7 @@ function go(i, scroll = true) {
   $('#prev').disabled = i <= 0; $('#next').disabled = i === -1 || i >= CH.length - 1;
   $('#prev').textContent = '◀ Sebelum'; $('#next').textContent = 'Seterusnya ▶';
   refreshProgress();
+  if (document.activeElement && document.activeElement.blur && !scroll === false) document.activeElement.blur();
   if (scroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   history.replaceState(null, '', '#' + (i === -1 ? 'home' : 'b' + i));
 }
@@ -399,25 +407,6 @@ function bitsLab() {
   tgt.textContent = target;
   const w = lab('Papan suis 8-bit. Tekan bit untuk ON/OFF.', row, out, h('div', { class: 'row' }, h('span', {}, '🎯 Capai nombor:'), tgt, chk, nw), msg);
   upd(); return w;
-}
-
-/* 2. adder */
-function adderLab() {
-  let a = 6, b = 5;
-  const sa = h('input', { type: 'range', min: 0, max: 15, value: a }), sb = h('input', { type: 'range', min: 0, max: 15, value: b });
-  const out = h('pre', { class: 'code', style: 'font-size:15px' });
-  const note = h('div', { class: 'callout' });
-  function upd() {
-    a = +sa.value; b = +sb.value;
-    const ab = bitstr(a, 4), bb = bitstr(b, 4);
-    let c = 0; const cs = [0], ss = [];
-    for (let i = 3; i >= 0; i--) { const x = +ab[i], y = +bb[i]; const s = x ^ y ^ c; const co = (x & y) | (c & (x ^ y)); ss[i] = s; cs[i] = co; c = co; }
-    const sum = a + b;
-    out.textContent = `carry:  ${cs[0]} ${cs[1]} ${cs[2]} ${cs[3]} 0\n    a:    ${ab.split('').join(' ')}   = ${a}\n    b:    ${bb.split('').join(' ')}   = ${b}\n        ---------\n  sum: ${cs[0]} ${ss.join(' ')}   = ${sum}`;
-    note.innerHTML = `Setiap lajur dikira oleh satu <b>full adder</b> (Bab 3). Carry keluar dari lajur kanan masuk ke lajur kiri, macam tambah di atas kertas. ${sum > 15 ? '<b>Hasil 5-bit</b>: carry paling kiri ialah bit ke-5. Kalau cuma ada 4 wayar output, bit ini <b>overflow</b> (hilang).' : ''}`;
-  }
-  sa.oninput = sb.oninput = upd; upd();
-  return lab('Tambah dua nombor 4-bit', h('label', { class: 'l' }, 'a'), sa, h('label', { class: 'l' }, 'b'), sb, out, note);
 }
 
 /* 3. gate playground */
@@ -530,31 +519,6 @@ function latchLab() {
     P('<span class="mut">Cabaran: tekan S=1, kemudian padam S (0). Q kekal 1 walaupun tiada input. Itu 1 bit memori.</span>'));
 }
 
-/* 8. latch vs flip-flop */
-function dffLab() {
-  let mode = 'ff', D = 0, EN = 0, Q = 0, RST = 0;
-  const hist = []; const N = 20;
-  const wv = waveCanvas(170);
-  const sel = h('div', { class: 'row' }, h('button', { class: 'sm', 'data-m': 'ff', onclick: () => { mode = 'ff'; reset(); } }, 'D Flip-Flop (edge)'), h('button', { class: 'sm', 'data-m': 'lat', onclick: () => { mode = 'lat'; reset(); } }, 'D Latch (level)'));
-  const bD = toggleBtn('D', () => D, v => { D = v; if (mode === 'lat' && EN) Q = D; push(); });
-  const bEN = toggleBtn('EN', () => EN, v => { EN = v; if (mode === 'lat' && EN) Q = D; push(); });
-  const clk = h('button', { class: 'pri', onclick: () => { if (RST) return; Q = D; push(1); push(0); } }, '⬆ Denyut CLK');
-  const bR = toggleBtn('RST', () => RST, v => { RST = v; if (RST) Q = 0; push(); });
-  const out = h('div', { class: 'row', style: 'justify-content:center' });
-  const msg = h('div', { class: 'callout' });
-  function push(c) { hist.push({ d: D, c: mode === 'ff' ? (c || 0) : EN, q: Q, r: RST }); while (hist.length > N) hist.shift(); draw(); }
-  function reset() { Q = 0; hist.length = 0; for (let k = 0; k < 4; k++) push(); draw(); }
-  function draw() {
-    sel.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
-    clk.style.display = mode === 'ff' ? '' : 'none'; bEN.style.display = mode === 'lat' ? '' : 'none'; bR.style.display = mode === 'ff' ? '' : 'none';
-    out.innerHTML = `${ledEl(Q).outerHTML}<span class="big">Q = ${Q}</span>`;
-    msg.innerHTML = mode === 'ff' ? '<b>Flip-flop</b> cuma ambil D pada <b>saat CLK naik (↑)</b>. Tukar D sesuka hati antara denyutan: Q <u>tak berubah</u>.' : '<b>Latch</b> “telus” bila EN=1: Q mengikut D sepanjang masa. Bila EN=0, Q <b>dikunci</b>.';
-    drawWave(wv, [{ name: 'D', data: hist.map(x => x.d), color: '#38bdf8' }, { name: mode === 'ff' ? 'CLK' : 'EN', data: hist.map(x => x.c), color: '#fbbf24' }, { name: 'Q', data: hist.map(x => x.q), color: '#4ade80' }], N);
-  }
-  reset(); onRelayout(wv, draw);
-  return lab('Latch lawan Flip-flop. Tukar D, tekan CLK, tengok bila Q berubah', sel, h('div', { class: 'row', style: 'justify-content:center' }, bD, bEN, bR, clk), out, wv, msg);
-}
-
 /* 9. counters */
 function counterLab() {
   const modes = {
@@ -588,113 +552,6 @@ function counterLab() {
   const bR = h('button', { onclick: rst }, '⟲ Reset');
   rst(); onRelayout(wv, draw);
   return lab('Makmal Counter. Pilih jenis, tekan CLK, baca corak', sel, leds, h('div', { class: 'row' }, bT, bA, bR), wv, info);
-}
-
-/* 10. shift register */
-function shiftLab() {
-  let q = [0, 0, 0, 0], din = 1, dir = 'R', lfsr = false; const log = [];
-  const cells = h('div', { class: 'row', style: 'justify-content:center' }), info = h('div', { class: 'callout' }), lg = h('div', { class: 'mut', style: 'font-family:monospace;font-size:13px' });
-  const bIn = toggleBtn('masuk', () => din, v => { din = v; draw(); });
-  const dirB = h('button', { class: 'sm', onclick: () => { dir = dir === 'R' ? 'L' : 'R'; draw(); } });
-  const lf = h('button', { class: 'sm', onclick: () => { lfsr = !lfsr; q = lfsr ? [1, 0, 0, 0] : [0, 0, 0, 0]; log.length = 0; draw(); } });
-  function step() {
-    const inb = lfsr ? q[3] ^ q[2] : din;
-    if (dir === 'R') q = [inb, q[0], q[1], q[2]]; else q = [q[1], q[2], q[3], inb];
-    log.push(q.slice().reverse().join('')); if (log.length > 16) log.shift(); draw();
-  }
-  function draw() {
-    dirB.textContent = lfsr ? 'Arah: kanan (LFSR)' : 'Arah: ' + (dir === 'R' ? 'Q0→Q3 (kanan) ▶' : '◀ Q3→Q0 (kiri)'); dirB.disabled = lfsr;
-    lf.textContent = lfsr ? 'LFSR: HIDUP' : 'LFSR: mati'; lf.classList.toggle('on', lfsr);
-    bIn.style.display = lfsr ? 'none' : '';
-    cells.innerHTML = ''; q.forEach((v, i) => cells.append(h('div', { class: 'bit ro' + (v ? ' on' : '') }, String(v), h('small', {}, 'FF' + i))));
-    info.innerHTML = lfsr ? 'Bit baru = Q3 <b>XOR</b> Q2. Bermula 0001, ia melalui <b>15 keadaan</b> berbeza sebelum ulang (kitaran maksimum). Ini asas penjana nombor pseudo-rawak dalam cip!' : `Setiap denyutan CLK, <b>semua bit bergerak 1 langkah</b> dan bit baru (${din}) masuk di hujung. Bergerak ${dir === 'R' ? 'ke kanan (Q0→Q3)' : 'ke kiri (Q3→Q0)'}.`;
-    lg.textContent = 'Q3Q2Q1Q0: ' + (log.length ? log.join(' → ') : '(belum ada denyutan)');
-  }
-  draw();
-  return lab('Shift register 4-bit', h('div', { class: 'row' }, dirB, lf), h('div', { class: 'row', style: 'justify-content:center' }, bIn, h('button', { class: 'pri', onclick: step }, '⬆ CLK'), h('button', { onclick: () => { q = lfsr ? [1, 0, 0, 0] : [0, 0, 0, 0]; log.length = 0; draw(); } }, 'Reset')), cells, info, lg);
-}
-
-/* 11. FSM sequence detector */
-function fsmLab() {
-  let type = 'mealy', s = 0; const seq = []; let hits = 0;
-  const T = {
-    mealy: { names: ['S0', 'S1', 'S2'], t: [[[0, 0], [1, 0]], [[2, 0], [1, 0]], [[0, 0], [1, 1]]], desc: 'Mealy: output bergantung pada <b>state + input semasa</b>. Dikesan serta-merta (S2 + input 1 → output 1).' },
-    moore: { names: ['S0', 'S1', 'S2', 'S3 ✔'], t: [[[0], [1]], [[2], [1]], [[0], [3]], [[2], [1]]], desc: 'Moore: output bergantung pada <b>state sahaja</b>. Perlu state tambahan S3 (output=1). Output hanya naik <b>selepas</b> tepi clock bila state sudah jadi S3, jadi <b>satu cycle lewat</b> berbanding Mealy yang menjawab dalam cycle bit terakhir itu juga. Tanda ✔* = output naik selepas denyutan ini.' }
-  };
-  const row = h('div', { class: 'row', style: 'justify-content:center' }), tb = h('div', { class: 'tblwrap' }), info = h('div', { class: 'callout' }), log = h('div', { style: 'font-family:monospace;word-break:break-all' });
-  const sel = h('div', { class: 'row' }, h('button', { class: 'sm', 'data-t': 'mealy', onclick: () => { type = 'mealy'; rst(); } }, 'Mealy'), h('button', { class: 'sm', 'data-t': 'moore', onclick: () => { type = 'moore'; rst(); } }, 'Moore'));
-  function feed(b) {
-    const m = T[type]; const tr = m.t[s][b]; s = tr[0]; let o = type === 'mealy' ? tr[1] : (s === 3 ? 1 : 0);
-    seq.push(b + (o ? (type === 'mealy' ? '✔' : '✔*') : '')); if (o) hits++; last = { from: null }; draw();
-  }
-  let last = {};
-  function rst() { s = 0; seq.length = 0; hits = 0; draw(); }
-  function draw() {
-    sel.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === type));
-    const m = T[type]; row.innerHTML = '';
-    m.names.forEach((n, i) => row.append(h('div', { class: 'bit ro' + (i === s ? ' on' : ''), style: 'width:64px' }, n.split(' ')[0], h('small', {}, i === s ? 'sekarang' : ''))));
-    let r = `<table><tr><th>State</th><th>input 0</th><th>input 1</th></tr>`;
-    m.names.forEach((n, i) => { const f = b => `${m.names[m.t[i][b][0]].split(' ')[0]}${type === 'mealy' ? ' / out ' + m.t[i][b][1] : ''}`; r += `<tr class="${i === s ? 'cur' : ''}"><td>${n}${type === 'moore' ? ' (out ' + (i === 3 ? 1 : 0) + ')' : ''}</td><td>${f(0)}</td><td>${f(1)}</td></tr>`; });
-    tb.innerHTML = r + '</table>';
-    info.innerHTML = m.desc; log.textContent = 'Input: ' + (seq.join(' ') || '–') + `   | Dikesan “101”: ${hits}×`;
-  }
-  rst();
-  return lab('FSM pengesan jujukan “101”. Masukkan bit satu-satu', P('<span class="mut">Setiap tekan = satu denyutan CLK dengan bit itu di input. Cuba taip 1, 0, 1 dan 1, 0, 1, 0, 1 (bertindih).</span>'), sel, row, h('div', { class: 'row', style: 'justify-content:center' }, h('button', { class: 'pri', onclick: () => feed(0) }, 'Input 0'), h('button', { class: 'pri', onclick: () => feed(1) }, 'Input 1'), h('button', { onclick: rst }, 'Reset')), tb, log, info);
-}
-
-/* 12. MOS switch */
-function mosLab() {
-  let type = 'N', vg = 0; const VDD = 1.8; let vth = 0.5;
-  const sl = h('input', { type: 'range', min: 0, max: VDD, step: 0.05, value: 0 }), sv = h('input', { type: 'range', min: 0.2, max: 0.9, step: 0.05, value: vth });
-  const box = h('div', { class: 'svgbox' }), info = h('div', { class: 'callout' });
-  const sel = h('div', { class: 'row' }, h('button', { class: 'sm', 'data-t': 'N', onclick: () => { type = 'N'; draw(); } }, 'NMOS'), h('button', { class: 'sm', 'data-t': 'P', onclick: () => { type = 'P'; draw(); } }, 'PMOS'));
-  const q = h('div', { class: 'row' }, h('button', { class: 'sm', onclick: () => { sl.value = 0; draw(); } }, 'Gate = 0 V'), h('button', { class: 'sm', onclick: () => { sl.value = VDD; draw(); } }, 'Gate = 1.8 V'));
-  function draw() {
-    vg = +sl.value; vth = +sv.value;
-    sel.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === type));
-    const on = type === 'N' ? vg > vth : (VDD - vg) > vth;
-    const top = type === 'N' ? 'Drain' : 'Source (ke VDD)', bot = type === 'N' ? 'Source (ke GND)' : 'Drain';
-    const col = on ? '#4ade80' : '#f87171';
-    box.innerHTML = ''; box.append(svg(260, 190, `<style>.w{stroke:#9fb0c3;stroke-width:3;fill:none}</style>
-      <line x1="150" y1="20" x2="150" y2="70" class="w"/><line x1="150" y1="120" x2="150" y2="170" class="w"/>
-      <line x1="150" y1="70" x2="150" y2="${on ? 120 : 92}" stroke="${col}" stroke-width="5"/>
-      ${on ? '' : '<line x1="150" y1="92" x2="132" y2="112" stroke="#f87171" stroke-width="4"/>'}
-      <line x1="100" y1="70" x2="100" y2="120" class="w"/><line x1="40" y1="95" x2="100" y2="95" class="w"/>
-      ${type === 'P' ? '<circle cx="93" cy="95" r="6" fill="#0b1118" stroke="#9fb0c3" stroke-width="3"/>' : ''}
-      <text x="160" y="28" font-size="12">${top}</text><text x="160" y="168" font-size="12">${bot}</text>
-      <text x="6" y="88" font-size="12">Gate ${vg.toFixed(2)} V</text>
-      <text x="168" y="100" font-size="24" font-weight="700" style="fill:${col}">${on ? 'ON' : 'OFF'}</text><text x="168" y="116" font-size="11" class="lblsvg">${on ? 'suis tertutup' : 'suis terbuka'}</text>`));
-    const lv = vg > VDD / 2 ? 1 : 0;
-    info.innerHTML = type === 'N' ? `<b>NMOS</b> ON bila Vgate lebih tinggi daripada Vth (${vth.toFixed(2)} V) → bila gate = <b>1</b>. Ia bagus menarik output ke <b>0 V (GND)</b>.<br>Sekarang gate = ${lv} → ${on ? 'ON' : 'OFF'}.`
-      : `<b>PMOS</b> songsang: ON bila gate <b>rendah</b> (beza VDD−Vgate melebihi |Vth|). Gelembung kecil pada gate = “aktif-0”. Ia bagus menarik output ke <b>VDD (1)</b>.<br>Sekarang gate = ${lv} → ${on ? 'ON' : 'OFF'}.`;
-  }
-  sl.oninput = sv.oninput = draw; draw();
-  return lab('MOSFET = suis dikawal voltan', sel, h('label', { class: 'l' }, 'Voltan gate (V)'), sl, q, h('label', { class: 'l' }, 'Voltan ambang Vth (V)'), sv, box, info);
-}
-
-/* 13. CMOS inverter VTC */
-function inverterLab() {
-  const VDD = 1.8, Vtn = 0.5, Vtp = 0.5; let vin = 0.3, ratio = 1;
-  const nm = (vgs, vds, k) => { const vov = vgs - Vtn; if (vov <= 0) return 0; return vds < vov ? k * (vov * vds - vds * vds / 2) : k * vov * vov / 2; };
-  const pm = (vsg, vsd, k) => { const vov = vsg - Vtp; if (vov <= 0) return 0; return vsd < vov ? k * (vov * vsd - vsd * vsd / 2) : k * vov * vov / 2; };
-  function solve(vi) { let lo = 0, hi = VDD; for (let i = 0; i < 40; i++) { const vo = (lo + hi) / 2; const f = nm(vi, vo, 1) - pm(VDD - vi, VDD - vo, ratio); if (f > 0) hi = vo; else lo = vo; } const vo = (lo + hi) / 2; return { vo, i: nm(vi, vo, 1) }; }
-  const sl = h('input', { type: 'range', min: 0, max: VDD, step: 0.01, value: vin }), sr = h('input', { type: 'range', min: 0.5, max: 3, step: 0.1, value: 1 });
-  const c1 = waveCanvas(210), c2 = waveCanvas(150), info = h('div', { class: 'callout' }), nums = h('div', { class: 'row', style: 'justify-content:center' });
-  function draw() {
-    vin = +sl.value; ratio = +sr.value;
-    const pts = [], ip = []; let imax = 0;
-    for (let v = 0; v <= VDD + 1e-9; v += 0.02) { const r = solve(v); pts.push([v, r.vo]); ip.push([v, r.i]); imax = Math.max(imax, r.i); }
-    ip.forEach(p => p[1] /= imax);
-    const r = solve(vin);
-    plotXY(c1, { xmin: 0, xmax: VDD, ymin: 0, ymax: VDD, xl: 'Vin (V)', yl: 'Vout (V)' }, [{ pts, color: '#2dd4bf' }, { pts: [[0, 0], [VDD, VDD]], color: 'rgba(159,176,195,.4)' }], [{ x: vin, y: r.vo, color: '#f472b6' }]);
-    plotXY(c2, { xmin: 0, xmax: VDD, ymin: 0, ymax: 1, xl: 'Vin (V)', yl: 'arus VDD→GND' }, [{ pts: ip, color: '#fbbf24' }], [{ x: vin, y: r.i / imax, color: '#f472b6' }]);
-    const nR = vin <= Vtn ? 'OFF (cut-off)' : (r.vo < vin - Vtn ? 'linear' : 'saturation'), pR = (VDD - vin) <= Vtp ? 'OFF (cut-off)' : ((VDD - r.vo) < (VDD - vin - Vtp) ? 'linear' : 'saturation');
-    nums.innerHTML = `<span class="pill">Vin ${vin.toFixed(2)} V</span><span class="pill">Vout ${r.vo.toFixed(2)} V</span><span class="pill">NMOS: ${nR}</span><span class="pill">PMOS: ${pR}</span>`;
-    const lvl = vin < 0.3 ? 'Vin rendah (0): PMOS ON, NMOS OFF → output ditarik ke VDD = 1. <b>Tiada arus</b> VDD→GND (hampir sifar).' : vin > VDD - 0.3 ? 'Vin tinggi (1): NMOS ON, PMOS OFF → output ditarik ke GND = 0. <b>Tiada arus</b> VDD→GND.' : '⚡ Vin di <b>tengah</b>: kedua-dua transistor sedikit ON serentak → ada arus terus VDD→GND (short-circuit current) dan output tengah-tengah. Ini cuma berlaku <b>sekejap semasa peralihan</b>.';
-    info.innerHTML = lvl;
-  }
-  sl.oninput = sr.oninput = draw; draw(); onRelayout(c1, draw);
-  return lab('CMOS inverter: seret Vin dari 0 ke 1.8 V', h('label', { class: 'l' }, 'Vin'), sl, nums, c1, info, c2, h('label', { class: 'l' }, 'Nisbah kekuatan PMOS : NMOS (ubah untuk lihat titik suis bergerak)'), sr);
 }
 
 /* 14. CMOS NAND/NOR switch network */
@@ -751,24 +608,6 @@ function rcLab() {
   draw(); onRelayout(cv, draw);
   return lab('Kenapa ada delay? Sebab output mesti mengecas kapasitor (parasitic capacitance)', h('label', { class: 'l' }, 'Rintangan transistor R (kΩ)'), sr, h('label', { class: 'l' }, 'Kapasitans beban C (fF)'), sc, pres, cv, info,
     P('<span class="mut">Nilai ialah contoh pembelajaran. Dalam Microwind awak boleh baca C sebenar di “Node properties” (nota Module 4: “Capacitance at A”).</span>'));
-}
-
-/* 16. Power */
-function powerLab() {
-  const sC = h('input', { type: 'range', min: 1, max: 100, value: 20 }), sF = h('input', { type: 'range', min: 10, max: 2000, step: 10, value: 500 }), sE = h('input', { type: 'range', min: 0.05, max: 1, step: 0.05, value: 0.5 });
-  const out = h('div'), vals = h('div', { class: 'mut' });
-  const nodes = [{ n: '180 nm (cmos018)', v: 1.8, c: 1 }, { n: '50 nm (cmos50n)', v: 1.0, c: 0.4 }];
-  function draw() {
-    const C = +sC.value, f = +sF.value, e = +sE.value;
-    vals.innerHTML = `Switching activity η = ${e} · C (di 180nm) = ${C} fF · f = ${f} MHz`;
-    let r = '<table><tr><th>Proses</th><th>VDD</th><th>C kesan</th><th>P = ½·η·C·V²·f</th></tr>';
-    const ps = nodes.map(x => { const c = C * x.c; const p = 0.5 * e * c * x.v * x.v * f * 1e-3; r += `<tr><td>${x.n}</td><td>${x.v} V</td><td>${c.toFixed(1)} fF</td><td><b>${p.toFixed(2)} µW</b></td></tr>`; return 0.5 * e * C * x.c * x.v * x.v * f * 1e-3; });
-    r += '</table>';
-    out.innerHTML = r + `<p>Tenaga satu peralihan (½·C·V²): 180nm = <b>${(0.5 * C * 3.24).toFixed(1)} fJ</b>, 50nm = <b>${(0.5 * C * nodes[1].c).toFixed(2)} fJ</b>. Kuasa jatuh <b>${(ps[0] / ps[1]).toFixed(1)}×</b> kerana V kuasa dua dan C lebih kecil.</p>`;
-  }
-  [sC, sF, sE].forEach(s => s.oninput = draw); draw();
-  return lab('Kalkulator kuasa dinamik: P = ½ · η · C · VDD² · f', h('label', { class: 'l' }, 'C jumlah pada 180 nm (fF)'), sC, h('label', { class: 'l' }, 'Frekuensi clock f (MHz)'), sF, h('label', { class: 'l' }, 'Switching activity η (0–1)'), sE, vals, out,
-    P('<span class="mut">Nilai VDD 1.8 V dan 1.0 V ialah nilai biasa untuk dua proses ini; faktor C 0.4× ialah andaian contoh. Untuk latihan sebenar, baca C dan VDD daripada Microwind.</span>'));
 }
 
 /* 17. blocking vs nonblocking */
@@ -856,6 +695,292 @@ function flowLab() {
   return lab('Aliran reka bentuk ASIC (klik setiap langkah)', st, box);
 }
 
+/* ===== WIDGETS v2 (replacements + practice tasks) ===== */
+const norm = s => String(s).toLowerCase().replace(/\s+/g, '').replace(/^0x/, '').replace(/^0b/, '');
+function fbBox() { return h('div', { 'aria-live': 'polite' }); }
+
+/* adder: aligned columns */
+function adderLab() {
+  let a = 6, b = 5;
+  const sa = h('input', { type: 'range', min: 0, max: 15, value: a, 'aria-label': 'nombor a' }), sb = h('input', { type: 'range', min: 0, max: 15, value: b, 'aria-label': 'nombor b' });
+  const out = h('pre', { class: 'code', style: 'font-size:15px' });
+  const note = h('div', { class: 'callout' });
+  const cell = v => String(v).padStart(3, ' ');
+  function upd() {
+    a = +sa.value; b = +sb.value;
+    const ab = bitstr(a, 4).split('').map(Number), bb = bitstr(b, 4).split('').map(Number);
+    const ss = [], cin = [0, 0, 0, 0, 0]; // cin[i] = carry masuk ke lajur i (lajur 0 = overflow, 1..4 = bit3..bit0)
+    let c = 0;
+    for (let i = 3; i >= 0; i--) { const x = ab[i], y = bb[i]; ss[i] = x ^ y ^ c; const co = (x & y) | (c & (x ^ y)); cin[i] = co; c = co; }
+    const sum = a + b, pre = s => s.padEnd(9, ' ');
+    out.textContent = pre('carry ') + cin.map(cell).join('') + '\n' + pre(`a = ${a}`) + cell(' ') + ab.map(cell).join('') + '\n' + pre(`b = ${b}`) + cell(' ') + bb.map(cell).join('') + '\n' + '-'.repeat(9 + 15) + '\n' + pre(`sum = ${sum}`) + [cin[0], ...ss].map(cell).join('');
+    note.innerHTML = `Setiap lajur dikira oleh satu <b>full adder</b> (Bab 3). Carry keluar dari lajur kanan masuk ke lajur kiri (baris “carry”), macam tambah di atas kertas. ${sum > 15 ? '<b>Hasil 5-bit</b>: lajur paling kiri ialah bit ke-5. Kalau cuma ada 4 wayar output, bit ini <b>overflow</b> (hilang).' : ''}`;
+    out.setAttribute('aria-label', `${a} tambah ${b} sama dengan ${sum}`);
+  }
+  sa.oninput = sb.oninput = upd; upd();
+  return lab('Tambah dua nombor 4-bit', h('label', { class: 'l' }, 'a'), sa, h('label', { class: 'l' }, 'b'), sb, out, note);
+}
+
+/* D latch / D flip-flop / T flip-flop */
+function dffLab() {
+  let mode = 'ff', D = 0, EN = 0, Q = 0, RST = 0;
+  const hist = []; const N = 20;
+  const wv = waveCanvas(170);
+  const sel = h('div', { class: 'row' }, [['ff', 'D Flip-Flop'], ['tff', 'T Flip-Flop'], ['lat', 'D Latch']].map(([k, t]) => h('button', { class: 'sm', 'data-m': k, onclick: () => { mode = k; reset(); } }, t)));
+  const bD = toggleBtn('D', () => D, v => { D = v; if (mode === 'lat' && EN) Q = D; push(); });
+  const bEN = toggleBtn('EN', () => EN, v => { EN = v; if (mode === 'lat' && EN) Q = D; push(); });
+  const clk = h('button', { class: 'pri', onclick: () => { if (RST) return; Q = mode === 'tff' ? Q ^ D : D; push(1); push(0); } }, '⬆ Denyut CLK');
+  const bR = toggleBtn('RST', () => RST, v => { RST = v; if (RST) Q = 0; push(); });
+  const out = h('div', { class: 'row', style: 'justify-content:center' });
+  const msg = h('div', { class: 'callout' });
+  function push(c) { hist.push({ d: D, c: mode === 'lat' ? EN : (c || 0), q: Q }); while (hist.length > N) hist.shift(); draw(); }
+  function reset() { Q = 0; hist.length = 0; for (let k = 0; k < 4; k++) push(); draw(); }
+  function draw() {
+    sel.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+    clk.style.display = mode !== 'lat' ? '' : 'none'; bEN.style.display = mode === 'lat' ? '' : 'none'; bR.style.display = mode !== 'lat' ? '' : 'none';
+    bD.querySelector('small').textContent = mode === 'tff' ? 'T' : 'D';
+    out.innerHTML = `${ledEl(Q).outerHTML}<span class="big">Q = ${Q}</span>`;
+    msg.innerHTML = mode === 'ff' ? '<b>D flip-flop</b> cuma ambil D pada <b>saat CLK naik (↑)</b>. Tukar D antara denyutan: Q <u>tak berubah</u>.'
+      : mode === 'tff' ? '<b>T flip-flop</b>: bila T=1, Q <b>bertukar (toggle)</b> pada setiap CLK naik; bila T=0, Q kekal. Q(next) = Q XOR T. Dengan T=1 tetap, Q berayun separuh frekuensi CLK: inilah <b>pembahagi ÷2</b> dan asas counter (Bab 5).'
+        : '<b>D latch</b> “telus” bila EN=1: Q mengikut D sepanjang masa. Bila EN=0, Q <b>dikunci</b>.';
+    drawWave(wv, [{ name: mode === 'tff' ? 'T' : 'D', data: hist.map(x => x.d), color: '#38bdf8' }, { name: mode === 'lat' ? 'EN' : 'CLK', data: hist.map(x => x.c), color: '#fbbf24' }, { name: 'Q', data: hist.map(x => x.q), color: '#4ade80' }], N);
+    wv.setAttribute('aria-label', 'Rajah gelombang D, clock dan Q');
+  }
+  reset(); onRelayout(wv, draw);
+  return lab('Latch, D flip-flop dan T flip-flop. Tukar input, tekan CLK, tengok bila Q berubah', sel, h('div', { class: 'row', style: 'justify-content:center' }, bD, bEN, bR, clk), out, wv, msg);
+}
+
+/* shift register, MSB on the left (matches Verilog) */
+function shiftLab() {
+  let q = [0, 0, 0, 0], din = 1, dir = 'L', lfsr = false; const log = [];
+  const cells = h('div', { class: 'row', style: 'justify-content:center' }), info = h('div', { class: 'callout' }), lg = h('div', { class: 'mut', style: 'font-family:monospace;font-size:13px;word-break:break-all' });
+  const bIn = toggleBtn('masuk', () => din, v => { din = v; draw(); });
+  const dirB = h('div', { class: 'row' }, [['L', 'Shift kiri  (Q << 1)'], ['R', 'Shift kanan  (Q >> 1)']].map(([k, t]) => h('button', { class: 'sm', 'data-d': k, onclick: () => { dir = k; draw(); } }, t)));
+  const lf = h('button', { class: 'sm', onclick: () => { lfsr = !lfsr; dir = 'L'; q = lfsr ? [1, 0, 0, 0] : [0, 0, 0, 0]; log.length = 0; draw(); } });
+  const val = () => q.slice().reverse().join('');
+  function step() {
+    const inb = lfsr ? q[3] ^ q[2] : din;
+    q = dir === 'L' ? [inb, q[0], q[1], q[2]] : [q[1], q[2], q[3], inb];
+    log.push(val()); if (log.length > 14) log.shift(); draw();
+  }
+  function draw() {
+    dirB.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.d === dir); b.disabled = lfsr; });
+    lf.textContent = lfsr ? 'LFSR: HIDUP' : 'LFSR: mati'; lf.classList.toggle('on', lfsr);
+    bIn.style.display = lfsr ? 'none' : '';
+    cells.innerHTML = ''; for (let i = 3; i >= 0; i--) cells.append(h('div', { class: 'bit ro' + (q[i] ? ' on' : '') }, String(q[i]), h('small', {}, 'Q' + i)));
+    info.innerHTML = lfsr ? 'Bit baru = Q3 <b>XOR</b> Q2, masuk di Q0 (kod: <code>q &lt;= {q[2:0], q[3]^q[2]}</code>). Bermula 0001, ia melalui <b>15 keadaan</b> berbeza sebelum ulang (kitaran maksimum). Asas penjana nombor pseudo-rawak dalam cip!'
+      : `Setiap denyutan CLK, <b>semua bit bergerak 1 langkah ke ${dir === 'L' ? 'kiri (ke arah MSB, Q0→Q3). Kod: <code>q &lt;= {q[2:0], din}</code>' : 'kanan (ke arah LSB, Q3→Q0). Kod: <code>q &lt;= {din, q[3:1]}</code>'}</b> dan bit baru (${din}) masuk di hujung ${dir === 'L' ? 'kanan (Q0)' : 'kiri (Q3)'}. Bit yang melepasi hujung <b>hilang</b>.`;
+    lg.textContent = 'Q3Q2Q1Q0: ' + (log.length ? log.join(' → ') : '(belum ada denyutan)');
+  }
+  draw();
+  return lab('Shift register 4-bit (Q3 di kiri, sama seperti nombor binari)', h('div', { class: 'row' }, dirB, lf), h('div', { class: 'row', style: 'justify-content:center' }, bIn, h('button', { class: 'pri', onclick: step }, '⬆ CLK'), h('button', { onclick: () => { q = lfsr ? [1, 0, 0, 0] : [0, 0, 0, 0]; log.length = 0; draw(); } }, 'Reset')), cells, info, lg);
+}
+
+/* FSM: Mealy and Moore side by side with waveform */
+function fsmLab() {
+  const MEALY = [[[0, 0], [1, 0]], [[2, 0], [1, 0]], [[0, 0], [1, 1]]];
+  const MOORE = [[0, 1], [2, 1], [0, 3], [2, 1]];
+  let sm = 0, so = 0, hm = 0, ho = 0; const cyc = []; const N = 10;
+  const rows = h('div'), info = h('div', { class: 'callout' }), wv = waveCanvas(190), log = h('div', { style: 'font-family:monospace;word-break:break-all' });
+  const det = h('details', {}, h('summary', {}, 'Lihat jadual peralihan'), h('div', { class: 'tblwrap', html: '' }));
+  function feed(b) {
+    const mo = MEALY[sm][b][1], moo = so === 3 ? 1 : 0;      // output cycle ini
+    sm = MEALY[sm][b][0]; so = MOORE[so][b];                   // state selepas tepi clock
+    if (mo) hm++; if (moo) ho++;
+    cyc.push({ i: b, m: mo, o: moo }); if (cyc.length > N) cyc.shift(); draw();
+  }
+  function rst() { sm = so = hm = ho = 0; cyc.length = 0; draw(); }
+  const circ = (names, s) => h('div', { class: 'row', style: 'justify-content:center' }, names.map((n, i) => h('div', { class: 'bit ro' + (i === s ? ' on' : ''), style: 'width:60px;height:54px' }, n, h('small', {}, i === s ? 'state kini' : ''))));
+  function draw() {
+    rows.innerHTML = ''; rows.append(h('div', { class: 'mut' }, 'Mealy (3 state):'), circ(['S0', 'S1', 'S2'], sm), h('div', { class: 'mut' }, 'Moore (4 state; S3 output = 1):'), circ(['S0', 'S1', 'S2', 'S3'], so));
+    const t = (names, f) => `<table style="margin-bottom:8px"><tr><th>State</th><th>input 0</th><th>input 1</th></tr>${names.map((n, i) => `<tr><td>${n}</td><td>${f(i, 0)}</td><td>${f(i, 1)}</td></tr>`).join('')}</table>`;
+    det.lastChild.innerHTML = '<b>Mealy</b>' + t(['S0', 'S1', 'S2'], (i, b) => `S${MEALY[i][b][0]} / out ${MEALY[i][b][1]}`) + '<b>Moore</b>' + t(['S0', 'S1', 'S2', 'S3 (out 1)'], (i, b) => `S${MOORE[i][b]}`);
+    const data = k => cyc.flatMap(x => [x[k], x[k]]);
+    drawWave(wv, [{ name: 'CLK', data: cyc.flatMap(() => [1, 0]), color: '#fbbf24' }, { name: 'input', data: data('i'), color: '#38bdf8' }, { name: 'Mealy', data: data('m'), color: '#4ade80' }, { name: 'Moore', data: data('o'), color: '#f472b6' }], N * 2);
+    wv.setAttribute('aria-label', 'Rajah gelombang clock, input, output Mealy dan output Moore');
+    log.textContent = `Input: ${cyc.map(x => x.i).join(' ') || '–'}   | Mealy ${hm}×, Moore ${ho}×`;
+    info.innerHTML = 'Perhatikan waktu ✔: output <b style="color:var(--ok)">Mealy</b> naik dalam cycle bit “1” yang menyiapkan 101 (bergantung pada state <i>dan</i> input). Output <b style="color:var(--hi)">Moore</b> naik <b>satu cycle kemudian</b>, kerana ia hanya bergantung pada state S3 yang dicapai selepas tepi clock. (Tekan satu input lagi selepas 101 untuk lihat Moore naik.)';
+  }
+  rst(); onRelayout(wv, draw);
+  return lab('FSM pengesan “101”: Mealy lawan Moore serentak', P('<span class="mut">Setiap tekan = satu denyutan CLK dengan bit itu di input. Cuba 1, 0, 1, kemudian 0 dan perhatikan waveform. Cuba juga 1,0,1,0,1 (bertindih).</span>'), rows, h('div', { class: 'row', style: 'justify-content:center' }, h('button', { class: 'pri', onclick: () => feed(0) }, 'Input 0'), h('button', { class: 'pri', onclick: () => feed(1) }, 'Input 1'), h('button', { onclick: rst }, 'Reset')), wv, log, info, det);
+}
+
+/* MOS switch (Vgs shown, no logic/analog mixing) */
+function mosLab() {
+  let type = 'N', vg = 0; const VDD = 1.8; let vth = 0.5;
+  const sl = h('input', { type: 'range', min: 0, max: VDD, step: 0.05, value: 0, 'aria-label': 'voltan gate' }), sv = h('input', { type: 'range', min: 0.2, max: 0.9, step: 0.05, value: vth, 'aria-label': 'voltan ambang' });
+  const box = h('div', { class: 'svgbox' }), info = h('div', { class: 'callout' });
+  const sel = h('div', { class: 'row' }, h('button', { class: 'sm', 'data-t': 'N', onclick: () => { type = 'N'; draw(); } }, 'NMOS'), h('button', { class: 'sm', 'data-t': 'P', onclick: () => { type = 'P'; draw(); } }, 'PMOS'));
+  const q = h('div', { class: 'row' }, h('button', { class: 'sm', onclick: () => { sl.value = 0; draw(); } }, 'Gate = 0 V (logik 0)'), h('button', { class: 'sm', onclick: () => { sl.value = VDD; draw(); } }, 'Gate = 1.8 V (logik 1)'));
+  function draw() {
+    vg = +sl.value; vth = +sv.value;
+    sel.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === type));
+    const vgs = type === 'N' ? vg : VDD - vg, on = vgs > vth;
+    const top = type === 'N' ? 'Drain' : 'Source (ke VDD)', bot = type === 'N' ? 'Source (ke GND)' : 'Drain';
+    const col = on ? '#4ade80' : '#f87171';
+    box.innerHTML = ''; box.append(svg(260, 190, `<style>.w{stroke:#9fb0c3;stroke-width:3;fill:none}</style>
+      <line x1="150" y1="20" x2="150" y2="70" class="w"/><line x1="150" y1="120" x2="150" y2="170" class="w"/>
+      <line x1="150" y1="70" x2="150" y2="${on ? 120 : 92}" stroke="${col}" stroke-width="5"/>
+      ${on ? '' : '<line x1="150" y1="92" x2="132" y2="112" stroke="#f87171" stroke-width="4"/>'}
+      <line x1="100" y1="70" x2="100" y2="120" class="w"/><line x1="40" y1="95" x2="100" y2="95" class="w"/>
+      ${type === 'P' ? '<circle cx="93" cy="95" r="6" fill="#0b1118" stroke="#9fb0c3" stroke-width="3"/>' : ''}
+      <text x="160" y="28" font-size="12">${top}</text><text x="160" y="168" font-size="12">${bot}</text>
+      <text x="6" y="88" font-size="12">Gate ${vg.toFixed(2)} V</text>
+      <text x="168" y="100" font-size="24" font-weight="700" style="fill:${col}">${on ? 'ON' : 'OFF'}</text><text x="168" y="116" font-size="11" class="lblsvg">${on ? 'suis tertutup' : 'suis terbuka'}</text>`));
+    box.firstChild.setAttribute('aria-label', `Simbol ${type}MOS: suis ${on ? 'tertutup' : 'terbuka'}`);
+    info.innerHTML = `<b>${type === 'N' ? 'Vgs = Vgate − 0' : 'Vsg = VDD − Vgate'} = ${vgs.toFixed(2)} V</b> ${on ? '&gt;' : '≤'} Vth (${vth.toFixed(2)} V) → <b>${on ? 'ON' : 'OFF'}</b>.<br>`
+      + (type === 'N' ? '<b>NMOS</b> ON bila beza voltan gate–source melebihi Vth. Bagus menarik output ke <b>0 V (GND)</b>.' : '<b>PMOS</b> songsang: ON bila gate <b>rendah</b> berbanding VDD (beza VDD−Vgate melebihi Vth). Gelembung kecil = “aktif-rendah”. Bagus menarik output ke <b>VDD (1)</b>.')
+      + '<br><span class="mut">Hanya <b>0 V</b> dan <b>1.8 V</b> ialah logik 0 dan 1. Voltan di antaranya bukan digital: itulah kawasan peralihan.</span>';
+  }
+  sl.oninput = sv.oninput = draw; draw();
+  return lab('MOSFET = suis dikawal voltan', sel, h('label', { class: 'l' }, 'Voltan gate (V)'), sl, q, h('label', { class: 'l' }, 'Voltan ambang Vth (V)'), sv, box, info);
+}
+
+/* CMOS inverter VTC with channel-length modulation */
+function inverterLab() {
+  const VDD = 1.8, Vtn = 0.5, Vtp = 0.5, LAM = 0.15; let vin = 0.3, ratio = 1;
+  const nm = (vgs, vds, k) => { const vov = vgs - Vtn; if (vov <= 0) return 0; return vds < vov ? k * (vov * vds - vds * vds / 2) : k * vov * vov / 2 * (1 + LAM * vds); };
+  const pm = (vsg, vsd, k) => { const vov = vsg - Vtp; if (vov <= 0) return 0; return vsd < vov ? k * (vov * vsd - vsd * vsd / 2) : k * vov * vov / 2 * (1 + LAM * vsd); };
+  function solve(vi) { let lo = 0, hi = VDD; for (let i = 0; i < 40; i++) { const vo = (lo + hi) / 2; const f = nm(vi, vo, 1) - pm(VDD - vi, VDD - vo, ratio); if (f > 0) hi = vo; else lo = vo; } const vo = (lo + hi) / 2; return { vo, i: nm(vi, vo, 1) }; }
+  const sl = h('input', { type: 'range', min: 0, max: VDD, step: 0.01, value: vin, 'aria-label': 'Vin' }), sr = h('input', { type: 'range', min: 0.5, max: 3, step: 0.1, value: 1, 'aria-label': 'nisbah PMOS kepada NMOS' });
+  const c1 = waveCanvas(210), c2 = waveCanvas(150), info = h('div', { class: 'callout' }), nums = h('div', { class: 'row', style: 'justify-content:center' }), vmEl = h('div', { class: 'mut' });
+  function draw() {
+    vin = +sl.value; ratio = +sr.value;
+    const pts = [], ip = []; let imax = 0, vm = 0, best = 9;
+    for (let v = 0; v <= VDD + 1e-9; v += 0.02) { const r = solve(v); pts.push([v, r.vo]); ip.push([v, r.i]); imax = Math.max(imax, r.i); if (Math.abs(r.vo - VDD / 2) < best) { best = Math.abs(r.vo - VDD / 2); vm = v; } }
+    ip.forEach(p => p[1] /= imax);
+    const r = solve(vin);
+    plotXY(c1, { xmin: 0, xmax: VDD, ymin: 0, ymax: VDD, xl: 'Vin (V)', yl: 'Vout (V)' }, [{ pts, color: '#2dd4bf' }, { pts: [[0, 0], [VDD, VDD]], color: 'rgba(159,176,195,.4)' }], [{ x: vin, y: r.vo, color: '#f472b6' }]);
+    plotXY(c2, { xmin: 0, xmax: VDD, ymin: 0, ymax: 1, xl: 'Vin (V)', yl: 'arus VDD→GND' }, [{ pts: ip, color: '#fbbf24' }], [{ x: vin, y: r.i / imax, color: '#f472b6' }]);
+    const nOn = vin > Vtn, pOn = (VDD - vin) > Vtp;
+    const reg = (on, vds, vov) => !on ? 'OFF (cut-off)' : (vds < vov ? 'ON, kawasan linear' : 'ON, kawasan saturation');
+    nums.innerHTML = `<span class="pill">Vin ${vin.toFixed(2)} V</span><span class="pill">Vout ${r.vo.toFixed(2)} V</span><span class="pill">NMOS: ${reg(nOn, r.vo, vin - Vtn)}</span><span class="pill">PMOS: ${reg(pOn, VDD - r.vo, VDD - vin - Vtp)}</span>`;
+    c1.setAttribute('aria-label', 'Lengkung Vout melawan Vin untuk inverter CMOS'); c2.setAttribute('aria-label', 'Lengkung arus bekalan melawan Vin');
+    vmEl.innerHTML = `Nisbah PMOS:NMOS = <b>${ratio.toFixed(1)}</b> · titik suis (Vout = VDD/2) ≈ <b>${vm.toFixed(2)} V</b>. PMOS lebih kuat → titik suis bergerak ke kanan.`;
+    info.innerHTML = !nOn ? 'Hanya <b>PMOS ON</b>: output ditarik ke VDD = 1. Tiada laluan VDD→GND, jadi <b>arus hampir sifar</b>.'
+      : !pOn ? 'Hanya <b>NMOS ON</b>: output ditarik ke GND = 0. Tiada laluan VDD→GND, jadi <b>arus hampir sifar</b>.'
+        : '⚡ <b>Kedua-dua transistor ON</b> serentak: ada arus terus VDD→GND (short-circuit current) dan output di tengah-tengah. Ini cuma berlaku <b>sekejap semasa peralihan</b>.';
+  }
+  sl.oninput = sr.oninput = draw; draw(); onRelayout(c1, draw);
+  return lab('CMOS inverter: seret Vin dari 0 ke 1.8 V', h('label', { class: 'l' }, 'Vin'), sl, nums, c1, info, c2,
+    h('details', {}, h('summary', {}, 'Apa maksud “linear” dan “saturation”?'), P('Bila Vds <b>kecil</b>, transistor bertindak macam perintang: arus naik dengan Vds (<b>linear</b>). Bila Vds sudah <b>besar</b>, arus tepu dan hampir tetap (<b>saturation</b>). Anda tak perlu hafal formula; ia penting untuk bentuk lengkung.')),
+    h('label', { class: 'l' }, 'Kekuatan PMOS : NMOS'), sr, vmEl);
+}
+
+/* Power calculator v2 */
+function powerLab() {
+  const sC = h('input', { type: 'range', min: 1, max: 100, value: 20, 'aria-label': 'C' }), sF = h('input', { type: 'range', min: 10, max: 2000, step: 10, value: 500, 'aria-label': 'f' }), sE = h('input', { type: 'range', min: 0.05, max: 1, step: 0.05, value: 0.5, 'aria-label': 'eta' }), sV = h('input', { type: 'range', min: 0.6, max: 1.2, step: 0.05, value: 0.8, 'aria-label': 'VDD 50nm' });
+  const out = h('div'), vals = h('div', { class: 'mut' }), lv = h('label', { class: 'l' });
+  function draw() {
+    const C = +sC.value, f = +sF.value, e = +sE.value, V2 = +sV.value;
+    lv.textContent = `VDD proses 50 nm (andaian): ${V2.toFixed(2)} V`;
+    vals.innerHTML = `η = ${e} · C (pada 180 nm) = ${C} fF · f = ${f} MHz`;
+    const nodes = [{ n: '180 nm (cmos018)', v: 1.8, c: 1 }, { n: '50 nm (cmos50n)*', v: V2, c: 0.4 }];
+    let r = '<table><tr><th>Proses</th><th>VDD</th><th>C kesan</th><th>P = ½·η·C·V²·f</th></tr>';
+    const ps = nodes.map(x => { const c = C * x.c; const p = 0.5 * e * c * x.v * x.v * f * 1e-3; r += `<tr><td>${x.n}</td><td>${x.v.toFixed(2)} V</td><td>${c.toFixed(1)} fF</td><td><b>${p.toFixed(2)} µW</b></td></tr>`; return p; });
+    out.innerHTML = r + `</table><p>Tenaga satu peralihan (½·C·V²): 180nm = <b>${(0.5 * C * 3.24).toFixed(1)} fJ</b>, 50nm* = <b>${(0.5 * C * 0.4 * V2 * V2).toFixed(2)} fJ</b>. Kuasa jatuh <b>${(ps[0] / ps[1]).toFixed(1)}×</b> kerana V kuasa dua dan C lebih kecil.</p>`;
+  }
+  [sC, sF, sE, sV].forEach(s => s.oninput = draw); draw();
+  return lab('Kalkulator kuasa dinamik: P = ½ · η · C · VDD² · f', h('label', { class: 'l' }, 'C jumlah pada 180 nm (fF)'), sC, h('label', { class: 'l' }, 'Frekuensi clock f (MHz)'), sF, h('label', { class: 'l' }, 'Switching activity η (0–1)'), sE, lv, sV, vals, out,
+    P('<span class="mut">* <b>Andaian</b>: manual Microwind menyenaraikan 90 nm = 1.0 V dan 65 nm = 0.8 V; faktor C 0.4× hanyalah contoh. Untuk laporan, baca VDD sebenar daripada fail <code>cmos50n.rul</code> dan C daripada Microwind.</span>'));
+}
+
+/* Ripple counter */
+function rippleLab() {
+  const sd = h('input', { type: 'range', min: 0, max: 2, step: 1, value: 1, 'aria-label': 'delay setiap peringkat' }), cv = waveCanvas(210), info = h('div', { class: 'callout' });
+  function draw() {
+    const d = +sd.value, T = 40, start = 6, edges = [4, 12, 20, 28, 36];
+    const n = t => t < 0 ? start : start + edges.filter(e => e <= t).length;
+    const q = [0, 1, 2, 3].map(k => Array.from({ length: T }, (_, t) => (n(t - (k + 1) * d) >> k) & 1));
+    const clk = Array.from({ length: T }, (_, t) => (t >= 4 && ((t - 4) % 8) < 4) ? 1 : 0);
+    drawWave(cv, [{ name: 'CLK', data: clk, color: '#fbbf24' }, ...[3, 2, 1, 0].map(k => ({ name: 'Q' + k, data: q[k], color: ['#4ade80', '#2dd4bf', '#38bdf8', '#a78bfa'][k] }))], T, { grid: 4 });
+    cv.setAttribute('aria-label', 'Rajah gelombang counter ripple');
+    const seq = []; for (let t = 3; t <= 4 + 4 * d + 1; t++) { const s = q.map((a, k) => a[t] << k).reduce((a, b) => a + b, 0); const str = bitstr(s, 4); if (seq[seq.length - 1] !== str) seq.push(str); }
+    info.innerHTML = d ? `Pada denyutan yang menukar 0111→1000, output melalui <b>keadaan sementara</b>: <b>${seq.join(' → ')}</b>. Setiap flip-flop menunggu yang sebelumnya, jadi delay <b>terkumpul</b> (${d}×, ${2 * d}×, ${3 * d}×, ${4 * d}× unit masa). Dalam litar sebenar, benda lain boleh membaca nilai salah ini (glitch). Counter <b>synchronous</b> menukar semua bit pada tepi clock yang sama.` : 'Delay = 0: semua bit bertukar serentak (ideal). Naikkan delay untuk lihat kesan ripple.';
+  }
+  sd.oninput = draw; draw(); onRelayout(cv, draw);
+  return lab('Ripple counter: kesan delay terkumpul (mula dari 0110)', P('<span class="mut">Output setiap flip-flop menjadi clock yang seterusnya. Tolak slider delay dan perhatikan tepi Q0, Q1, Q2, Q3 bergerak menjauhi CLK.</span>'), h('label', { class: 'l' }, 'Delay setiap peringkat (unit masa)'), sd, cv, info);
+}
+
+/* ===== practice tasks (auto-checked) ===== */
+function regTask(id) { (QUIZ_REG[curChapter] = QUIZ_REG[curChapter] || []).includes(id) || QUIZ_REG[curChapter].push(id); S.qc = S.qc || {}; S.qc[curChapter] = QUIZ_REG[curChapter].slice(); }
+function passTask(id, first = true) { if (!(S.q[id] && S.q[id].ok)) { S.q[id] = { ok: true, first }; save(); refreshProgress(); } }
+const taskTag = () => h('span', { class: 'tag w' }, 'Tugasan');
+
+function exprChallenge(id, vars, target, story, hint) {
+  regTask(id);
+  const tf = parseExpr(target).f; let tries = 0;
+  let rows = ''; for (let m = 0; m < 2 ** vars.length; m++) { const env = {}; vars.forEach((v, i) => env[v] = (m >> (vars.length - 1 - i)) & 1); rows += `<tr>${vars.map(v => `<td>${env[v]}</td>`).join('')}<td><b>${tf(env)}</b></td></tr>`; }
+  const inp = h('input', { type: 'text', placeholder: 'cth: a & ~b', autocapitalize: 'off', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'jawapan ungkapan' }), fb = fbBox();
+  const check = () => {
+    fb.innerHTML = ''; tries++;
+    try {
+      const u = parseExpr(inp.value.replace(/^\s*(assign\s+)?y\s*=\s*/, '').replace(/;/g, '')).f;
+      for (let m = 0; m < 2 ** vars.length; m++) { const env = {}; vars.forEach((v, i) => env[v] = (m >> (vars.length - 1 - i)) & 1); if (u(env) !== tf(env)) { fb.append(h('div', { class: 'res bad' }, `❌ Salah pada ${vars.map(v => v + '=' + env[v]).join(', ')}: ungkapan awak beri ${u(env)}, sepatutnya ${tf(env)}.`)); return; } }
+      fb.append(h('div', { class: 'res ok' }, '✅ Betul! Semua baris sepadan.'), P(`Contoh jawapan: <code>assign y = ${target};</code> (banyak ungkapan setara, semuanya betul jika truth table sama).`)); passTask(id, tries === 1);
+    } catch (e) { fb.append(h('div', { class: 'res bad' }, '⚠ ' + e.message)); }
+  };
+  return card('', taskTag(), h('div', { html: '<b>Tulis ungkapan Verilog daripada truth table</b>' }), P(story), h('div', { class: 'tblwrap', html: `<table style="max-width:340px;margin:auto"><tr>${vars.map(v => `<th>${v}</th>`).join('')}<th>y</th></tr>${rows}</table>` }),
+    h('div', { class: 'row' }, h('code', {}, 'assign y ='), inp), h('div', { class: 'row' }, h('button', { class: 'pri', onclick: check }, 'Semak'), h('button', { class: 'sm', onclick: () => { fb.innerHTML = ''; fb.append(callout('Petunjuk: ' + hint)); } }, 'Petunjuk')), fb);
+}
+
+function convQuiz(id) {
+  regTask(id); let streak = 0, cur;
+  const gens = [
+    () => { const n = 1 + Math.floor(Math.random() * 15); return { q: `Tukar binari <code>${bitstr(n, 4)}</code> kepada <b>desimal</b>.`, a: String(n) }; },
+    () => { const n = 16 + Math.floor(Math.random() * 240); return { q: `Tukar hex <code>0x${n.toString(16).toUpperCase()}</code> kepada <b>binari 8-bit</b>.`, a: bitstr(n, 8) }; },
+    () => { const n = 16 + Math.floor(Math.random() * 240); return { q: `Tukar desimal <code>${n}</code> kepada <b>hex</b> (cth: 3F).`, a: n.toString(16) }; },
+    () => { const n = 16 + Math.floor(Math.random() * 240); return { q: `Tukar binari <code>${bitstr(n, 8)}</code> kepada <b>hex</b>.`, a: n.toString(16) }; }
+  ];
+  const qEl = h('div'), inp = h('input', { type: 'text', autocapitalize: 'off', autocomplete: 'off', inputmode: 'text', 'aria-label': 'jawapan' }), fb = fbBox(), sc = h('span', { class: 'pill' });
+  const next = () => { cur = gens[Math.floor(Math.random() * gens.length)](); qEl.innerHTML = cur.q; inp.value = ''; sc.textContent = `Betul berturut: ${streak}/3`; };
+  const chk = () => { const ok = norm(inp.value) === norm(cur.a) || (cur.a.length === 8 && norm(inp.value) === cur.a); fb.innerHTML = ''; if (ok) { streak++; fb.append(h('div', { class: 'res ok' }, '✅ Betul')); if (streak >= 3) { passTask(id); fb.append(P('🎉 Tiga berturut-turut. Latihan selesai (boleh teruskan berlatih).')); } } else { streak = 0; fb.append(h('div', { class: 'res bad' }, `❌ Belum tepat. Jawapan: ${cur.a}`), P('Ingat: setiap lajur binari = 8, 4, 2, 1 dan satu digit hex = 4 bit.')); } next(); };
+  next();
+  return card('', taskTag(), h('div', { html: '<b>Tukar nombor (taip jawapan). Perlu 3 betul berturut-turut</b>' }), qEl, h('div', { class: 'row' }, inp, h('button', { class: 'pri', onclick: chk }, 'Semak')), sc, fb);
+}
+
+function predictLab(id) {
+  regTask(id);
+  const M = {
+    binary: { n: 'Binari', init: 0, nx: c => (c + 1) & 15, show: c => c }, mod10: { n: 'Mod-10', init: 0, nx: c => c === 9 ? 0 : c + 1, show: c => c },
+    ring: { n: 'Ring', init: 1, nx: c => ((c << 1) | (c >> 3)) & 15, show: c => c }, johnson: { n: 'Johnson', init: 0, nx: c => ((c << 1) & 15) | ((~c >> 3) & 1), show: c => c },
+    gray: { n: 'Gray 3-bit', init: 0, nx: c => (c + 1) & 7, show: c => c ^ (c >> 1) }
+  };
+  let m = 'johnson', c = 0, streak = 0; const guess = [0, 0, 0, 0];
+  const sel = h('div', { class: 'stepper' }, Object.keys(M).map(k => h('button', { class: 'sm', 'data-m': k, onclick: () => { m = k; c = M[k].init; streak = 0; draw(); } }, M[k].n)));
+  const cur = h('div', { class: 'big', style: 'text-align:center' }), fb = fbBox(), st = h('span', { class: 'pill' });
+  const bs = [3, 2, 1, 0].map(i => toggleBtn('Q' + i, () => guess[i], v => { guess[i] = v; }));
+  const bsRow = h('div', { class: 'row', style: 'justify-content:center' }, bs);
+  function draw() { sel.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); cur.textContent = 'Sekarang: ' + bitstr(M[m].show(c), 4); st.textContent = `Betul berturut: ${streak}/4`; guess.fill(0); bs.forEach(b => b.upd()); fb.innerHTML = ''; }
+  const chk = () => {
+    const exp = M[m].show(M[m].nx(c)), got = guess[3] * 8 + guess[2] * 4 + guess[1] * 2 + guess[0];
+    fb.innerHTML = '';
+    if (got === exp) { streak++; c = M[m].nx(c); fb.append(h('div', { class: 'res ok' }, '✅ Betul: ' + bitstr(exp, 4))); if (streak >= 4) { passTask(id); fb.append(P('🎉 Empat berturut-turut. Mantap!')); } st.textContent = `Betul berturut: ${streak}/4`; cur.textContent = 'Sekarang: ' + bitstr(M[m].show(c), 4); guess.fill(0); bs.forEach(b => b.upd()); }
+    else { streak = 0; fb.append(h('div', { class: 'res bad' }, '❌ Bukan itu. State seterusnya ialah ' + bitstr(exp, 4)), P('Buka makmal counter di atas, pilih jenis yang sama dan tekan CLK untuk semak corak.')); c = M[m].nx(c); st.textContent = 'Betul berturut: 0/4'; cur.textContent = 'Sekarang: ' + bitstr(M[m].show(c), 4); guess.fill(0); bs.forEach(b => b.upd()); }
+  };
+  draw();
+  return card('', taskTag(), h('div', { html: '<b>Ramal state seterusnya (counter), betul 4 kali berturut-turut</b>' }), sel, cur, P('<span class="mut">Set bit Q3..Q0 untuk state selepas <i>satu</i> denyutan clock, kemudian semak.</span>'), bsRow, h('div', { class: 'row' }, h('button', { class: 'pri', onclick: chk }, 'Semak'), st), fb);
+}
+
+function fillIn(id, title, tpl, answers, hint) {
+  regTask(id);
+  const parts = tpl.split('___'); const inputs = []; const box = h('div', { class: 'code', style: 'white-space:pre-wrap;background:var(--code);color:#d7e3f1;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;line-height:2' });
+  parts.forEach((p, i) => { box.append(document.createTextNode(p)); if (i < answers.length) { const x = h('input', { type: 'text', style: 'width:' + (Math.max(answers[i][0].length, 3) + 2) + 'ch;min-height:32px;padding:2px 6px;display:inline-block;font:inherit', autocapitalize: 'off', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'ruang kosong ' + (i + 1) }); inputs.push(x); box.append(x); } });
+  const fb = fbBox(); let tries = 0;
+  const chk = () => { tries++; const bad = inputs.map((x, i) => answers[i].some(a => norm(a) === norm(x.value))).map((ok, i) => ok ? -1 : i + 1).filter(x => x > 0); fb.innerHTML = ''; if (!bad.length) { fb.append(h('div', { class: 'res ok' }, '✅ Betul semua!')); passTask(id, tries === 1); } else fb.append(h('div', { class: 'res bad' }, '❌ Ruang kosong salah: ' + bad.join(', ') + '. Cuba lagi.')); };
+  return card('', taskTag(), h('div', { html: '<b>' + title + '</b>' }), box, h('div', { class: 'row' }, h('button', { class: 'pri', onclick: chk }, 'Semak'), h('button', { class: 'sm', onclick: () => { fb.innerHTML = ''; fb.append(callout('Petunjuk: ' + hint)); } }, 'Petunjuk')), fb);
+}
+
+function powerQuiz(id) {
+  regTask(id); let streak = 0, cur;
+  const gen = () => { const C = [10, 20, 40, 50][Math.floor(Math.random() * 4)], V = [1.0, 1.2, 1.8][Math.floor(Math.random() * 3)], f = [100, 250, 500, 1000][Math.floor(Math.random() * 4)], e = [0.2, 0.5, 1][Math.floor(Math.random() * 3)]; return { C, V, f, e, p: 0.5 * e * C * V * V * f * 1e-3 }; };
+  const qEl = h('div'), inp = h('input', { type: 'text', inputmode: 'decimal', 'aria-label': 'jawapan dalam mikrowatt' }), fb = fbBox(), st = h('span', { class: 'pill' });
+  const next = () => { cur = gen(); qEl.innerHTML = `η = <b>${cur.e}</b>, C = <b>${cur.C} fF</b>, VDD = <b>${cur.V} V</b>, f = <b>${cur.f} MHz</b>. Kira P dalam <b>µW</b> (P = ½·η·C·V²·f).`; inp.value = ''; st.textContent = `Betul: ${streak}/2`; };
+  const chk = () => { const v = parseFloat(inp.value.replace(',', '.')); fb.innerHTML = ''; if (isFinite(v) && Math.abs(v - cur.p) <= Math.max(0.03 * cur.p, 0.005)) { streak++; fb.append(h('div', { class: 'res ok' }, `✅ Betul: ${cur.p.toFixed(2)} µW`)); if (streak >= 2) { passTask(id); fb.append(P('🎉 Latihan selesai.')); } } else { streak = 0; fb.append(h('div', { class: 'res bad' }, `❌ Jawapan: ${cur.p.toFixed(3)} µW`), P(`½ × ${cur.e} × ${cur.C}e-15 × ${cur.V}² × ${cur.f}e6 = ${cur.p.toFixed(3)} µW. Ingat tukar fF → 1e-15 F dan MHz → 1e6 Hz.`)); } next(); };
+  next();
+  return card('', taskTag(), h('div', { html: '<b>Kira kuasa dinamik (taip jawapan, 2 betul)</b>' }), qEl, h('div', { class: 'row' }, inp, h('button', { class: 'pri', onclick: chk }, 'Semak')), st, fb);
+}
+
 /* ===== CHAPTERS ===== */
 const tbl = (head, rows) => h('div', { class: 'tblwrap' }, h('table', { html: `<tr>${head.map(x => `<th>${x}</th>`).join('')}</tr>` + rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('') }));
 const ul = items => h('ul', { html: items.map(x => `<li>${x}</li>`).join('') });
@@ -864,7 +989,8 @@ chapter({ icon: '🧭', title: 'Mula di Sini: Peta Jalan', sub: 'Apa itu IC desi
   r.append(h('h1', {}, 'Bayangkan cip sebagai program yang jadi wayar'),
     P('Cip (IC) ialah kepingan silikon kecil berisi <b>berbilion suis</b> bernama transistor. Setiap suis cuma ada dua keadaan: <b>ON</b> atau <b>OFF</b> (1 atau 0). Semua yang cip lakukan, dari kalkulator hingga telefon, lahir daripada suis-suis itu disusun cantik.'),
     P('<b>IC design</b> ialah kerja menyusun suis itu. Dan awak tak lukis berbilion suis dengan tangan: awak <b>tulis kod (Verilog)</b>, simulate, dan alat (EDA) tukarkan jadi layout transistor. Jadi awak sebenarnya sangat dekat dengan dunia ni.'));
-  r.append(H2('Jambatan: konsep software → hardware', '🌉'),
+  r.append(callout('<b>Istilah awal (jangan risau, kita belajar satu-satu):</b><br><b>Multiplexer</b>: suis pintar pilih 1 daripada banyak input · <b>Testbench</b>: kod ujian untuk litar · <b>Synthesis</b>: tukar kod Verilog kepada gate · <b>Layout</b>: lukisan fizikal transistor · <b>Tape-out</b>: hantar reka bentuk akhir ke kilang · <b>RTL</b>: gaya tulis hardware guna register + persamaan · <b>EDA</b>: perisian reka bentuk cip. Senarai penuh ada dalam glosari (Bab 12).'),
+  H2('Jambatan: konsep software → hardware', '🌉'),
     tbl(['Software', 'Hardware (Verilog)'], [
       ['Variable', '<code>wire</code> (wayar) / <code>reg</code> (simpan nilai)'],
       ['Function', '<code>module</code>: blok litar yang boleh diguna semula'],
@@ -875,12 +1001,14 @@ chapter({ icon: '🧭', title: 'Mula di Sini: Peta Jalan', sub: 'Apa itu IC desi
       ['Unit test', '<b>Testbench</b> + simulasi (waveform)'],
       ['Deploy', 'Tape-out ke kilang: <b>tak boleh patch</b> selepas ini']
     ]),
-    sw('Perbezaan terbesar: <b>hardware tak “dilaksanakan”, ia “wujud”.</b> Dua baris <code>assign</code> bukan dua langkah berturut-turut, ia dua litar yang sentiasa aktif serentak. Susunan baris tak penting.'));
+    sw('Perbezaan terbesar: <b>hardware tak “dilaksanakan”, ia “wujud”.</b> Dua baris <code>assign</code> bukan dua langkah berturut-turut, ia dua litar yang sentiasa aktif serentak. Susunan baris tak penting.'),
+    quiz('c0q3', 'Kod Verilog berikut: <code>assign x = a &amp; b;</code> dan <code>assign y = x | c;</code>. Mana benar?', ['y dikira selepas x kerana baris kedua dijalankan kemudian', 'Dua gate wujud serentak; bila a, b atau c berubah, y dikemas kini melalui x', 'x hanya dikira sekali semasa permulaan', 'Kod ini perlu clock untuk berfungsi'], 1, 'Setiap <code>assign</code> ialah gate sebenar yang sentiasa aktif; susunan baris tak penting.', 'Ingat: hardware wujud serentak, bukan arahan berturutan.'));
   r.append(H2('Tangga pembelajaran (ikut bab)', '🪜'),
     ul(['<b>Bab 1–2</b>: bit &amp; gate (awak dah faham asas gate, kita kukuhkan)', '<b>Bab 3</b>: gabung gate jadi litar berguna (adder)', '<b>Bab 4–5</b>: tambah <b>memori</b> + clock: latch, flip-flop, counter, FSM', '<b>Bab 6–7</b>: <b>di bawah gate</b>: transistor, CMOS, delay, kuasa. Ini bahagian paling baru buat awak', '<b>Bab 8–9</b>: Verilog: tulis semua di atas sebagai kod', '<b>Bab 10–11</b>: alat (DSCH, Microwind), latihan kumpulan, kertas kerja', '<b>Bab 12</b>: peperiksaan akhir + glosari']),
     flowLab());
   r.append(H2('Imbas semula Module 1 (Python)', '🐍'), P('Module 1 ialah pemanasan programming. Awak dah tahu semua itu, jadi cuma satu contoh untuk lihat <b>kenapa skrip berguna dalam EDA</b>: semak laporan timing secara automatik. Slack negatif = litar terlalu perlahan.'), slackLab(),
     quiz('c0q1', 'Dalam skrip di atas, kalau <code>timing_slack = 0.0</code>, apa dicetak?', ['Positive timing margin', 'No timing margin', 'Timing violation', 'Ralat sintaks'], 1, '<code>0.0 &gt; 0</code> palsu, <code>0.0 == 0</code> benar → “No timing margin”.'),
+    fillIn('c0t1', 'Latihan Module 1: tukar ambang saiz reka bentuk kepada 700 (Block_A = 800 sel)', 'cell_count = 800\nthreshold = ___\nif cell_count > threshold:\n    print("___")\nelse:\n    print("Small")', [['700'], ['Large']], 'Dalam contoh slide, ambang asal ialah 1000. Dengan ambang 700, 800 > 700 jadi benar.'),
     quiz('c0q2', 'Kenapa <code>assign a = b &amp; c; assign d = e &amp; ~c;</code> boleh ditulis dalam susunan mana pun?', ['Sebab Verilog tak peduli ralat', 'Sebab ia menerangkan litar yang wujud serentak, bukan arahan berturutan', 'Sebab compiler susun semula ikut abjad', 'Sebab ia hanya berfungsi pada clock'], 1, 'Setiap <code>assign</code> ialah gate/wayar sebenar. Semuanya aktif sentiasa. Nota Module 5: “the order of the statements does not matter”.'));
 } });
 
@@ -890,9 +1018,12 @@ chapter({ icon: '🔢', title: 'Nombor Binari & Hex', sub: 'Bahasa semua cip', m
     P('Dalam perpuluhan (asas 10), selepas 9 kita “bawa” ke lajur seterusnya: 9 → 10. Dalam oktal, selepas 7 → 10. Dalam binari, selepas <b>1</b> → <b>10</b>. Idea sama, cuma kurang digit.'),
     callout('Setiap lajur binari bernilai <b>2<sup>n</sup></b>: dari kanan 1, 2, 4, 8, 16, 32, 64, 128. Jumlahkan lajur yang ada “1”. 1101 = 8 + 4 + 0 + 1 = <b>13</b>.'),
     bitsLab(),
+    convQuiz('c1t1'),
+    quiz('c1s1', 'Berapa bit minimum untuk mewakili 100 nilai berbeza (0–99)?', ['5', '6', '7', '8'], 2, '2⁶ = 64 (kurang daripada 100), 2⁷ = 128 (cukup). Jadi 7 bit.', 'Cari kuasa 2 pertama yang ≥ 100.'),
     H2('Hex: binari yang ringkas', '🔣'), P('Binari panjang susah dibaca. <b>Hex</b> (asas 16) ringkaskan: setiap <b>4 bit = 1 digit hex</b>. Digit: 0–9 kemudian A=10, B=11, C=12, D=13, E=14, F=15.'),
     tbl(['Binari', 'Hex', 'Desimal'], [['0000', '0', '0'], ['0101', '5', '5'], ['1001', '9', '9'], ['1010', 'A', '10'], ['1111', 'F', '15'], ['1111 1111', 'FF', '255']]),
     sw('Awak guna hex setiap hari (warna CSS <code>#FF8800</code>, alamat memori). Verilog tulis nombor sebagai <code>4\'b1010</code> (4-bit binari) atau <code>8\'hFF</code> (8-bit hex).'),
+    quiz('c1s2', 'Satu digit hex mewakili berapa bit?', ['2', '3', '4', '8'], 2, '16 = 2⁴, jadi 1 digit hex = 4 bit; 2 digit hex = 1 byte.', 'Berapa nilai berbeza ada dalam satu digit hex (0–F)?'),
     H2('Tambah dalam binari', '➕'), P('Peraturan cuma 4: <code>0+0=0</code>, <code>0+1=1</code>, <code>1+0=1</code>, <code>1+1=10</code> (tulis 0, <b>bawa 1</b>). Persis tambah di sekolah rendah.'),
     adderLab(),
     quiz('c1q1', 'Apakah nilai desimal bagi binari <code>1011</code>?', ['9', '10', '11', '13'], 2, '8 + 0 + 2 + 1 = 11.'),
@@ -908,10 +1039,11 @@ chapter({ icon: '🚪', title: 'Boolean & Gate', sub: 'Matematik logik, blok bin
     figure('gates', 'jadual gate asas dan persamaan Verilog (Module 2)'),
     gateLab('AND'),
     H2('Baca truth table', '📋'), P('<b>Truth table</b> menyenaraikan semua kombinasi input dan output. 2 input → 4 baris, 3 input → 8 baris, n input → 2<sup>n</sup> baris. Dalam lab di atas, baris yang sedang aktif diserlahkan.'),
-    callout('<b>NAND</b> = AND disonsangkan: output 0 <b>hanya bila kedua-dua input 1</b>. Ia gate paling penting dalam CMOS (Bab 7) kerana paling murah dibina daripada transistor.'),
+    callout('<b>NAND</b> = AND disonsangkan: output 0 <b>hanya bila kedua-dua input 1</b>. Ia gate asas yang sangat penting dalam CMOS (Bab 7): NAND lebih diutamakan daripada NOR kerana transistor bersirinya ialah NMOS yang lebih laju.'),
     H2('Tulis gate sebagai kod', '⌨️'), P('Dalam Verilog, gate ditulis sebagai ungkapan:'),
     code(`assign y1 = ~a;          // NOT\nassign y2 = a & b;       // AND\nassign y3 = ~(a & b);    // NAND\nassign y4 = a | b;       // OR\nassign y5 = ~(a | b);    // NOR\nassign y6 = a ^ b;       // XOR\nassign y7 = ~(a ^ b);    // XNOR`),
     exprLab('~(a & b)'),
+    exprChallenge('c2t1', ['a', 'b'], '~a & b', 'Output y mesti <b>1 hanya bila a = 0 dan b = 1</b>. Tulis ungkapan Verilog yang menghasilkan jadual ini.', 'Guna ~ untuk songsangkan a, kemudian AND dengan b.'),
     quiz('c2q1', 'Gate mana sepadan dengan “penambahan” dalam algebra Boolean? Dan “pendaraban”?', ['AND = tambah, OR = darab', 'OR = tambah, AND = darab', 'XOR = tambah, NAND = darab', 'NOT = tambah, OR = darab'], 1, 'OR ≈ tambah, AND ≈ darab (soalan quick check Module 2).'),
     quiz('c2q2', 'Truth table <code>~(a &amp; b)</code> menghasilkan 1 untuk berapa kombinasi input (a,b)?', ['1', '2', '3', '4'], 2, 'NAND: 00→1, 01→1, 10→1, 11→0. Jadi 3 daripada 4 baris.'),
     quiz('c2q3', 'XOR menghasilkan 1 bila…', ['kedua-dua input 1', 'kedua-dua input sama', 'input <b>berbeza</b>', 'kedua-dua input 0'], 2, 'XOR = “salah satu sahaja”. Ia juga dipanggil pengesan beza. Sebab itu ia ada dalam adder.'),
@@ -925,12 +1057,14 @@ chapter({ icon: '🧮', title: 'Litar Gabungan & Adder', sub: 'Gate disusun menj
     sw('Combinational ≈ <code>pure function</code>. Sequential (Bab 4) ≈ objek yang ada <code>state</code> (simpan nilai antara panggilan).'),
     H2('Gate kompleks', '🔗'), P('Beberapa gate boleh digabung. Contoh dalam Module 2: <code>F = A &amp; (B | C)</code>: B dan C masuk gate OR, hasilnya masuk gate AND bersama A. F=1 hanya jika A=1 <b>dan</b> sekurang-kurangnya satu daripada B, C = 1. Cuba dalam lab, tukar ungkapan dan baca truth table:'),
     exprLab('a & (b | c)'), figure('nand', 'gate NAND: simbol, truth table, dan layout dalam Microwind'),
+    quiz('c3s1', 'F = A &amp; (B | C). Jika A=1, B=0, C=0, apakah F?', ['0', '1', 'x (tak tentu)', 'bergantung pada clock'], 0, 'B|C = 0, jadi A &amp; 0 = 0.', 'Kira dalam kurungan dahulu.'),
     H2('Half adder → Full adder', '➕'), P('<b>Half adder</b> tambah 2 bit: <code>Sum = A ^ B</code>, <code>Carry = A &amp; B</code>. Tapi dalam lajur pertengahan, kita perlu tambah juga carry dari lajur sebelumnya, jadi kita perlu <b>full adder</b> (3 input).'),
     fullAdderLab(),
+    exprChallenge('c3t1', ['a', 'b', 'c'], '(a&b)|(a&c)|(b&c)', 'Ini fungsi <b>carry-out</b> sebenar sebuah full adder: y = 1 bila <b>sekurang-kurangnya dua</b> daripada tiga input ialah 1 (majoriti). Tulis ungkapannya.', 'Kenal pasti pasangan: (a dan b), (a dan c), (b dan c); salah satu pasangan cukup, jadi OR kesemuanya.'),
     code(`module full_adder(input a, b, cin, output sum, cout);\n  assign sum  = a ^ b ^ cin;\n  assign cout = (a & b) | (cin & (a ^ b));\nendmodule`),
-    P('Rantaikan 4 full adder (carry keluar → carry masuk lajur sebelah) dan awak ada <b>adder 4-bit</b>, seperti makmal di Bab 1. Adder ialah blok asas <b>ALU</b> dalam setiap CPU. Itu sebab 3 daripada 5 kertas kerja (Bab 11) tentang cara menjadikan adder lebih kecil dan jimat kuasa.'),
+    P('Rantaikan 4 full adder (carry keluar → carry masuk lajur sebelah) dan awak ada <b>adder 4-bit</b>, seperti makmal di Bab 1. Adder ialah blok asas <b>ALU</b> dalam setiap CPU. Itu sebab dua kertas kerja (Kertas 1 dan 3, Bab 11) cuba menjadikan adder lebih kecil dan jimat kuasa.'),
     warn('Mengurangkan bilangan gate/transistor bukan sekadar “cantik”: ia mengurangkan <b>kuasa</b> dan <b>luas</b> cip. Itulah soalan di slide Module 3.'),
-    quiz('c3q1', 'Full adder ada 3 input kerana…', ['ia tambah 3 digit perpuluhan', 'ia tambah dua bit <b>dan</b> carry dari lajur sebelum', 'ia ada clock', 'ia perlu satu input reset'], 1, 'Lajur selain yang paling kanan menerima carry dari lajur sebelumnya.'),
+    quiz('c3q1', 'Full adder ada 3 input kerana…', ['ia tambah 3 digit perpuluhan (0–9)', 'ia tambah dua bit <b>dan</b> carry dari lajur sebelum', 'ia ada clock', 'ia perlu satu input reset'], 1, 'Lajur selain yang paling kanan menerima carry dari lajur sebelumnya.'),
     quiz('c3q2', 'A=1, B=1, Cin=1. Apakah (Cout, Sum)?', ['(0,1)', '(1,0)', '(1,1)', '(0,0)'], 2, '1+1+1 = 3 = binari 11 → Cout=1, Sum=1.'),
     quiz('c3q3', 'Apa beza utama litar combinational dan sequential?', ['Combinational lebih laju', 'Combinational tiada memori: output hanya bergantung pada input semasa', 'Sequential tak guna gate', 'Tiada beza'], 1, 'Sequential menyimpan state (guna flip-flop), jadi output bergantung juga pada sejarah.'));
 } });
@@ -941,13 +1075,15 @@ chapter({ icon: '🧠', title: 'Memori: Latch & Flip-Flop', sub: 'Bagaimana lita
     figure('latch', 'dari RS latch → D latch → D flip-flop (Module 2)'),
     callout('Memori ini <b>volatile</b>: nilai hilang bila kuasa dimatikan. Seperti RAM. (Quick check Module 2.)'),
     latchLab(),
+    quiz('c4s1', 'Dalam latch SR, tekan S=1 (R=0) kemudian lepaskan S ke 0. Apa Q selepas itu?', ['0', '1 (diingat)', 'tak tentu', 'ikut clock'], 1, 'S=R=0 ialah mod hold: Q kekal pada nilai terakhir, iaitu 1.', 'Cuba urutan itu dalam makmal dan baca mesej mod hold.'),
     H2('Dari latch ke flip-flop', '🪜'), P('RS latch ada masalah (kombinasi dilarang). <b>D latch</b> menyelesaikannya dengan satu input data D dan input kebenaran EN: bila EN=1 Q ikut D, bila EN=0 Q <b>dikunci</b>.'),
     P('Tetapi D latch “telus” sepanjang EN=1, jadi dalam litar besar data boleh mengalir merata-rata. <b>D flip-flop</b> menyelesaikannya: ia cuma <b>mengambil gambar D pada saat clock naik (rising edge)</b>, kemudian abaikan D hingga denyutan seterusnya.'),
     dffLab(),
     sw('Clock ≈ <b>tick</b> dalam game loop. Semua flip-flop dikemas kini <b>serentak</b> pada tick, jadi litar besar boleh diramal. Latch ≈ pembolehubah yang berubah bila-bila; flip-flop ≈ double-buffering: nilai baru muncul hanya pada hujung frame.'),
+    quiz('c4s2', 'T flip-flop dengan T=1 tetap menerima 4 denyutan CLK. Berapa kali Q bertukar?', ['0', '2', '4', '8'], 2, 'T=1 → toggle setiap denyutan, jadi 4 kali (Q jadi isyarat separuh frekuensi CLK).', 'Pilih mod T Flip-Flop dalam makmal, set T=1 dan tekan CLK.'),
     H2('Kenapa clock penting?', '⏱️'), ul(['Memberi <b>rujukan masa</b> bersama: semua state berubah pada tepi clock, bukan sesuka hati.', 'Memudahkan analisis: antara dua tepi clock, litar combinational ada masa untuk “settle” (lihat propagation delay, Bab 7).', '<b>Rising edge</b> = 0→1; <b>falling edge</b> = 1→0. Kebanyakan reka bentuk guna rising edge (<code>posedge</code>).']),
     quiz('c4q1', 'D flip-flop berbeza daripada D latch kerana ia…', ['lebih besar', 'mengambil D hanya pada tepi clock', 'tak boleh simpan data', 'tak guna gate'], 1, 'Flip-flop edge-triggered. Latch level-sensitive (telus semasa EN=1).'),
-    quiz('c4q2', 'Dalam makmal D flip-flop, anda tukar D tanpa menekan CLK. Apa jadi pada Q?', ['Q mengikut D serta-merta', 'Q tidak berubah', 'Q jadi 0', 'Litar rosak'], 1, 'Q hanya dikemas kini pada rising edge CLK.'),
+    quiz('c4q2', 'Dalam makmal D flip-flop, awak tukar D tanpa menekan CLK. Apa jadi pada Q?', ['Q mengikut D serta-merta', 'Q tidak berubah', 'Q jadi 0 secara automatik', 'Q jadi songsang D'], 1, 'Q hanya dikemas kini pada rising edge CLK.'),
     quiz('c4q3', '“Memori ini volatile” bermaksud…', ['nilai kekal selepas kuasa dimatikan', 'nilai hilang bila kuasa dimatikan', 'ia mudah terbakar', 'ia hanya boleh dibaca'], 1, 'Latch/flip-flop/SRAM perlukan kuasa berterusan untuk mengekalkan nilai.'),
     quiz('c4q4', 'Dalam SR latch (NOR), S=0 dan R=0 ialah mod…', ['Set', 'Reset', 'Hold (ingat nilai terakhir)', 'Dilarang'], 2, 'S=R=0 → hold. S=R=1 yang dilarang untuk latch NOR.'));
 } });
@@ -959,12 +1095,17 @@ chapter({ icon: '⏲️', title: 'Counter, Register & FSM', sub: 'Memori + clock
     H2('Counter: mengira denyutan', '🔢'), P('Counter ialah beberapa flip-flop yang melalui jujukan state setiap denyutan clock. Perhatikan: <b>1-bit counter menghasilkan isyarat separuh frekuensi clock</b> (pembahagi ÷2). Dalam makmal, perhatikan Q0, Q1, Q2 semuanya lebih perlahan daripada CLK.'),
     figure('counter', 'counter 1-bit sebagai pembahagi frekuensi ÷2 dalam DSCH dan timing diagram'),
     counterLab(),
+    predictLab('c5t1'),
     callout('<b>Ripple vs synchronous:</b> dalam ripple counter, output satu flip-flop menjadi clock yang seterusnya, jadi delay <b>terkumpul</b> peringkat demi peringkat (mudah tapi lambat). Counter synchronous: semua flip-flop kongsi satu clock.'),
+    rippleLab(),
+    quiz('c5s1', 'Kenapa ripple counter boleh menghasilkan keadaan sementara yang salah?', ['kerana clock rosak', 'kerana setiap flip-flop menunggu yang sebelumnya, jadi delay terkumpul', 'kerana ia guna terlalu banyak gate', 'kerana ia tiada flip-flop'], 1, 'Output satu peringkat ialah clock peringkat seterusnya, jadi bit bertukar satu demi satu.', 'Lihat urutan keadaan sementara dalam makmal ripple.'),
     H2('Register & shift register', '📦'), P('<b>Register</b> = beberapa flip-flop berderet yang menyimpan satu perkataan multi-bit. <b>Shift register</b> pula memindahkan data satu langkah setiap denyutan. Digunakan untuk tukar data bersiri ↔ selari, delay line, dan penjana jujukan.'),
     shiftLab(),
+    quiz('c5s2', 'Shift register 4-bit, Q3Q2Q1Q0 = 0011, shift kiri (Q &lt;&lt; 1) dengan bit masuk 0. Selepas 1 denyutan?', ['0001', '0110', '1001', '0011'], 1, 'Setiap bit bergerak ke kiri: 0011 → 0110.', 'Dalam makmal, pilih Shift kiri dan baca log Q3Q2Q1Q0.'),
     H2('FSM: mesin keadaan terhingga', '🚦'), P('<b>FSM</b> (finite state machine) = sekumpulan state + peraturan peralihan antara state berdasarkan input. Hampir semua “pengawal” dalam cip ialah FSM: lampu isyarat, protokol komunikasi, pengesan corak.'),
     figure('fsm', 'FSM sinkron: (a) Moore, (b) Mealy'),
     fsmLab(),
+    quiz('c5s3', 'Dalam pengesan “101” Mealy, state S2 (sudah nampak “10”) menerima input 1. Apa output pada cycle itu?', ['0', '1', 'tak tentu', 'bergantung pada reset'], 1, 'Mealy: output bergantung pada state S2 dan input 1, jadi 101 lengkap dan output = 1 dalam cycle yang sama.', 'Lihat jadual peralihan Mealy di bawah makmal FSM.'),
     sw('FSM = <b>state machine</b> dalam software (enum + switch). Dalam hardware, state disimpan dalam flip-flop, dan “switch” ialah logik next-state.'),
     quiz('c5q1', '4 flip-flop boleh mewakili sehingga berapa state berbeza?', ['4', '8', '16', '32'], 2, '2⁴ = 16. Sebab itu mod-10 (10 state) memerlukan 4 flip-flop, bukan 3 (hanya 8).'),
     quiz('c5q2', 'Perbezaan Moore dan Mealy?', ['Moore guna lebih clock', 'Moore: output ikut state sahaja; Mealy: ikut state + input', 'Mealy tak boleh dalam hardware', 'Tiada beza'], 1, 'Dalam lab: Mealy mengesan serta-merta; Moore perlukan state tambahan dan lewat satu denyutan.'),
@@ -978,14 +1119,16 @@ chapter({ icon: '🔬', title: 'Transistor MOS & CMOS', sub: 'Di bawah gate: sui
     callout('Voltan = “tekanan” elektrik (volt). Arus = aliran cas (ampere). Rintangan = halangan aliran. Hubungannya: <b>V = I × R</b>. Itu sahaja matematik elektrik yang kita perlu buat masa ini.'),
     H2('Dua jenis: NMOS dan PMOS', '🔀'), ul(['<b>NMOS</b>: ON bila gate <b>tinggi (1)</b>. Pandai menarik output ke 0 V (GND).', '<b>PMOS</b>: ON bila gate <b>rendah (0)</b>. Pandai menarik output ke VDD (1).', '<b>Threshold voltage (Vth)</b>: voltan gate minimum untuk suis mula ON.']),
     mosLab(),
+    quiz('c6s1', 'PMOS dengan gate = 1.8 V (VDD = 1.8 V) ialah…', ['ON', 'OFF', 'separuh ON', 'bergantung pada drain'], 1, 'Vsg = VDD − Vgate = 0 V, kurang daripada Vth, jadi PMOS OFF.', 'Kira Vsg = VDD − Vgate dan banding dengan Vth.'),
     figure('mosx', 'keratan rentas nMOS: gate, oksida nipis, source, drain; lebar W dan panjang L'),
     P('<b>W</b> (lebar) dan <b>L</b> (panjang) saluran menentukan berapa banyak arus yang lalu. W lebih besar = arus lebih besar = lebih laju, tetapi lebih banyak ruang dan kapasitans. “50 nm” dan “180 nm” dalam nama proses merujuk kepada panjang saluran minimum.'),
     H2('CMOS inverter: NMOS + PMOS bersama', '🔄'),
     P('<b>CMOS</b> = <b>C</b>omplementary MOS: gabungkan PMOS (atas, ke VDD) dan NMOS (bawah, ke GND) dengan gate dikongsi sebagai input. Bila input 0: PMOS ON, NMOS OFF → output 1. Bila input 1: songsang. Jarang kedua-duanya ON serentak, jadi <b>hampir tiada arus bila litar tidak berubah</b>. Itulah sebab CMOS menguasai cip moden.'),
     figure('cmosinv', 'CMOS inverter: litar, model suis, dan lengkung voltan (Vout melawan Vin)'),
     inverterLab(),
+    quiz('c6s2', 'Dalam inverter, bila ada arus terus VDD→GND yang ketara?', ['Bila Vin = 0 V', 'Bila Vin = VDD', 'Bila Vin di kawasan tengah (kedua-dua transistor ON)', 'Tidak pernah'], 2, 'Hanya di kawasan peralihan kedua-dua ON serentak.', 'Lihat lengkung arus berwarna kuning dalam makmal.'),
     figure('invsim', 'simulasi arus: puncak arus hanya muncul semasa peralihan output'),
-    P('Parameter transistor model (Level 1) yang anda lihat dalam Microwind (<code>cmos018.rul</code>): VTO (threshold), U0 (mobiliti), TOX (ketebalan oksida gate), dsb. Anda tak perlu hafal; ketahui bahawa <b>persamaan fizik transistor</b> menggunakan pemalar yang boleh disahkan daripada data simulasi (Module 4 wrap-up).'),
+    P('Parameter transistor model (Level 1) yang awak lihat dalam Microwind (<code>cmos018.rul</code>): VTO (threshold), U0 (mobiliti), TOX (ketebalan oksida gate), dsb. Awak tak perlu hafal; ketahui bahawa <b>persamaan fizik transistor</b> menggunakan pemalar yang boleh disahkan daripada data simulasi (Module 4 wrap-up).'),
     figure('model', 'parameter model MOS (cmos018.rul) dan tetingkap dalam Microwind'),
     quiz('c6q1', 'NMOS akan ON bila…', ['gate rendah', 'gate melebihi Vth (cukup tinggi)', 'source = drain', 'tiada voltan'], 1, 'NMOS: Vgate − Vsource > Vth → saluran terbentuk dan arus boleh lalu.'),
     quiz('c6q2', 'Dalam CMOS inverter dengan input = 0, transistor mana ON?', ['NMOS', 'PMOS', 'kedua-duanya', 'tiada'], 1, 'Input 0 mematikan NMOS dan menghidupkan PMOS, jadi output ditarik ke VDD (=1).'),
@@ -997,20 +1140,23 @@ chapter({ icon: '⚡', title: 'CMOS Gate, Delay & Kuasa', sub: 'Kenapa lambat? K
   r.append(h('h1', {}, 'Dari transistor ke gate'),
     P('Setiap gate CMOS ada dua rangkaian transistor yang <b>saling melengkapi</b>: <b>pull-up</b> (PMOS, tarik ke VDD) dan <b>pull-down</b> (NMOS, tarik ke GND). Untuk sebarang input, <b>tepat satu</b> rangkaian mengalirkan.'),
     cmosGateLab(),
+    quiz('c7s1', 'NOR 2-input: rangkaian NMOS (pull-down) disusun…', ['bersiri', 'selari', 'tiada', 'bergantian'], 1, 'NOR: NMOS selari (salah satu ON sudah menarik output ke 0), PMOS bersiri.', 'Cuba jenis NOR dalam makmal dan lihat NMOS mana ON bila hanya satu input = 1.'),
     figure('layout', 'layout dalam Microwind: tekan pada nod untuk lihat kapasitans dan jejak isyarat input A'),
     H2('Propagation delay', '🐢'), P('Output gate tak boleh berubah serta-merta. Wayar dan transistor ada <b>kapasitans parasitik</b> (macam tangki kecil yang mesti diisi/dikosongkan). Transistor mengisi tangki melalui rintangannya, jadi ia mengambil masa. Masa ini ialah <b>propagation delay</b> ≈ 0.69 × R × C.'),
     rcLab(),
+    quiz('c7s2', 'Kapasitans beban C dua kali ganda (R sama). Propagation delay…', ['separuh', 'sama', 'kira-kira dua kali ganda', 'empat kali ganda'], 2, 't ≈ 0.69·R·C, jadi berkadar terus dengan C.', 'Ubah slider C dalam makmal.'),
     callout('<b>Module 3 wrap-up:</b> “Propagation delay wujud kerana kapasitans parasitik.” Kurangkan C (transistor kecil, wayar pendek) atau R (transistor lebar) → delay turun.'),
     H2('Kuasa', '🔋'), P('CMOS menggunakan kuasa <b>dinamik</b> terutamanya apabila output bertukar: setiap kali C dicas dari 0 ke VDD, tenaga ½·C·V² diambil. Kuasa purata:'),
     callout('<b style="font-size:18px">P = ½ · η · C · VDD² · f</b><br>η = switching activity (0–1: berapa kerap nod bertukar) · C = kapasitans beban (F) · VDD = voltan bekalan (V) · f = frekuensi clock (Hz)'),
     powerLab(),
+    powerQuiz('c7t1'),
     P('Perhatikan: kuasa bergantung pada <b>VDD kuasa dua</b>. Turunkan VDD sedikit, kuasa jatuh banyak. Sebab itu proses baharu (50 nm) menggunakan voltan lebih rendah dan C lebih kecil: lebih laju <b>dan</b> lebih jimat.'),
-    H2('Latihan kumpulan Module 3 & 4: panduan', '📝'), P('Slide meminta anda: pilih satu litar → tentukan gate → tunjuk laluan isyarat dalam layout → terangkan delay daripada timing diagram → tentukan arus/kuasa → ulang untuk 180 nm dan 50 nm → hitung kuasa daripada C jumlah dan frekuensi. Panduan langkah demi langkah ada di <b>Bab 10</b>.'),
+    H2('Latihan kumpulan Module 3 & 4: panduan', '📝'), P('Slide meminta awak: pilih satu litar → tentukan gate → tunjuk laluan isyarat dalam layout → terangkan delay daripada timing diagram → tentukan arus/kuasa → ulang untuk 180 nm dan 50 nm → hitung kuasa daripada C jumlah dan frekuensi. Panduan langkah demi langkah ada di <b>Bab 10</b>.'),
     quiz('c7q1', 'Dalam NAND CMOS 2-input, NMOS disusun…', ['selari', 'bersiri', 'tidak digunakan', 'bergantian'], 1, 'NAND: NMOS bersiri (kedua-dua ON untuk output 0), PMOS selari.'),
-    quiz('c7q2', 'Punca utama propagation delay ialah…', ['clock terlalu perlahan', 'kapasitans parasitik yang mesti dicas/dinyahcas', 'gate tak cukup pintar', 'voltan terlalu tinggi'], 1, 'Output mesti mengisi kapasitor melalui rintangan transistor: t ≈ 0.69·R·C.'),
+    quiz('c7q2', 'Punca utama propagation delay ialah…', ['clock terlalu perlahan', 'kapasitans parasitik yang mesti dicas/dinyahcas', 'kod Verilog terlalu panjang', 'voltan bekalan terlalu tinggi'], 1, 'Output mesti mengisi kapasitor melalui rintangan transistor: t ≈ 0.69·R·C.'),
     quiz('c7q3', 'VDD dikurangkan daripada 1.8 V ke 1.0 V (yang lain sama). Kuasa dinamik menjadi kira-kira…', ['sama', '0.56×', '0.31×', '2×'], 2, '(1.0/1.8)² ≈ 0.31. Kerana P ∝ V².'),
-    quiz('c7q4', 'Kenapa mengurangkan bilangan gate membantu?', ['Reka bentuk kelihatan kemas', 'Kurang transistor → kurang kapasitans bertukar → kurang kuasa dan luas', 'Clock lebih tinggi', 'Tiada kesan'], 1, 'Module 3 wrap-up: sebab utama ialah mengurangkan penggunaan kuasa (dan luas).'),
-    quiz('c7q5', 'Anda ukur C = 20 fF, VDD = 1.0 V, f = 500 MHz, η = 0.5. Kuasa P (µW)?', ['0.5', '2.5', '5', '25'], 1, 'P = 0.5 × 0.5 × 20e-15 × 1² × 500e6 = 2.5 µW.'));
+    quiz('c7q4', 'Kenapa mengurangkan bilangan gate membantu?', ['Fail Verilog jadi lebih pendek', 'Kurang transistor → kurang kapasitans bertukar → kurang kuasa dan luas', 'Clock lebih tinggi', 'Tiada kesan'], 1, 'Module 3 wrap-up: sebab utama ialah mengurangkan penggunaan kuasa (dan luas).'),
+    quiz('c7q5', 'Awak ukur C = 20 fF, VDD = 1.0 V, f = 500 MHz, η = 0.5. Kuasa P (µW)?', ['0.5', '2.5', '5', '25'], 1, 'P = 0.5 × 0.5 × 20e-15 × 1² × 500e6 = 2.5 µW.'));
 } });
 
 chapter({ icon: '⌨️', title: 'Verilog Asas', sub: 'Tulis hardware sebagai kod', min: 35, render(r) {
@@ -1030,7 +1176,9 @@ chapter({ icon: '⌨️', title: 'Verilog Asas', sub: 'Tulis hardware sebagai ko
     exprLab('a & b | c & d'),
     H2('Gate primitif dan delay', '⏳'), code(`nand g1 (out, in1, in2);       // gate NAND\nassign #2 y = a & b;           // delay 2 unit masa`),
     delayLab(),
-    H2('Module penuh + testbench', '🧪'), P('<b>Testbench</b> ialah “ujian unit” untuk hardware: ia menjana input dan anda lihat waveform output. Ia hanya untuk simulasi, <b>bukan</b> untuk dijadikan cip.'),
+    quiz('c8s2', 'Kenapa <code>#2</code> dalam kod tidak menjadikan cip lambat 2 ns selepas synthesis?', ['kerana delay sebenar datang daripada transistor dan wayar, bukan kod', 'kerana synthesis menambah 2 ns sendiri', 'kerana Verilog tak menyokong delay', 'kerana delay hanya untuk flip-flop'], 0, 'Delay dalam kod ialah model simulasi; alat synthesis mengabaikannya.', 'Fikir: dari mana delay sebenar datang (Bab 7)?'),
+    fillIn('c8t1', 'Lengkapkan full adder dalam Verilog', 'module fa(input a, b, cin, output sum, cout);\n  assign sum  = a ^ b ^ ___;\n  assign cout = (a & b) | (cin & (a ___ b));\nendmodule', [['cin'], ['^']], 'Sum = A XOR B XOR Cin. Carry-out: (A AND B) OR (Cin AND (A XOR B)).'),
+    H2('Module penuh + testbench', '🧪'), P('<b>Testbench</b> ialah “ujian unit” untuk hardware: ia menjana input dan awak lihat waveform output. Ia hanya untuk simulasi, <b>bukan</b> untuk dijadikan cip.'),
     code(`module tb;\n  reg a, b, cin; wire sum, cout;\n  full_adder dut (a, b, cin, sum, cout);   // peranti diuji\n  initial begin\n    a=0; b=0; cin=0;\n    #10 a=1;          // tunggu 10 unit, ubah a\n    #10 b=1;\n    #10 cin=1;\n    #10 $finish;\n  end\nendmodule`),
     quiz('c8q1', 'Apakah <code>assign y = a &amp; b;</code> dalam hardware?', ['arahan yang dijalankan sekali', 'gate AND yang sentiasa menyambung a, b ke y', 'pembolehubah sementara', 'gelung'], 1, 'Ia litar kekal: perubahan a atau b terus mengubah y.'),
     quiz('c8q2', '<code>wire [3:0] a; assign y = &amp;a;</code> ialah…', ['AND semua 4 bit a menjadi 1 bit', 'bitwise AND dengan 4', 'bahagi a', 'ralat'], 0, 'Reduction AND: y=1 hanya jika a = 1111.'),
@@ -1045,27 +1193,35 @@ chapter({ icon: '🔁', title: 'Verilog Berjujukan (Sequential)', sub: 'always, 
     ul(['<code>posedge clk</code>: tepi naik (0→1). <code>negedge clk</code>: tepi turun.', '<code>always @(*)</code>: litar combinational (peka pada semua isyarat yang dibaca).', 'Dalam <code>always</code> yang berclock, <b>gunakan <code>&lt;=</code></b> (nonblocking).']),
     H2('Blocking (=) lawan nonblocking (<=)', '⚔️'),
     P('Ini yang paling kerap menyebabkan bug. Dengan <code>&lt;=</code> semua sebelah kanan dibaca <b>sebelum</b> tepi clock, kemudian semua dikemas kini serentak, persis flip-flop sebenar yang mengambil gambar serentak.'),
-    code(`// BLOCKING                    // NONBLOCKING\nalways @(posedge clk) begin    always @(posedge clk) begin\n  q1 = d;                        q1 <= d;\n  q2 = q1;                       q2 <= q1;\nend                            end`),
+    code(`// BLOCKING (=)\nalways @(posedge clk) begin\n  q1 = d;\n  q2 = q1;   // q2 dapat d baru\nend`), code(`// NONBLOCKING (<=)\nalways @(posedge clk) begin\n  q1 <= d;\n  q2 <= q1;  // q2 dapat q1 lama\nend`),
     blockingLab(),
+    quiz('c9s1', 'Dalam <code>always @(posedge clk)</code> dengan <code>q1 &lt;= d; q2 &lt;= q1;</code>, q2 selepas satu clock dapat…', ['d baru', 'q1 lama (sebelum tepi clock)', 'sentiasa 0', 'q1 dan d digabung'], 1, 'Nonblocking: semua RHS dibaca sebelum kemas kini, jadi q2 ← q1 lama.', 'Lihat lajur q2 untuk <= dalam makmal.'),
     warn('Peraturan praktikal: <b>clocked logic → <code>&lt;=</code></b>, <b>combinational <code>always @(*)</code> → <code>=</code></b>. Jangan campur dalam satu blok.'),
     H2('Latch dan flip-flop dalam kod', '🔒'),
     code(`// D latch: tak lengkap sengaja (if tanpa else)\nalways @(*) begin\n  if (en) q = d;\nend\n\n// D flip-flop + reset tak segerak\nalways @(posedge clk or posedge rst) begin\n  if (rst) q <= 1'b0;\n  else     q <= d;\nend`),
     callout('<b>Reset tak segerak</b>: bila <code>rst</code> naik, Q dikosongkan <b>segera</b> tanpa menunggu clock. <b>T flip-flop:</b> Q(next) = Q ^ T (T=1 toggle). <b>JK:</b> 00 hold, 01 reset, 10 set, 11 toggle.'),
-    warn('<b>Latch tidak sengaja.</b> Jika dalam <code>always @(*)</code> anda terlupa <code>else</code> (output tak ditetapkan untuk semua kes), synthesis menjana <b>latch</b>, hardware tidak diingini. Sentiasa tetapkan output dalam <b>setiap</b> cawangan.'),
+    warn('<b>Latch tidak sengaja.</b> Jika dalam <code>always @(*)</code> awak terlupa <code>else</code> (output tak ditetapkan untuk semua kes), synthesis menjana <b>latch</b>, hardware tidak diingini. Sentiasa tetapkan output dalam <b>setiap</b> cawangan.'),
     H2('if / else-if dan case → multiplexer', '🔀'),
     muxLab(),
+    quiz('c9s2', 'Dalam <code>always @(*) case (sel) 2\'b00: y=a; 2\'b01: y=b; endcase</code> tanpa default dan sel = 2\'b10, y ialah…', ['0', 'a', 'nilai lama (latch tak sengaja)', 'x sentiasa'], 2, 'Tiada cawangan untuk 2\'b10 → y tak ditetapkan → hardware mesti ingat nilai lama → latch. Sebab itu perlu <code>default</code>.', 'Ingat peringatan tentang latch tidak sengaja.'),
     H2('Gelung dan generate', '🔂'),
     code(`integer i;\nalways @(*) begin\n  for (i = 0; i < 4; i = i + 1)\n    y[i] = a[i] & b[i];       // 4 gate AND selari\nend\n\ngenvar k;\ngenerate\n  for (k = 0; k < 4; k = k + 1) begin\n    assign y[k] = a[k] & b[k];\n  end\nendgenerate`),
     sw('<b><code>for</code> dalam Verilog bukan gelung masa.</b> Ia <i>menyalin</i> litar: 4 lelaran = 4 gate AND dalam silikon, semuanya serentak. Indeks <code>i</code> bukan counter hardware.'),
     H2('Function dan task', '🧰'),
     code(`function [3:0] bit_and;           // mengembalikan 1 nilai\n  input [3:0] a, b;\n  begin bit_and = a & b; end\nendfunction\nassign y = bit_and(a, b);\n\ntask do_and;                       // guna port arg, boleh ada output\n  input [3:0] a, b; output [3:0] y;\n  begin y = a & b; end\nendtask`),
-    P('<b>Function</b> mengembalikan satu nilai dan digunakan dalam ungkapan; hasilnya tetap 4 gate AND (tambahan: guna semula kod). <b>Task</b> guna argumen port termasuk output. Nota sumber: task dilabel tidak boleh disynthesis; anggap ia untuk organisasi kod/simulasi dan semak sokongan alat.'),
+    P('<b>Function</b> mengembalikan satu nilai dan digunakan dalam ungkapan; hasilnya tetap 4 gate AND (tambahan: guna semula kod). <b>Task</b> guna argumen port termasuk output. Nota sumber: Nota sumber menyatakan <i>task</i> tidak boleh disintesis. Anggap ia untuk menyusun kod dan simulasi, dan semak sokongan alat sebelum guna.'),
     H2('Counter dalam Verilog', '🔢'),
-    code(`// Binari 4-bit\nalways @(posedge clk or posedge rst)\n  if (rst) count <= 4'b0000;\n  else     count <= count + 1'b1;\n\n// Mod-10\n  else if (count == 4'd9) count <= 0;\n  else                    count <= count + 1'b1;\n\n// Ring:    q <= {q[2:0], q[3]};   reset: q <= 4'b0001\n// Johnson: q <= {q[2:0], ~q[3]};  reset: q <= 4'b0000`),
+    code(`// Binari 4-bit\nalways @(posedge clk or posedge rst)\n  if (rst) count <= 4'b0000;\n  else     count <= count + 1'b1;`),
+    code(`// Mod-10\nalways @(posedge clk or posedge rst)\n  if (rst) count <= 4'd0;\n  else if (count == 4'd9) count <= 4'd0;\n  else count <= count + 1'b1;`),
+    code(`// Ring (reset ke 0001)\nalways @(posedge clk or posedge rst)\n  if (rst) q <= 4'b0001;\n  else     q <= {q[2:0], q[3]};\n\n// Johnson (reset ke 0000)\nalways @(posedge clk or posedge rst)\n  if (rst) q <= 4'b0000;\n  else     q <= {q[2:0], ~q[3]};`),
+    fillIn('c9t1', 'Counter mod-10: lengkapkan kod', "always @(posedge clk or posedge rst)\n  if (rst) count <= 4'd0;\n  else if (count == 4'd___) count <= 4'd0;\n  else count <= count + ___;", [['9'], ['1', "1'b1", "4'd1"]], 'Mod-10 kira 0 hingga 9, kemudian kembali ke 0. Tambah 1 setiap clock.'),
+    fillIn('c9t2', 'Johnson counter: suapan balik songsang', "always @(posedge clk or posedge rst)\n  if (rst) q <= 4'b0000;\n  else     q <= {q[2:0], ___q[3]};", [['~']], 'Johnson menyuap balik output <b>songsang</b> bit terakhir. Operator NOT bitwise ialah ~.'),
     P('Gray 3-bit: 000, 001, 011, 010, 110, 111, 101, 100: satu bit berubah setiap langkah. Cuba semua jenis dalam makmal Bab 5 sambil baca kod di atas.'),
     H2('Shift register & LFSR', '↔️'),
-    code(`// Shift kiri 4-bit\nalways @(posedge clk or posedge rst)\n  if (rst) Q <= 0;\n  else     Q <= Q << 1;\n\n// Dwiarah: dir pilih arah, masuk bersiri di hujung\n  else if (dir) q <= {q[2:0], serial_right};\n  else          q <= {serial_left, q[3:1]};\n\n// LFSR: suap balik XOR bit terpilih\n  q <= {q[2:0], q[3] ^ q[2]};`),
-    callout('Operator shift <code>&lt;&lt;</code> menerangkan <b>pergerakan bit</b>; dalam DSCH anda wayarkan flip-flop satu per satu. Pastikan susunan bit dalam ungkapan suapan balik sepadan dengan arah shift.'),
+    code(`// Shift kiri 4-bit\nalways @(posedge clk or posedge rst)\n  if (rst) Q <= 4'b0000;\n  else     Q <= Q << 1;`),
+    code(`// Dwiarah (dir = 1 → kiri)\nalways @(posedge clk or posedge rst)\n  if (rst)      q <= 4'b0000;\n  else if (dir) q <= {q[2:0], serial_right};\n  else          q <= {serial_left, q[3:1]};`),
+    code(`// LFSR 4-bit (suapan balik XOR)\nalways @(posedge clk or posedge rst)\n  if (rst) q <= 4'b0001;\n  else     q <= {q[2:0], q[3] ^ q[2]};`),
+    callout('Operator shift <code>&lt;&lt;</code> menerangkan <b>pergerakan bit</b>; dalam DSCH awak wayarkan flip-flop satu per satu. Pastikan susunan bit dalam ungkapan suapan balik sepadan dengan arah shift.'),
     quiz('c9q1', 'Kenapa guna <code>&lt;=</code> dalam <code>always @(posedge clk)</code>?', ['lebih pendek ditulis', 'supaya semua flip-flop mengambil nilai lama serentak, sepadan dengan hardware', 'supaya ada delay', '<code>=</code> tidak sah'], 1, 'Nonblocking menjadualkan kemas kini serentak; RHS dibaca sebelum tepi clock.'),
     quiz('c9q2', 'Apa jadi jika <code>always @(*) if (en) q = d;</code> tanpa else?', ['q jadi 0', 'litar menjana latch (q mengingat)', 'ralat sintaks', 'q jadi x selalu'], 1, 'Output tak ditetapkan bila en=0 → hardware mesti ingat nilai lama → latch.'),
     quiz('c9q3', 'Loop <code>for</code> dengan 4 lelaran dalam <code>always @(*)</code> menjana…', ['satu gate yang diulang 4 kali pada masa berbeza', '4 salinan litar selari', 'counter 2-bit', 'tiada hardware'], 1, 'Loop menerangkan struktur berulang; hasilnya 4 gate selari.'),
@@ -1075,7 +1231,7 @@ chapter({ icon: '🔁', title: 'Verilog Berjujukan (Sequential)', sub: 'always, 
 
 chapter({ icon: '🛠️', title: 'Alat: DSCH & Microwind + Latihan Kumpulan', sub: 'Cara buat tugasan Module 3–5', min: 30, render(r) {
   r.append(h('h1', {}, 'Dua alat, dua peranan'),
-    tbl(['Alat', 'Apa fungsinya', 'Anda gunakan untuk'], [['<b>DSCH</b>', 'Editor skematik litar logik + simulasi logik (timing diagram)', 'Bina gate, counter, flip-flop; tekan Simulate; baca waveform; hasilkan Verilog'], ['<b>Microwind</b>', 'Editor layout + simulator analog (SPICE-like)', 'Tengok layout transistor; kapasitans nod; delay; arus/kuasa; ubah proses 180nm / 50nm']]),
+    tbl(['Alat', 'Apa fungsinya', 'Awak gunakan untuk'], [['<b>DSCH</b>', 'Editor skematik litar logik + simulasi logik (timing diagram)', 'Bina gate, counter, flip-flop; tekan Simulate; baca waveform; hasilkan Verilog'], ['<b>Microwind</b>', 'Editor layout + simulator analog (SPICE-like)', 'Tengok layout transistor; kapasitans nod; delay; arus/kuasa; ubah proses 180nm / 50nm']]),
     P('Aliran kerja biasa: <b>Verilog / skematik DSCH → compile ke layout Microwind → simulasi analog → baca delay &amp; kuasa</b>. Fail <code>Export dsch2.zip</code> dan <code>Export Microwind.rar</code> dalam repositori Pre-Work mengandungi alat itu.'),
     H2('Tugasan kumpulan (Module 3, 4, 5)', '📋'),
     P('Slide yang sama diulang dengan sedikit tambahan. Berikut senarai semakan gabungan. Tanda apabila siap (disimpan di peranti ini).'));
@@ -1086,7 +1242,7 @@ chapter({ icon: '🛠️', title: 'Alat: DSCH & Microwind + Latihan Kumpulan', s
     ['Terangkan delay daripada timing diagram', 'Dalam simulasi, ukur masa dari input berubah hingga output 50%. Sebab: kapasitans parasitik (Bab 7). Untuk Verilog: lihat <code>#delay</code>.'],
     ['Tentukan arus / kuasa', 'Baca arus daripada simulasi analog (puncak semasa peralihan) atau kuasa daripada Microwind.'],
     ['Ulang untuk 180 nm (cmos018) dan 50 nm (cmos50n)', 'Tukar fail peraturan (<code>.rul</code>) dalam Microwind, compile semula, bandingkan delay dan kuasa.'],
-    ['Kira kuasa daripada C dan f', 'P = ½·η·C·VDD²·f (Bab 7) menggunakan C jumlah daripada nod dan frekuensi clock anda. Bandingkan dengan nilai simulasi.'],
+    ['Kira kuasa daripada C dan f', 'P = ½·η·C·VDD²·f (Bab 7) menggunakan C jumlah daripada nod dan frekuensi clock awak. Bandingkan dengan nilai simulasi.'],
     ['Hantar laporan', 'Slide: “submit report” melalui folder Google Drive yang diberikan penyelaras kursus.']
   ];
   const wrap = h('div', { class: 'card' });
@@ -1096,12 +1252,26 @@ chapter({ icon: '🛠️', title: 'Alat: DSCH & Microwind + Latihan Kumpulan', s
     wrap.append(h('label', { style: 'display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)' }, cb, h('span', { html: `<b>${i + 1}. ${s[0]}</b><br><span class="mut">${s[1]}</span>` })));
   });
   r.append(wrap,
+    H2('Laluan menu (daripada manual Microwind &amp; DSCH)', '🧭'),
+    tbl(['Nak buat apa', 'Klik'], [
+      ['Pilih proses 180 nm atau 50 nm', '<b>File → Select Foundry</b>, pilih <code>cmos018.rul</code> atau <code>cmos50n.rul</code> (default Microwind: 0.12 µm)'],
+      ['Buka litar contoh (NAND dll.)', '<b>File → Read</b> (cth <code>NAND.MSK</code>) atau <b>File → Open</b>'],
+      ['DSCH: hasilkan Verilog daripada skematik', '<b>File → Make Verilog File</b> (menghasilkan fail <code>.txt</code>)'],
+      ['Microwind: tukar Verilog kepada layout', '<b>Compile → Compile Verilog File</b>, pilih fail <code>.txt</code> (atau <b>Compile → Compile Verilog Text</b>)'],
+      ['Lihat timing diagram', '<b>Simulate → Start Simulation</b>'],
+      ['Simulasi analog (arus, voltan)', '<b>Simulate → Run Simulation</b> dan pilih jenis simulasi']
+    ]),
+    P('<b>Rujukan muka surat manual (daripada slide):</b> gate NAND hal. 43–44 · full adder hal. 59–62 · counter hal. 78 dan seterusnya.'),
+    callout('<b>Cara ukur propagation delay (t<sub>pd</sub>):</b> dalam timing diagram, cari masa input melepasi 50% VDD dan masa output melepasi 50% VDD. Beza antara dua masa itu ialah t<sub>pd</sub>. Buat untuk tepi naik dan tepi turun, lapor kedua-duanya.'),
+    H2('Contoh format jadual laporan (nombor rekaan, bukan hasil sebenar)', '🗒️'),
+    tbl(['Litar', 'Proses', 'VDD', 't<sub>pd</sub>', 'C jumlah', 'P = ½ηCV²f'], [['Full adder', '180 nm', '1.8 V', '0.30 ns', '12 fF', '… µW'], ['Full adder', '50 nm', '… V', '… ns', '… fF', '… µW']]),
+    callout('Dua baris di atas hanya templat susunan. <b>Isi dengan nilai daripada simulasi awak sendiri.</b> Jangan salin nombor contoh.'),
     callout('Nilai angka dalam laporan mesti <b>datang daripada simulasi awak sendiri</b>. Lab dalam fail ini hanya untuk faham konsep, bukan angka untuk disalin.'),
     H2('Apa nak ambil perhatian dalam hasil simulasi', '🔍'),
     figure('layout', 'jejak isyarat dan kapasitans nod dalam Microwind'),
     ul(['<b>Timing diagram</b>: garis lurus atas-bawah = digital. Ukur beza masa antara tepi input dan tepi output = delay.', '<b>Arus</b>: puncak sekejap pada setiap peralihan; di antara peralihan hampir sifar.', '<b>Kuasa</b>: cantumkan arus × VDD, atau guna formula P.', '<b>180 nm vs 50 nm</b>: jangka 50 nm lebih laju dan kuasa lebih rendah (VDD lebih kecil, C lebih kecil).']),
-    quiz('c10q1', 'Alat mana lebih sesuai untuk melihat kapasitans nod dan laluan isyarat dalam layout?', ['DSCH', 'Microwind', 'Python', 'Notepad'], 1, 'Microwind ialah editor layout dan simulator analog.'),
-    quiz('c10q2', 'Anda tukar proses dari cmos018 kepada cmos50n. Apa yang dijangka?', ['Delay dan kuasa naik', 'Delay turun dan kuasa biasanya turun', 'Tiada beza', 'Litar tidak lagi berfungsi'], 1, 'Transistor lebih kecil + VDD lebih rendah → lebih laju dan lebih jimat kuasa dinamik.'));
+    quiz('c10q1', 'Alat mana lebih sesuai untuk melihat kapasitans nod dan laluan isyarat dalam layout?', ['DSCH', 'Microwind', 'Pengkompil C', 'Git'], 1, 'Microwind ialah editor layout dan simulator analog.'),
+    quiz('c10q2', 'Awak tukar proses dari cmos018 kepada cmos50n. Apa yang dijangka?', ['Delay dan kuasa naik', 'Delay turun dan kuasa biasanya turun', 'Tiada beza', 'Litar tidak lagi berfungsi'], 1, 'Transistor lebih kecil + VDD lebih rendah → lebih laju dan lebih jimat kuasa dinamik.'));
 } });
 
 chapter({ icon: '📚', title: 'Kertas Kerja & Mini-Project', sub: '5 kertas dalam bahasa mudah', min: 25, render(r) {
@@ -1129,7 +1299,7 @@ chapter({ icon: '📚', title: 'Kertas Kerja & Mini-Project', sub: '5 kertas dal
   r.append(H2('Mikropemproses VSM: blok asas', '🖥️'), tbl(['Blok', 'Saiz', 'Fungsi'], [['Program Counter', '4 bit', 'Counter 0000–1111: alamat arahan semasa'], ['Program Memory', '8×8 bit', 'Setiap baris: 4 bit atas = arahan, 4 bit bawah = data'], ['Accumulator A / B', '4 bit', 'Register menyimpan operan'], ['Arithmetic Unit', '–', 'Tambah/tolak (guna adder dari Bab 3)'], ['Controller', '–', 'FSM yang menghasilkan isyarat enable/latch']]),
     sw('VSM = CPU paling ringkas: <b>fetch</b> (ambil arahan di alamat PC) → <b>decode</b> (controller FSM) → <b>execute</b> (ALU) → PC+1. Semuanya sudah awak pelajari sebagai komponen.'),
     H2('Idea mini-project (kumpulan 5 orang)', '💡'), ul(['Counter modulo-N dengan paparan LED, bandingkan 180 vs 50 nm.', 'Full adder CMOS biasa vs versi transistor lebih sedikit: banding luas, delay, kuasa (macam Kertas 1 &amp; 3).', 'Pengekod Manchester/FM0 dengan FSM.', 'ALU 4-bit mini (AND, OR, ADD) + MUX pilih operasi.', 'Bahagian VSM (cth. Program Counter + memori kecil).']),
-    quiz('c11q1', 'Kenapa kertas 1 dan 3 cuba kurangkan bilangan transistor dalam full adder?', ['supaya kelihatan pelik', 'luas dan kuasa lebih rendah', 'kerana clock bergantung padanya', 'supaya tiada delay'], 1, 'Kurang transistor → kurang kapasitans → kuasa dan luas turun. Adder ialah blok asas ALU.'),
+    quiz('c11q1', 'Kenapa kertas 1 dan 3 cuba kurangkan bilangan transistor dalam full adder?', ['supaya clock boleh jadi lebih laju sahaja', 'luas dan kuasa lebih rendah', 'kerana Verilog hanya menyokong gate tertentu', 'supaya tiada delay langsung'], 1, 'Kurang transistor → kurang kapasitans → kuasa dan luas turun. Adder ialah blok asas ALU.'),
     quiz('c11q2', 'Dalam VSM, apakah tugas Program Counter?', ['simpan data pengguna', 'menjejak alamat arahan semasa (counter)', 'buat tambah', 'jana clock'], 1, 'PC ialah counter 4-bit yang menunjuk ke baris memori program yang aktif.'));
 } });
 
@@ -1158,6 +1328,8 @@ const EXAM = [
   ['Gray code berguna kerana…', ['lebih pendek', 'satu bit berubah setiap langkah', 'lebih pantas', 'guna kurang gate'], 1, 'Mengurangkan kekaburan semasa peralihan.'],
   ['Dalam NAND CMOS, rangkaian NMOS ialah…', ['selari', 'bersiri', 'tiada', 'bersilang'], 1, 'Bersiri.']
 ];
+const EXAM_CH = [1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 7, 7, 7, 8, 9, 9, 5, 5, 10, 5, 5, 7];
+EXAM.forEach((e, i) => e[4] = EXAM_CH[i]);
 const GLOSS = [
   ['Bit', 'Satu digit binari (0/1)'], ['Byte', '8 bit'], ['Hex', 'Asas 16; 1 digit = 4 bit'], ['Boolean', 'Algebra dengan nilai 0/1'], ['Gate', 'Litar yang buat satu fungsi logik (AND, OR, NOT…)'], ['Truth table', 'Jadual semua input → output'], ['NAND/NOR', 'Gate universal'], ['Combinational', 'Output hanya bergantung pada input semasa'], ['Sequential', 'Output bergantung pada input dan state tersimpan'], ['Latch', 'Memori sensitif aras (level)'], ['Flip-flop', 'Memori sensitif tepi (edge) clock'], ['Clock', 'Isyarat berdenyut yang menyelaraskan state'], ['Rising edge', 'Peralihan 0→1 pada clock'], ['Register', 'Beberapa flip-flop menyimpan perkataan multi-bit'], ['Counter', 'Litar yang mengira denyutan clock'], ['Shift register', 'Pindah bit satu langkah setiap clock'], ['LFSR', 'Shift register dengan suapan balik XOR'], ['FSM', 'Mesin keadaan terhingga'], ['Moore/Mealy', 'FSM: output ikut state / ikut state + input'], ['MOSFET', 'Transistor suis dikawal voltan di gate'], ['NMOS/PMOS', 'Suis ON bila gate tinggi / rendah'], ['CMOS', 'Gabungan NMOS+PMOS saling melengkapi'], ['VDD/GND', 'Bekalan positif / rujukan 0 V'], ['Vth', 'Voltan ambang untuk transistor mula ON'], ['Parasitic capacitance', 'Kapasitans tak diingini yang menyebabkan delay'], ['Propagation delay', 'Masa dari input berubah hingga output berubah'], ['Switching activity (η)', 'Kekerapan nod bertukar'], ['Dynamic power', 'P = ½ηCV²f'], ['HDL', 'Hardware Description Language'], ['Verilog', 'HDL utama (satu lagi VHDL)'], ['RTL', 'Register-transfer level: register + persamaan Boolean'], ['wire / reg', 'Wayar / pembolehubah yang menyimpan nilai dalam always'], ['assign', 'Sambungan combinational berterusan'], ['always', 'Blok prosedur dipacu peristiwa'], ['Blocking (=)', 'Pemberian berturutan (guna untuk combinational)'], ['Nonblocking (<=)', 'Pemberian serentak (guna untuk berclock)'], ['Testbench', 'Kod untuk menguji reka bentuk dalam simulasi'], ['Synthesis', 'RTL → gate'], ['EDA', 'Electronic Design Automation: alat reka bentuk cip'], ['DSCH', 'Editor skematik + simulasi logik'], ['Microwind', 'Editor layout + simulasi analog'], ['Layout', 'Lukisan lapisan fizikal transistor dan wayar'], ['ASIC', 'Cip direka khas untuk satu tugas'], ['DRC/LVS', 'Semakan peraturan lukisan / sepadan dengan skematik'], ['Tape-out', 'Hantar reka bentuk akhir ke kilang']
 ];
@@ -1173,7 +1345,8 @@ chapter({ icon: '🏁', title: 'Peperiksaan Akhir & Glosari', sub: '12 soalan ra
         if (!S.exam || score > S.exam.best) S.exam = { best: score }; save(); refreshProgress();
         const pct = Math.round(score / pool.length * 100);
         box.append(card('', h('div', { class: 'score' }, score + ' / ' + pool.length), P(score >= 10 ? '🎉 Bagus! Awak sudah ada asas kukuh untuk mula guna DSCH dan Microwind.' : score >= 7 ? '👍 Hampir. Ulang bab yang disenaraikan di bawah.' : 'Teruskan, ulang bab Bab 1–5 dengan makmal dahulu.'),
-          wrong.length ? h('div', { html: '<b>Soalan tersilap:</b><ul>' + wrong.map(w => `<li>${w[0]}<br><span class="mut">Jawapan: ${w[1]} · ${w[2]}</span></li>`).join('') + '</ul>' }) : null,
+          wrong.length ? h('div', { html: '<b>Soalan tersilap:</b><ul>' + wrong.map(w => `<li>${w[0]}<br><span class="mut">Jawapan: ${w[1]} · ${w[2]} (Bab ${w[3]})</span></li>`).join('') + '</ul>' }) : null,
+          wrong.length ? h('div', { class: 'row' }, [...new Set(wrong.map(w => w[3]))].sort((a, b) => a - b).map(n => h('button', { class: 'sm', onclick: () => go(n) }, `Ulang Bab ${n}`))) : null,
           h('div', { class: 'row' }, h('button', { class: 'pri', onclick: start }, 'Cuba lagi'), h('button', { onclick: () => go(-1) }, 'Senarai bab'))));
         return;
       }
@@ -1182,14 +1355,14 @@ chapter({ icon: '🏁', title: 'Peperiksaan Akhir & Glosari', sub: '12 soalan ra
       const fb = h('div');
       order.forEach(([o, k]) => c.append(h('button', { class: 'opt', html: o, onclick: ev => {
         c.querySelectorAll('button.opt').forEach((b, idx) => { b.disabled = true; if (order[idx][1] === q[2]) b.classList.add('right'); });
-        const ok = k === q[2]; if (ok) score++; else { ev.currentTarget.classList.add('wrong'); wrong.push([q[0], q[1][q[2]], q[3]]); }
+        const ok = k === q[2]; if (ok) score++; else { ev.currentTarget.classList.add('wrong'); wrong.push([q[0], q[1][q[2]], q[3], q[4]]); }
         fb.innerHTML = ''; fb.append(h('div', { class: 'exp' }, h('div', { class: 'res ' + (ok ? 'ok' : 'bad') }, ok ? '✅ Betul' : '❌ Salah'), h('div', { html: q[3] })), h('button', { class: 'pri', style: 'margin-top:8px', onclick: () => { i++; show(); } }, i + 1 === pool.length ? 'Lihat keputusan' : 'Seterusnya ▶'));
       } })));
       c.append(fb); box.append(c);
     }
     show();
   }
-  box.append(card('', S.exam ? P('Skor terbaik anda: <b>' + S.exam.best + '/12</b>') : null, h('button', { class: 'pri', onclick: start }, 'Mula peperiksaan')));
+  box.append(card('', S.exam ? P('Skor terbaik awak: <b>' + S.exam.best + '/12</b>') : null, h('button', { class: 'pri', onclick: start }, 'Mula peperiksaan')));
   r.append(H2('Glosari', '📖'));
   const q = h('input', { type: 'search', placeholder: 'Cari istilah…', 'aria-label': 'cari istilah' }), list = h('div');
   function draw() { const t = q.value.toLowerCase(); list.innerHTML = ''; GLOSS.filter(g => (g[0] + g[1]).toLowerCase().includes(t)).forEach(g => list.append(h('div', { style: 'padding:8px 0;border-bottom:1px solid var(--line)', html: `<b>${g[0]}</b><br><span class="mut">${g[1]}</span>` }))); }
