@@ -121,6 +121,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible,img:focus-visible
 
 .opt:disabled{opacity:1}.opt:disabled:not(.right){opacity:.72}.opt.right{font-weight:700}
 
+button.pri:disabled{background:var(--card2);color:var(--mut);border-color:var(--line);opacity:.7}
+
 </style>
 </head>
 <body>
@@ -1493,7 +1495,7 @@ function chipZoom() {
 function voltageLab() {
   const VDD = 1.8, lo = 0.3 * VDD, hi = 0.7 * VDD; let v = 0.2, noise = false; const N = 0.15;
   const sl = h('input', { type: 'range', min: 0, max: VDD, step: 0.01, value: v, 'aria-label': 'voltan pada wayar' });
-  const nb = h('button', { class: 'sm', onclick: () => { noise = !noise; nb.classList.toggle('on', noise); box.render(); } }, '〰️ Tambah hingar ±0.15 V');
+  const nb = h('button', { class: 'sm', 'aria-pressed': 'false', onclick: () => { noise = !noise; nb.classList.toggle('on', noise); nb.setAttribute('aria-pressed', noise); nb.textContent = noise ? '〰️ Hingar HIDUP (±0.15 V). Ketuk untuk matikan' : '〰️ Tambah hingar ±0.15 V'; box.render(); } }, '〰️ Tambah hingar ±0.15 V');
   const zone = u => u <= lo ? 0 : u >= hi ? 1 : 2;
   const box = svgBox(360, 336, () => {
     const X = 70, W = 56, T = 16, B = 196, y = u => B - (Math.max(0, Math.min(VDD, u)) / VDD) * (B - T);
@@ -1512,7 +1514,7 @@ function voltageLab() {
       + (noise ? stext(X + W + 8, y(Math.min(VDD, v + N)) - 3, '±hingar', { s: 9, c: COL.hi }) : '') + sline(X + 26, y(v), X + W + 8, y(v), COL.hi, 4) + sdot(X + W + 8, y(v), COL.hi, 6) + stext(X + W + 20, ly + 4, v.toFixed(2) + ' V', { s: 13, b: 1, c: COL.hi })
       + stext(228, 52, 'Bacaan:', { s: 12, c: COL.mut }) + stext(228, 86, read[0], { s: 30, b: 1, c: read[1] }) + stext(228, 106, read[2], { s: 11, c: read[1] })
       + stext(228, 150, '≤ 30% VDD → 0', { s: 11, c: COL.mut }) + stext(228, 166, '≥ 70% VDD → 1', { s: 11, c: COL.on }) + stext(228, 182, '(ambang contoh)', { s: 10, c: COL.mut })
-      + stext(180, 240, 'Isyarat terhadap masa (masa →): peralihan ambil masa', { a: 'middle', s: 11, c: COL.mut })
+      + stext(180, 240, 'Ilustrasi isyarat terhadap masa (masa →): peralihan ambil masa', { a: 'middle', s: 11, c: COL.mut })
       + srect(wx, yw(hi), 310, yw(lo) - yw(hi), { r: 0, f: 'rgba(248,113,113,.2)', st: 'none', sw: 0 }) + wave
       + stext(wx + 100, wy1 - 6, '1', { a: 'middle', c: COL.on, b: 1 }) + stext(wx - 14, wy0 + 4, '0', { a: 'middle', c: COL.mut, b: 1 }) + stext(wx + 308, (wy0 + wy1) / 2 + 4, 'zon ?', { a: 'end', s: 10, c: COL.bad });
   }, 'Paras voltan dan tafsiran digital');
@@ -1527,7 +1529,7 @@ function clockLab() {
     const f = +sf.value, T = 1000 / f, n = f * 20 / 1000, x0 = 40, pw = 300 / n, y1 = 40, y0 = 90, e = Math.min(4, pw / 6); let d = `M${x0} ${y0}`;
     for (let i = 0; i < n; i++) { const x = x0 + i * pw; d += ` L${x + e} ${y1} H${x + pw / 2} L${x + pw / 2 + e} ${y0} H${x + pw}`; }
     return spath(d, COL.hi, 2.5) + stext(10, y1 + 4, '1', { c: COL.on, b: 1 }) + stext(10, y0 + 4, '0', { c: COL.mut, b: 1 })
-      + (n <= 6 ? stext(x0 + 2, 24, '↑ tepi naik', { s: 11, c: COL.on }) + stext(x0 + pw / 2 + 4, 108, '↓ tepi turun', { s: 11, c: COL.mut }) : '')
+      + stext(x0 + 2, 24, '↑ tepi naik (0→1)', { s: 11, c: COL.on }) + (n <= 6 ? stext(x0 + pw / 2 + 4, 108, '↓ tepi turun', { s: 11, c: COL.mut }) : '')
       + sline(x0 + e, 122, x0 + pw + e, 122, COL.pink, 2) + stext(x0 + 4, 140, 'T = ' + T.toFixed(2) + ' ns (satu tempoh)', { s: 12, b: 1, c: COL.pink }) + stext(350, 24, 'f = ' + f + ' MHz', { a: 'end', s: 12, b: 1 }) + stext(350, 140, 'tetingkap 20 ns', { a: 'end', s: 10, c: COL.mut });
   }, 'Isyarat clock dalam tetingkap masa 20 ns: frekuensi tinggi = lebih banyak kitaran');
   sf.oninput = () => box.render();
@@ -1611,7 +1613,7 @@ function flowDiagram() {
 }
 
 function roadmapDiagram() {
-  const ladder = [['Verilog: tulis semua di bawah sebagai teks', 'Bab 9–10', 8, '#3d3a5c', COL.vio], ['Counter, register, FSM', 'Bab 6', 5, '#1f4e5f', COL.acc], ['Litar gabungan (adder) dan memori (latch, flip-flop)', 'Bab 4–5', 3, '#1f4e5f', COL.acc], ['Gate dan algebra Boolean', 'Bab 3', 2, '#26364a', COL.blue], ['Transistor dan CMOS: apa yang ada <i>di bawah</i> gate', 'Bab 7–8', 6, '#5a2a3a', COL.pink]];
+  const ladder = [['Verilog: tulis gate, adder, register dan FSM sebagai teks', 'Bab 9–10', 8, '#3d3a5c', COL.vio], ['Counter, register, FSM', 'Bab 6', 5, '#1f4e5f', COL.acc], ['Litar gabungan (adder) dan memori (latch, flip-flop)', 'Bab 4–5', 3, '#1f4e5f', COL.acc], ['Gate dan algebra Boolean', 'Bab 3', 2, '#26364a', COL.blue], ['Transistor dan CMOS: apa yang ada <i>di bawah</i> gate', 'Bab 7–8', 6, '#5a2a3a', COL.pink]];
   const w = h('div', { class: 'grid' });
   w.append(h('div', { class: 'mut', style: 'text-align:center;font-size:13px;margin-top:10px' }, '⬆ lebih abstrak (lebih dekat dengan kod)'));
   ladder.forEach(l => w.append(h('button', { style: `text-align:left;border-color:${l[4]};background:${l[3]};color:#e8eef5`, onclick: () => go(l[2]) }, h('b', {}, l[1] + ': '), h('span', { html: l[0] }))));
@@ -1639,7 +1641,7 @@ CH[0] = {
       quiz('c0k1', 'Clock 125 MHz mempunyai tempoh (T) berapa?', ['0.125 ns', '1.25 ns', '8 ns', '125 ns'], 2, 'T = 1 / f = 1 / 125 MHz = 8 ns.', 'Guna T = 1 / f. Satu MHz bermaksud T = 1000 ns, jadi T(ns) = 1000 / f(MHz).'));
     r.append(H2('Program lawan litar', '⚙️'),
       P('Dalam software, baris kod dilaksanakan <b>satu demi satu</b> dan nilai berubah hanya bila baris dijalankan. Dalam hardware, setiap gate <b>wujud dan aktif serentak</b>, jadi output mengikut input tanpa sebarang arahan. Bandingkan dua-dua dengan input yang sama:'), swHwLab(),
-      tbl(['Software', 'Hardware (Verilog)'], [['Variable', '<code>wire</code> (wayar) atau <code>reg</code> (diberi nilai dalam blok <code>always</code>, Bab 10)'], ['Function', '<code>module</code>: blok litar yang boleh diguna semula'], ['<code>assign</code>', 'Litar gabungan (gate) yang <b>sentiasa aktif</b> (Bab 9)'], ['<code>if / else</code>', 'Multiplexer (pilih satu daripada banyak input)'], ['<code>for</code> loop', 'Litar yang <b>diulang</b> (cth 4 gate AND selari)'], ['Program berjalan baris demi baris', 'Semua serentak'], ['Unit test', 'Testbench + simulasi'], ['Deploy', 'Tape-out ke kilang: tak boleh dipatch']]),
+      tbl(['Software', 'Hardware (Verilog)'], [['Variable', '<code>wire</code> (wayar) atau <code>reg</code> (diberi nilai dalam blok <code>always</code>, Bab 10)'], ['Function', '<code>module</code>: blok litar yang boleh diguna semula'], ['Pernyataan <code>x = a &amp; b</code>', '<code>assign x = a &amp; b;</code>: litar gabungan (gate) yang <b>sentiasa aktif</b> (Bab 9)'], ['<code>if / else</code>', 'Multiplexer (pilih satu daripada banyak input)'], ['<code>for</code> loop', 'Litar yang <b>diulang</b> (cth 4 gate AND selari)'], ['Program berjalan baris demi baris', 'Semua serentak'], ['Unit test', 'Testbench + simulasi'], ['Deploy', 'Tape-out ke kilang: tak boleh dipatch']]),
       quiz('c0q3', 'Kod: <code>assign x = a &amp; b;</code> dan <code>assign y = x | c;</code>. Mana benar?', ['y dikira selepas x kerana baris kedua dijalankan kemudian', 'Dua gate wujud serentak; bila a, b atau c berubah, y dikemas kini melalui x', 'x hanya dikira sekali semasa permulaan', 'Kod ini perlu clock untuk berfungsi'], 1, 'Setiap <code>assign</code> ialah gate sebenar yang sentiasa aktif.', 'Lihat bahagian “Hardware” dalam rajah: berubah sendiri selepas input ditukar.'));
     r.append(H2('Aliran kerja reka bentuk cip', '🧭'), P('Reka bentuk cip mengikut aliran tetap. Kursus ini menumpukan pada langkah <b>RTL, simulasi, layout dan pengesahan</b>. <b>Verilog</b> ialah bahasa yang kita guna untuk menulis RTL.'), flowDiagram(),
       quiz('c0f1', 'Dalam aliran ASIC, langkah mana menulis hardware sebagai teks Verilog?', ['Spesifikasi', 'RTL', 'Layout', 'Tape-out'], 1, 'RTL (register-transfer level) ialah langkah menulis hardware dalam Verilog.', 'Klik setiap langkah dan baca keterangan.'));
