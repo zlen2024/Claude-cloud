@@ -1460,9 +1460,9 @@ function chipZoom() {
     () => srect(30, 20, 300, 190, { r: 6, f: '#1b2a3a' }) + srect(46, 36, 130, 80, { f: '#1f4e5f', st: COL.acc }) + stext(111, 80, 'Pemproses', { a: 'middle', b: 1, s: 13 }) + srect(186, 36, 130, 80, { f: '#3d3a5c', st: COL.vio }) + stext(251, 80, 'Memori', { a: 'middle', b: 1, s: 13 }) + srect(46, 128, 270, 66, { f: '#4a3b1f', st: COL.hi }) + stext(181, 166, 'Antara muka (I/O)', { a: 'middle', b: 1, s: 13 }) + `<rect x="42" y="32" width="138" height="88" rx="6" fill="none" stroke="${COL.hi}" stroke-width="2" stroke-dasharray="5 4"/>` + stext(181, 14, 'pandangan atas die · kotak putus-putus = blok yang kita zum masuk', { a: 'middle', c: COL.hi, s: 10 }),
     () => { const sum = A ^ B, car = A & B;
       return stext(6, 40, 'A', { b: 1 }) + stext(6, 104, 'B', { b: 1 }) + stext(26, 30, A, { c: wc(A), s: 11, b: 1 }) + stext(26, 96, B, { c: wc(B), s: 11, b: 1 })
-        + sline(22, 36, 44, 36, wc(A)) + sline(44, 36, 44, 132, wc(A)) + sline(44, 42, 66, 42, wc(A)) + sdot(44, 42, wc(A)) + sline(44, 132, 66, 132, wc(A)) + sdot(44, 132, wc(A))
-        + spath('M22 100 H38 a6 6 0 0 1 12 0 H56', wc(B), 3) + sline(56, 64, 56, 154, wc(B)) + sdot(56, 100, wc(B)) + sline(56, 64, 66, 64, wc(B)) + sdot(56, 64, wc(B)) + sline(56, 154, 66, 154, wc(B)) + sdot(56, 154, wc(B))
-        + gateAt('XOR', 66, 20, 1.1, A, B, sum) + gateAt('AND', 66, 110, 1.1, A, B, car)
+        + sline(22, 36, 44, 36, wc(A)) + sline(44, 36, 44, 154, wc(A)) + sline(44, 42, 66, 42, wc(A)) + sdot(44, 42, wc(A)) + sline(44, 154, 66, 154, wc(A))
+        + spath('M22 100 H38 a6 6 0 0 1 12 0 H56', wc(B), 3) + sline(56, 64, 56, 132, wc(B)) + sdot(56, 100, wc(B)) + sline(56, 64, 66, 64, wc(B)) + sline(56, 132, 66, 132, wc(B))
+        + gateAt('XOR', 66, 20, 1.1, A, B, sum) + gateAt('AND', 66, 110, 1.1, B, A, car)
         + sline(187, 53, 250, 53, wc(sum)) + sline(187, 143, 250, 143, wc(car)) + stext(256, 50, 'Sum = ' + sum, { b: 1, c: wc(sum) }) + stext(256, 66, '(A XOR B)', { s: 11, c: COL.mut }) + stext(256, 140, 'Carry = ' + car, { b: 1, c: wc(car) }) + stext(256, 156, '(A AND B)', { s: 11, c: COL.mut }) + stext(180, 206, 'satu gate ≈ beberapa µm', { a: 'middle', c: COL.mut, s: 10 }); },
     () => { const nOn = !!vin, pOn = !vin, out = pOn ? 1 : 0;
       return sline(30, 20, 330, 20, wc(1), 3) + stext(34, 15, 'VDD (1)', { c: wc(1), s: 11 }) + sline(30, 208, 330, 208, wc(0), 3) + stext(34, 224, 'GND (0)', { c: COL.mut, s: 11 })
@@ -1509,7 +1509,7 @@ function voltageLab() {
       + sline(X + 26, y(v), X + W + 8, y(v), COL.hi, 4) + sdot(X + W + 8, y(v), COL.hi, 6) + stext(X + W + 20, ly + 4, v.toFixed(2) + ' V', { s: 13, b: 1, c: COL.hi })
       + stext(228, 52, 'Bacaan:', { s: 12, c: COL.mut }) + stext(228, 86, read[0], { s: 30, b: 1, c: read[1] }) + stext(228, 106, read[2], { s: 11, c: read[1] })
       + stext(228, 150, '≤ 30% VDD → 0', { s: 11, c: COL.mut }) + stext(228, 166, '≥ 70% VDD → 1', { s: 11, c: COL.on }) + stext(228, 182, '(ambang contoh)', { s: 10, c: COL.mut })
-      + stext(180, 240, 'Isyarat sebenar melawan masa: peralihan ambil masa', { a: 'middle', s: 11, c: COL.mut })
+      + stext(180, 240, 'Isyarat terhadap masa (masa →): peralihan ambil masa', { a: 'middle', s: 11, c: COL.mut })
       + srect(wx, yw(hi), 310, yw(lo) - yw(hi), { r: 0, f: 'rgba(248,113,113,.2)', st: 'none', sw: 0 }) + wave
       + stext(wx + 100, wy1 - 6, '1', { a: 'middle', c: COL.on, b: 1 }) + stext(wx - 14, wy0 + 4, '0', { a: 'middle', c: COL.mut, b: 1 }) + stext(wx + 308, (wy0 + wy1) / 2 + 4, 'zon ?', { a: 'end', s: 10, c: COL.bad });
   }, 'Paras voltan dan tafsiran digital');
@@ -1571,11 +1571,11 @@ function slackLabV2() {
       + stext(8, 74, 'Laluan data', { s: 11, c: COL.mut }) + srect(x0, 58, d * sc, 24, { r: 4, f: d < P ? '#1f5a3c' : Math.abs(d - P) < 1e-6 ? '#5a4a1f' : '#6a2a2a', st: d < P ? COL.on : Math.abs(d - P) < 1e-6 ? COL.hi : COL.bad }) + stext(x0 + d * sc / 2, 75, d.toFixed(2) + ' ns', { a: 'middle', s: 12 })
       + (sl > 0 ? srect(x0 + d * sc, 58, sl * sc, 24, { r: 0, f: 'rgba(74,222,128,.35)', st: 'none', sw: 0 }) : sl < 0 ? srect(ex, 58, -sl * sc, 24, { r: 0, f: 'rgba(248,113,113,.45)', st: 'none', sw: 0 }) : '')
       + `<line x1="${ex}" y1="8" x2="${ex}" y2="94" stroke="${COL.hi}" stroke-width="2" stroke-dasharray="4 3"/>` + stext(ex + 4, 12, 'tepi clock seterusnya', { s: 10, c: COL.hi })
-      + stext(8, 118, sl > 0 ? 'slack = +' + sl.toFixed(2) + ' ns (data sampai awal)' : sl === 0 ? 'slack = 0 ns (tepat pada tepi)' : 'slack = ' + sl.toFixed(2) + ' ns (data sampai lewat)', { s: 12, b: 1, c: sl > 0 ? COL.on : sl === 0 ? COL.hi : COL.bad });
+      + stext(8, 118, sl > 0 ? 'slack = +' + sl.toFixed(2) + ' ns (data sampai awal)' : sl === 0 ? 'slack = 0 ns (tepat pada tepi)' : 'slack = ' + sl.toFixed(2).replace('-', '−') + ' ns (data sampai lewat)', { s: 12, b: 1, c: sl > 0 ? COL.on : sl === 0 ? COL.hi : COL.bad });
   }, 'Bar tempoh clock dan masa laluan data');
   function draw() {
     const v = +(2.0 - +sd.value).toFixed(2), idx = v > 0.0001 ? 2 : (Math.abs(v) < 0.0001 ? 4 : 6);
-    cb.innerHTML = ''; cb.append(code(`timing_slack = ${v.toFixed(2).replace('-', '−')}   # tempoh − laluan\n\nif timing_slack > 0:\n    print("Positive timing margin")\nelif timing_slack == 0:\n    print("No timing margin")\nelse:\n    print("Timing violation")`, [idx + 1]));
+    cb.innerHTML = ''; cb.append(code(`timing_slack = ${v.toFixed(2)}   # T − laluan\n\nif timing_slack > 0:\n    print("Positive timing margin")\nelif timing_slack == 0:\n    print("No timing margin")\nelse:\n    print("Timing violation")`, [idx + 1]));
     out.innerHTML = v > 0.0001 ? '→ <span style="color:var(--ok)">Positive timing margin</span>' : Math.abs(v) < 0.0001 ? '→ <span style="color:var(--warn)">No timing margin</span>' : '→ <span style="color:var(--bad)">Timing violation</span>'; box.render();
   }
   sd.oninput = draw; draw();
@@ -1645,7 +1645,7 @@ CH[0] = {
     r.append(callout('<b>Ringkasan Bab 1:</b><ul style="margin:6px 0 0 18px;padding:0"><li>Cip = blok → gate → transistor di atas die silikon.</li><li>0/1 = aras voltan; ada zon tak pasti dan peralihan ambil masa.</li><li>Clock menentukan saat kemas kini; litar tidak dijalankan baris demi baris, semua gate aktif serentak.</li><li>Aliran: spesifikasi → senibina → RTL → simulasi → synthesis → layout → pengesahan → tape-out.</li></ul>'),
       H2('Imbas semula Module 1 (Python)', '🐍'),
       P('Module 1 ialah pemanasan programming, dan skrip berguna dalam EDA untuk semak laporan secara automatik. <b>Timing slack</b> = tempoh clock − masa laluan data (dipermudah; masa setup diabaikan). Slack negatif bermaksud data sampai lewat (timing violation).'), slackLabV2(),
-      fillIn('c0t1', 'Latihan Module 1: tukar ambang saiz reka bentuk kepada 700 (cell_count = 800; satu cell = satu unit logik). Jika melebihi ambang, cetak "Large"; jika tidak, "Small".', 'cell_count = 800\nthreshold = ___\nif cell_count > threshold:\n    print("___")\nelse:\n    print("Small")', [['700'], ['Large']], 'Dengan ambang 700, 800 > 700 jadi benar.'),
+      fillIn('c0t1', 'Latihan Module 1: cetak "Large" jika reka bentuk melebihi 700 cell, jika tidak cetak "Small"', 'cell_count = 800\nif cell_count ___ 700:\n    print("___")\nelse:\n    print("Small")', [['>'], ['Large']], 'Melebihi bermaksud lebih besar daripada (>). 800 > 700 jadi benar.'),
       quiz('c0q1', 'Jika laluan data 2.12 ns dan tempoh clock 2.00 ns, apakah slack dan keputusannya?', ['+0.12 ns, Positive timing margin', '−0.12 ns, Timing violation', '0 ns, No timing margin', '+2.12 ns, Positive timing margin'], 1, 'Slack = 2.00 − 2.12 = −0.12 ns, negatif jadi Timing violation.', 'Slack = tempoh clock − masa laluan data. Kira sendiri.'),
       h('details', {}, h('summary', {}, 'Istilah awal'), P('<b>Multiplexer</b>: memilih 1 daripada banyak input · <b>Testbench</b>: kod ujian · <b>Synthesis</b>: kod → gate · <b>Layout</b>: lukisan fizikal transistor · <b>Tape-out</b>: hantar reka bentuk ke kilang · <b>EDA</b>: perisian reka bentuk cip. Senarai penuh ada dalam glosari (Bab 13).')));
   }
