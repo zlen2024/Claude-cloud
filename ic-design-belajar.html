@@ -119,7 +119,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,img:focus-visible
 .chitem.on span{color:inherit}
 .chitem.on .ic{color:inherit}
 
-.opt:disabled{opacity:1}.opt:disabled:not(.right){opacity:.55}.opt.right{font-weight:700}
+.opt:disabled{opacity:1}.opt:disabled:not(.right){opacity:.72}.opt.right{font-weight:700}
 
 </style>
 </head>
@@ -982,7 +982,7 @@ function fillIn(id, title, tpl, answers, hint, cs, fx) {
   const parts = tpl.split('___'); const inputs = []; const box = h('div', { class: 'code', style: 'white-space:pre-wrap;background:var(--code);color:#d7e3f1;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;line-height:2' });
   parts.forEach((p, i) => { box.append(document.createTextNode(p)); if (i < answers.length) { const x = h('input', { type: 'text', style: 'width:' + (Math.max(answers[i][0].length, 3) + 2) + 'ch;min-height:44px;min-width:44px;padding:2px 6px;display:inline-block;font:inherit', autocapitalize: 'off', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'go', onkeydown: e => { if (e.key === 'Enter') chk(); }, 'aria-label': 'ruang kosong ' + (i + 1) }); inputs.push(x); box.append(x); } });
   const fb = fbBox(); let tries = 0;
-  const chk = () => { tries++; const bad = inputs.map((x, i) => answers[i].some(a => cs ? a === x.value.trim() : norm(a) === norm(x.value))).map((ok, i) => ok ? -1 : i + 1).filter(x => x > 0); fb.innerHTML = ''; if (!bad.length) { fb.append(h('div', { class: 'res ok' }, '✅ Betul semua!')); passTask(id, tries === 1); } else fb.append(h('div', { class: 'res bad' }, '❌ Ruang kosong salah: ' + bad.join(', ') + '. Cuba lagi.' + (fx && inputs.some(x => /^>=$/.test(x.value.trim())) ? ' Pada tepat 700, >= memberi benar (cetak Large), padahal sepatutnya Small.' : ''))); };
+  const chk = () => { tries++; const bad = inputs.map((x, i) => answers[i].some(a => cs ? a === x.value.trim() : norm(a) === norm(x.value))).map((ok, i) => ok ? -1 : i + 1).filter(x => x > 0); fb.innerHTML = ''; if (!bad.length) { fb.append(h('div', { class: 'res ok' }, '✅ Betul semua!')); passTask(id, tries === 1); } else fb.append(h('div', { class: 'res bad' }, '❌ Ruang kosong salah: ' + bad.join(', ') + '. Cuba lagi.' + (fx && inputs.some(x => /^>=$/.test(x.value.trim())) ? ' Pada tepat 700, >= memberi benar (cetak Large), padahal sepatutnya Small.' : '') + (cs && inputs.some((x, i) => answers[i].some(q => q !== x.value.trim() && norm(q) === norm(x.value))) ? ' Teks mesti sama tepat, termasuk huruf besar/kecil.' : ''))); };
   return card('', taskTag(), h('div', { html: '<b>' + title + '</b>' }), box, h('div', { class: 'row' }, h('button', { class: 'pri', onclick: chk }, 'Semak'), h('button', { class: 'sm', onclick: () => { fb.innerHTML = ''; fb.append(callout('Petunjuk: ' + hint)); } }, 'Petunjuk')), fb);
 }
 
@@ -1012,9 +1012,10 @@ function gateAt(name, x, y, k = 1, a, b, o) {
     + (two ? wire(0, 20, 21, 20, a) + wire(0, 40, 21, 40, b) : wire(0, 30, 20, 30, a)) + wire({ AND: 70, NAND: 77, OR: 78, NOR: 85, XOR: 78, XNOR: 85, NOT: 75 }[name], 30, 110, 30, o);
 }
 /* MOS symbol: vertical channel at x, top y. returns svg; terminals: gate lead at (x-22,y+20), top (x+16,y+8), bottom (x+16,y+32) */
-function mosAt(x, y, type, on, lbl) {
+function mosAt(x, y, type, on, lbl, gc) {
+  gc = gc || COL.txt;
   const c = on === undefined ? COL.mut : (on ? COL.blue : COL.vio);
-  return sline(x, y, x, y + 40, c, 3) + sline(x - 9, y + 5, x - 9, y + 35, COL.txt, 3) + sline(x - 22, y + 20, x - 9, y + 20, COL.txt, 3)
+  return sline(x, y, x, y + 40, c, 3) + sline(x - 9, y + 5, x - 9, y + 35, gc, 3) + sline(x - 22, y + 20, x - 9, y + 20, gc, 3)
     + (type === 'P' ? `<circle cx="${x - 14}" cy="${y + 20}" r="3.5" fill="${COL.bg}" stroke="${COL.txt}" stroke-width="2"/>` : '')
     + sline(x, y + 8, x + 16, y + 8, c, 3) + sline(x, y + 32, x + 16, y + 32, c, 3) + (lbl ? stext(x + 22, y + 24, lbl, { s: 11, c: COL.mut }) : '');
 }
@@ -1468,7 +1469,7 @@ function chipZoom() {
         + sline(187, 53, 250, 53, wc(sum)) + sline(187, 143, 250, 143, wc(car)) + stext(256, 50, 'Sum = ' + sum, { b: 1, c: wc(sum) }) + stext(256, 66, '(A XOR B)', { s: 11, c: COL.mut }) + stext(256, 140, 'Carry = ' + car, { b: 1, c: wc(car) }) + stext(256, 156, '(A AND B)', { s: 11, c: COL.mut }) + stext(180, 206, 'satu gate ≈ beberapa µm', { a: 'middle', c: COL.mut, s: 10 }); },
     () => { const nOn = !!vin, pOn = !vin, out = pOn ? 1 : 0;
       return sline(30, 20, 330, 20, wc(1), 3) + stext(34, 15, 'VDD (1)', { c: wc(1), s: 11 }) + sline(30, 208, 330, 208, wc(0), 3) + stext(34, 224, 'GND (0)', { c: COL.mut, s: 11 })
-        + mosAt(160, 45, 'P', pOn, '') + mosAt(160, 140, 'N', nOn, '') + stext(200, 70, 'PMOS: ' + (pOn ? 'ON' : 'OFF'), { s: 12, b: 1, c: pOn ? COL.blue : COL.vio }) + stext(200, 165, 'NMOS: ' + (nOn ? 'ON' : 'OFF'), { s: 12, b: 1, c: nOn ? COL.blue : COL.vio })
+        + mosAt(160, 45, 'P', pOn, '', wc(vin)) + mosAt(160, 140, 'N', nOn, '', wc(vin)) + stext(200, 70, 'PMOS: ' + (pOn ? 'ON' : 'OFF'), { s: 12, b: 1, c: pOn ? COL.blue : COL.vio }) + stext(200, 165, 'NMOS: ' + (nOn ? 'ON' : 'OFF'), { s: 12, b: 1, c: nOn ? COL.blue : COL.vio })
         + sline(176, 20, 176, 53, wc(1)) + sline(176, 77, 176, 112, wc(out)) + sline(176, 112, 176, 148, wc(out)) + sline(176, 172, 176, 208, wc(0)) + sdot(176, 112, wc(out)) + sline(176, 112, 290, 112, wc(out)) + stext(296, 116, 'Out = ' + out, { b: 1, c: wc(out), s: 12 })
         + sline(138, 65, 138, 160, wc(vin)) + sline(60, 112, 138, 112, wc(vin)) + sdot(138, 112, wc(vin)) + stext(8, 100, 'In = ' + vin, { b: 1, c: wc(vin), s: 12 })
         + stext(180, 240, 'Wayar: hijau = 1, kelabu = 0', { a: 'middle', s: 11, c: COL.mut }) + stext(180, 256, 'Transistor: biru = ON, ungu = OFF', { a: 'middle', s: 11, c: COL.mut }); }
@@ -1508,7 +1509,7 @@ function voltageLab() {
       + stext(X - 6, y(VDD) + 4, '1.8 V', { a: 'end', s: 10, c: COL.mut }) + stext(X - 6, y(hi) + 4, hi.toFixed(2) + ' V', { a: 'end', s: 10, c: COL.on }) + stext(X - 6, y(lo) + 4, lo.toFixed(2) + ' V', { a: 'end', s: 10, c: COL.mut }) + stext(X - 6, y(0) + 4, '0 V', { a: 'end', s: 10, c: COL.mut })
       + stext(X + 14, y(0.85 * VDD) + 5, '1', { a: 'middle', b: 1, s: 15, c: COL.on }) + stext(X + 14, y((lo + hi) / 2) + 5, '?', { a: 'middle', b: 1, s: 15, c: COL.bad }) + stext(X + 14, y(0.15 * VDD) + 5, '0', { a: 'middle', b: 1, s: 15, c: COL.mut })
       + (noise ? srect(X + 28, y(Math.min(VDD, v + N)), W - 28, y(Math.max(0, v - N)) - y(Math.min(VDD, v + N)), { r: 0, f: 'rgba(251,191,36,.35)', st: 'none', sw: 0 }) : '')
-      + sline(X + 26, y(v), X + W + 8, y(v), COL.hi, 4) + sdot(X + W + 8, y(v), COL.hi, 6) + stext(X + W + 20, ly + 4, v.toFixed(2) + ' V', { s: 13, b: 1, c: COL.hi })
+      + (noise ? stext(X + W + 8, y(Math.min(VDD, v + N)) - 3, '±hingar', { s: 9, c: COL.hi }) : '') + sline(X + 26, y(v), X + W + 8, y(v), COL.hi, 4) + sdot(X + W + 8, y(v), COL.hi, 6) + stext(X + W + 20, ly + 4, v.toFixed(2) + ' V', { s: 13, b: 1, c: COL.hi })
       + stext(228, 52, 'Bacaan:', { s: 12, c: COL.mut }) + stext(228, 86, read[0], { s: 30, b: 1, c: read[1] }) + stext(228, 106, read[2], { s: 11, c: read[1] })
       + stext(228, 150, '≤ 30% VDD → 0', { s: 11, c: COL.mut }) + stext(228, 166, '≥ 70% VDD → 1', { s: 11, c: COL.on }) + stext(228, 182, '(ambang contoh)', { s: 10, c: COL.mut })
       + stext(180, 240, 'Isyarat terhadap masa (masa →): peralihan ambil masa', { a: 'middle', s: 11, c: COL.mut })
@@ -1537,7 +1538,7 @@ function clockLab() {
 function swHwLab() {
   let a = 1, b = 1, c = 0, pc = 0, X = null, Y = null, ux = null, uy = null;
   let xs = 1, ys = 1, tm = null, tm2 = null, calc = false;
-  const setIn = (k, v) => { if (k === 'a') a = v; if (k === 'b') b = v; if (k === 'c') c = v; calc = true; clearTimeout(tm); clearTimeout(tm2); tm = setTimeout(() => { xs = a & b; svgb.render(); tm2 = setTimeout(() => { ys = xs | c; calc = false; svgb.render(); txt2(); }, 220); }, 220); svgb.render(); draw(); };
+  const setIn = (k, v) => { if (k === 'a') a = v; if (k === 'b') b = v; if (k === 'c') c = v; calc = true; clearTimeout(tm); clearTimeout(tm2); tm = setTimeout(() => { xs = a & b; svgb.render(); tm2 = setTimeout(() => { ys = xs | c; calc = false; svgb.render(); txt2(); }, 450); }, 450); svgb.render(); draw(); };
   const bs = [toggleBtn('a', () => a, v => setIn('a', v)), toggleBtn('b', () => b, v => setIn('b', v)), toggleBtn('c', () => c, v => setIn('c', v))];
   const left = h('div', { class: 'card', style: 'margin:0' }), txt = h('div', { class: 'callout', 'aria-live': 'polite' });
   const svgb = svgBox(330, 130, () => {
@@ -1617,7 +1618,7 @@ function roadmapDiagram() {
   w.append(h('div', { class: 'mut', style: 'text-align:center;font-size:13px' }, '⬇ lebih fizikal (lebih dekat dengan silikon)'));
   const ord = ['Mula', 'Nombor', 'Boolean & gate', 'Gabungan', 'Memori', 'Counter & FSM', 'Transistor', 'CMOS, delay, kuasa', 'Verilog asas', 'Verilog berjujukan', 'Alat', 'Kertas kerja', 'Peperiksaan'];
   const path = h('div', { class: 'stepper' }, ord.map((n, i) => h('button', { class: 'sm', style: 'text-align:left', onclick: () => go(i) }, `${i + 1}. ${n}`)));
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Peta kursus: lapisan abstraksi dan urutan belajar. Ketuk untuk terus ke bab</b>' }), w, P('<b>Urutan belajar (Bab 1 → 13):</b>'), path);
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Peta kursus: lapisan abstraksi dan urutan belajar. Ketuk untuk terus ke bab. Disusun mengikut lapisan, bukan urutan bab</b>' }), w, P('<b>Urutan belajar (Bab 1 → 13):</b>'), path);
 }
 
 CH[0] = {
@@ -1644,7 +1645,7 @@ CH[0] = {
       quiz('c0f1', 'Dalam aliran ASIC, langkah mana menulis hardware sebagai teks Verilog?', ['Spesifikasi', 'RTL', 'Layout', 'Tape-out'], 1, 'RTL (register-transfer level) ialah langkah menulis hardware dalam Verilog.', 'Klik setiap langkah dan baca keterangan.'));
     r.append(H2('Peta kursus', '🗺️'), roadmapDiagram(),
       quiz('c0r1', 'Bab 7–8 (transistor dan CMOS) menerangkan apa yang ada…', ['di atas Verilog', 'di bawah gate', 'selepas tape-out', 'dalam program Python'], 1, 'Transistor ialah binaan fizikal di bawah gate.', 'Lihat kedudukan kotak merah jambu dalam tangga abstraksi.'));
-    r.append(callout('<b>Ringkasan Bab 1:</b><ul style="margin:6px 0 0 18px;padding:0"><li>Cip = blok → gate → transistor di atas die silikon.</li><li>0/1 = aras voltan; ada zon tak pasti dan peralihan ambil masa.</li><li>Clock menentukan saat kemas kini; litar tidak dijalankan baris demi baris, semua gate aktif serentak.</li><li>Aliran: spesifikasi → senibina → RTL → simulasi → synthesis → layout → pengesahan → tape-out.</li></ul>'),
+    r.append(callout('<b>Ringkasan Bab 1:</b><ul style="margin:6px 0 0 18px;padding:0"><li>Cip = blok → gate → transistor di atas die silikon.</li><li>0/1 = aras voltan; ada zon tak pasti dan peralihan ambil masa.</li><li>Clock menentukan saat flip-flop mengemas kini nilainya.</li><li>Litar tidak dijalankan baris demi baris: semua gate aktif serentak.</li><li>Aliran: spesifikasi → senibina → RTL → simulasi → synthesis → layout → pengesahan → tape-out.</li></ul>'),
       H2('Imbas semula Module 1 (Python)', '🐍'),
       P('Module 1 ialah pemanasan programming, dan skrip berguna dalam EDA untuk semak laporan secara automatik. <b>Timing slack</b> = tempoh clock − masa laluan data (dipermudah; masa setup diabaikan). Slack negatif bermaksud data sampai lewat (timing violation).'), slackLabV2(),
       fillIn('c0t1', 'Latihan Module 1: reka bentuk dianggap "Large" hanya jika sel <b>lebih daripada</b> 700. Dengan cell_count = 700, program mesti cetak Small.', 'cell_count = 700\nif cell_count ___ 700:\n    print("___")\nelse:\n    print("Small")', [['>'], ['Large']], 'Fikir: pada tepat 700, syarat mesti palsu. Operator mana palsu bila nilai sama? Jawapan teks dipadan tepat seperti ditaip.', true, true),
