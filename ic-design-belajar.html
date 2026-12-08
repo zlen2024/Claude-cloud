@@ -1447,97 +1447,128 @@ chapter({ icon: '🏁', title: 'Peperiksaan Akhir & Glosari', sub: '12 soalan ra
   q.oninput = draw; draw(); r.append(q, card('', list));
 } });
 
-/* ===== BAB 1: Mula di Sini (versi visual) ===== */
+/* ===== BAB 1: Mula di Sini (versi visual v2) ===== */
 function chipZoom() {
-  const levels = [
-    { n: 'Cip (IC)', t: '<b>IC</b> (integrated circuit) ialah litar elektronik yang dibina di atas satu keping silikon kecil, dipanggil <b>die</b>. Die dimasukkan ke dalam bungkus dan disambung kepada <b>pin</b> di luar.',
-      s: () => { let p = ''; for (let i = 0; i < 7; i++) p += srect(88, 62 + i * 15, 18, 8, { r: 2, f: COL.mut, st: COL.mut, sw: 1 }) + srect(254, 62 + i * 15, 18, 8, { r: 2, f: COL.mut, st: COL.mut, sw: 1 }); return p + srect(106, 52, 148, 118, { r: 10, f: '#26364a' }) + srect(140, 80, 80, 62, { r: 4, f: '#3a5a78', st: COL.blue }) + stext(180, 116, 'die silikon', { a: 'middle', s: 12 }) + stext(180, 44, 'bungkus', { a: 'middle', c: COL.mut, s: 11 }) + stext(62, 112, 'pin', { a: 'middle', c: COL.mut, s: 11 }) + stext(298, 112, 'pin', { a: 'middle', c: COL.mut, s: 11 }); }
-    },
-    { n: 'Blok', t: 'Di atas die, litar dibahagi kepada <b>blok fungsi</b>: contohnya blok pemproses, blok memori dan blok antara muka (I/O). Setiap blok ialah litar digital.',
-      s: () => srect(30, 20, 300, 190, { r: 6, f: '#1b2a3a' }) + srect(46, 36, 130, 80, { f: '#1f4e5f', st: COL.acc }) + stext(111, 80, 'Pemproses', { a: 'middle', b: 1, s: 13 }) + srect(186, 36, 130, 80, { f: '#3d3a5c', st: COL.vio }) + stext(251, 80, 'Memori', { a: 'middle', b: 1, s: 13 }) + srect(46, 128, 270, 66, { f: '#4a3b1f', st: COL.hi }) + stext(181, 166, 'Antara muka (I/O)', { a: 'middle', b: 1, s: 13 }) + stext(181, 14, 'pandangan atas die', { a: 'middle', c: COL.mut, s: 10 })
-    },
-    { n: 'Gate', t: 'Setiap blok dibina daripada <b>gate logik</b>. Contoh: <b>half adder</b> (menambah dua bit) hanya memerlukan satu gate XOR (untuk hasil tambah) dan satu gate AND (untuk carry).',
-      s: () => stext(6, 40, 'A', { b: 1 }) + stext(6, 104, 'B', { b: 1 }) + sline(22, 36, 44, 36) + sline(44, 36, 44, 132) + sline(44, 42, 66, 42) + sdot(44, 42) + sline(44, 132, 66, 132) + sdot(44, 132)
-        + sline(22, 100, 56, 100) + sline(56, 64, 56, 154) + sdot(56, 100) + sline(56, 64, 66, 64) + sdot(56, 64) + sline(56, 154, 66, 154) + sdot(56, 154)
+  let k = 0, vin = 0, A = 1, B = 1;
+  const box = h('div', { class: 'svgbox' }), cap = h('div', { class: 'callout', 'aria-live': 'polite' }), crumb = h('div', { class: 'stepper' }), ctl = h('div', { class: 'row', style: 'justify-content:center' });
+  const names = ['Cip (IC)', 'Blok', 'Gate', 'Transistor'];
+  names.forEach((n, i) => crumb.append(h('button', { class: 'sm', onclick: () => { k = i; draw(); } }, n)));
+  const zin = h('button', { class: 'sm pri', onclick: () => { k = Math.min(3, k + 1); draw(); } }, '🔍+ Zum masuk'), zout = h('button', { class: 'sm', onclick: () => { k = Math.max(0, k - 1); draw(); } }, '🔍− Zum keluar');
+  const tA = toggleBtn('A', () => A, v => { A = v; draw(); }), tB = toggleBtn('B', () => B, v => { B = v; draw(); }), tI = toggleBtn('In', () => vin, v => { vin = v; draw(); });
+  const L = [
+    () => { let p = ''; for (let i = 0; i < 7; i++) p += srect(88, 62 + i * 15, 18, 8, { r: 2, f: COL.mut, st: COL.mut, sw: 1 }) + srect(254, 62 + i * 15, 18, 8, { r: 2, f: COL.mut, st: COL.mut, sw: 1 }); return p + srect(106, 52, 148, 118, { r: 10, f: '#26364a' }) + srect(140, 80, 80, 62, { r: 4, f: '#3a5a78', st: COL.blue }) + stext(180, 116, 'die silikon', { a: 'middle' }) + stext(180, 44, 'bungkus', { a: 'middle', c: COL.mut, s: 11 }) + stext(62, 112, 'pin', { a: 'middle', c: COL.mut, s: 11 }) + stext(298, 112, 'pin', { a: 'middle', c: COL.mut, s: 11 }) + stext(180, 196, 'saiz: beberapa mm hingga cm', { a: 'middle', c: COL.mut, s: 11 }); },
+    () => srect(30, 20, 300, 190, { r: 6, f: '#1b2a3a' }) + srect(46, 36, 130, 80, { f: '#1f4e5f', st: COL.acc }) + stext(111, 80, 'Pemproses', { a: 'middle', b: 1, s: 13 }) + srect(186, 36, 130, 80, { f: '#3d3a5c', st: COL.vio }) + stext(251, 80, 'Memori', { a: 'middle', b: 1, s: 13 }) + srect(46, 128, 270, 66, { f: '#4a3b1f', st: COL.hi }) + stext(181, 166, 'Antara muka (I/O)', { a: 'middle', b: 1, s: 13 }) + stext(181, 14, 'pandangan atas die · blok bersaiz kira-kira mm', { a: 'middle', c: COL.mut, s: 10 }),
+    () => { const sum = A ^ B, car = A & B;
+      return stext(6, 40, 'A', { b: 1 }) + stext(6, 104, 'B', { b: 1 }) + stext(26, 30, A, { c: wc(A), s: 11, b: 1 }) + stext(26, 96, B, { c: wc(B), s: 11, b: 1 })
+        + sline(22, 36, 44, 36, wc(A)) + sline(44, 36, 44, 132, wc(A)) + sline(44, 42, 66, 42, wc(A)) + sdot(44, 42, wc(A)) + sline(44, 132, 66, 132, wc(A)) + sdot(44, 132, wc(A))
+        + sline(22, 100, 56, 100, wc(B)) + sline(56, 64, 56, 154, wc(B)) + sdot(56, 100, wc(B)) + sline(56, 64, 66, 64, wc(B)) + sdot(56, 64, wc(B)) + sline(56, 154, 66, 154, wc(B)) + sdot(56, 154, wc(B))
         + `<g transform="translate(66,20) scale(1.1)">${gateShape('XOR')}</g>` + `<g transform="translate(66,110) scale(1.1)">${gateShape('AND')}</g>`
-        + sline(187, 53, 250, 53, COL.mut) + sline(187, 143, 250, 143, COL.mut) + stext(256, 57, 'Sum (A XOR B)', { s: 12 }) + stext(256, 147, 'Carry (A AND B)', { s: 12 })
-    },
-    { n: 'Transistor', t: 'Setiap gate dibina daripada <b>transistor</b>, suis kecil yang dikawal oleh voltan. Gate NOT (inverter) = 1 transistor PMOS + 1 NMOS. Cip moden mengandungi <b>berbilion</b> transistor.',
-      s: () => sline(30, 20, 330, 20, COL.hi, 3) + stext(34, 15, 'VDD (1)', { c: COL.hi, s: 11 }) + sline(30, 208, 330, 208, COL.blue, 3) + stext(34, 224, 'GND (0)', { c: COL.blue, s: 11 })
-        + mosAt(160, 45, 'P', undefined, 'PMOS') + mosAt(160, 140, 'N', undefined, 'NMOS')
-        + sline(176, 20, 176, 53, COL.mut) + sline(176, 77, 176, 148, COL.mut) + sline(176, 172, 176, 208, COL.mut) + sdot(176, 112, COL.mut) + sline(176, 112, 290, 112) + stext(296, 116, 'Out', { b: 1 })
-        + sline(138, 65, 138, 160) + sline(60, 112, 138, 112) + sdot(138, 112) + stext(30, 116, 'In', { b: 1 })
-    }
+        + sline(187, 53, 250, 53, wc(sum)) + sline(187, 143, 250, 143, wc(car)) + stext(256, 50, 'Sum = ' + sum, { b: 1, c: wc(sum) }) + stext(256, 66, '(A XOR B)', { s: 11, c: COL.mut }) + stext(256, 140, 'Carry = ' + car, { b: 1, c: wc(car) }) + stext(256, 156, '(A AND B)', { s: 11, c: COL.mut }) + stext(180, 206, 'gate bersaiz kira-kira µm', { a: 'middle', c: COL.mut, s: 10 }); },
+    () => { const nOn = !!vin, pOn = !vin, out = pOn ? 1 : 0; const cu = pOn ? COL.hi : COL.off, cd = nOn ? COL.blue : COL.off;
+      return sline(30, 20, 330, 20, COL.hi, 3) + stext(34, 15, 'VDD (1)', { c: COL.hi, s: 11 }) + sline(30, 208, 330, 208, COL.blue, 3) + stext(34, 224, 'GND (0)', { c: COL.blue, s: 11 })
+        + mosAt(160, 45, 'P', pOn, '') + mosAt(160, 140, 'N', nOn, '') + stext(200, 70, 'PMOS: ' + (pOn ? 'ON' : 'OFF'), { s: 12, b: 1, c: pOn ? COL.on : COL.bad }) + stext(200, 165, 'NMOS: ' + (nOn ? 'ON' : 'OFF'), { s: 12, b: 1, c: nOn ? COL.on : COL.bad })
+        + sline(176, 20, 176, 53, cu) + sline(176, 77, 176, 112, cu) + sline(176, 112, 176, 148, cd) + sline(176, 172, 176, 208, cd) + sdot(176, 112, out ? COL.hi : COL.blue) + sline(176, 112, 290, 112, out ? COL.hi : COL.blue) + stext(296, 116, 'Out = ' + out, { b: 1, c: out ? COL.hi : COL.blue, s: 12 })
+        + sline(138, 65, 138, 160, wc(vin)) + sline(60, 112, 138, 112, wc(vin)) + sdot(138, 112, wc(vin)) + stext(8, 100, 'In = ' + vin, { b: 1, c: wc(vin), s: 12 }); }
   ];
-  let k = 0;
-  const box = h('div', { class: 'svgbox' }), cap = h('div', { class: 'callout', 'aria-live': 'polite' }), crumb = h('div', { class: 'stepper' });
-  levels.forEach((l, i) => crumb.append(h('button', { class: 'sm', onclick: () => { k = i; draw(); } }, l.n)));
+  const T = [
+    '<b>IC</b> (integrated circuit) ialah litar elektronik yang dibina di atas satu keping silikon kecil, dipanggil <b>die</b>. Die dimasukkan ke dalam bungkus dan disambung kepada <b>pin</b> di luar.',
+    'Di atas die, litar dibahagi kepada <b>blok fungsi</b>: contohnya pemproses, memori dan antara muka (I/O). Kebanyakan blok ialah litar digital (sesetengah, seperti I/O, bercampur dengan litar analog).',
+    'Setiap blok digital dibina daripada <b>gate logik</b>. Contoh: <b>half adder</b> (menambah dua bit) = satu gate XOR (Sum) + satu gate AND (Carry). <b>Tekan A dan B</b>: warna hijau = 1, kelabu = 0.',
+    'Setiap gate dibina daripada <b>transistor</b> (puluhan hingga ratusan nm; kursus ini guna 180 nm dan 50 nm). Gate NOT (inverter) = 1 PMOS + 1 NMOS. <b>Tekan In</b>: hanya satu transistor ON pada satu masa, jadi Out sentiasa songsang daripada In. Cip moden mengandungi <b>berbilion</b> transistor.'
+  ];
   function draw() {
     crumb.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === k));
-    box.innerHTML = ''; const s = svg(360, 232, GSTYLE + levels[k].s()); s.setAttribute('aria-label', 'Rajah: ' + levels[k].n); box.append(s);
-    cap.innerHTML = levels[k].t;
+    box.innerHTML = ''; const s = svg(360, 232, GSTYLE + L[k]()); s.setAttribute('aria-label', 'Rajah: ' + names[k]); box.append(s);
+    cap.innerHTML = T[k]; zin.disabled = k === 3; zout.disabled = k === 0;
+    ctl.innerHTML = ''; if (k === 2) ctl.append(tA, tB); if (k === 3) ctl.append(tI); [tA, tB, tI].forEach(b => b.upd && b.upd());
   }
   draw();
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Zum ke dalam cip: dari luar hingga transistor</b>' }), crumb, box, cap,
-    h('div', { class: 'row', style: 'justify-content:center' }, h('button', { class: 'sm', disabled: false, onclick: () => { k = Math.max(0, k - 1); draw(); } }, '🔍− Zum keluar'), h('button', { class: 'sm pri', onclick: () => { k = Math.min(3, k + 1); draw(); } }, '🔍+ Zum masuk')));
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Zum ke dalam cip: dari luar hingga transistor</b>' }), crumb, box, ctl, cap, h('div', { class: 'row', style: 'justify-content:center' }, zout, zin));
 }
 
 function voltageLab() {
-  const VDD = 1.8; let v = 0.2;
+  const VDD = 1.8, lo = 0.3 * VDD, hi = 0.7 * VDD; let v = 0.2, noise = false; const N = 0.15;
   const sl = h('input', { type: 'range', min: 0, max: VDD, step: 0.01, value: v, 'aria-label': 'voltan pada wayar' });
-  const box = svgBox(360, 330, () => {
-    const lo = 0.3 * VDD, hi = 0.7 * VDD, X = 60, W = 60, T = 16, B = 196, y = u => B - (u / VDD) * (B - T);
-    const read = v <= lo ? ['0', COL.blue, 'logik 0'] : v >= hi ? ['1', COL.on, 'logik 1'] : ['?', COL.bad, 'zon tak pasti'];
-    const wx = 40, wy1 = 262, wy0 = 304, ww = 28;
-    const wave = spath(`M${wx} ${wy0} H${wx + 40} L${wx + 40 + ww} ${wy1} H${wx + 150} L${wx + 150 + ww} ${wy0} H${wx + 210} L${wx + 210 + ww} ${wy1} H${wx + 290}`, COL.acc, 3);
+  const nb = h('button', { class: 'sm', onclick: () => { noise = !noise; nb.classList.toggle('on', noise); box.render(); } }, '〰️ Tambah hingar ±0.15 V');
+  const zone = u => u <= lo ? 0 : u >= hi ? 1 : 2;
+  const box = svgBox(360, 336, () => {
+    const X = 70, W = 56, T = 16, B = 196, y = u => B - (Math.max(0, Math.min(VDD, u)) / VDD) * (B - T);
+    const zs = noise ? [zone(v - N), zone(v + N)] : [zone(v)];
+    const stable = zs.every(z => z === zs[0]);
+    const read = !stable ? ['?', COL.bad, 'bacaan tidak stabil'] : zs[0] === 0 ? ['0', COL.blue, 'logik 0'] : zs[0] === 1 ? ['1', COL.on, 'logik 1'] : ['?', COL.bad, 'zon tak pasti'];
+    const wy1 = 268, wy0 = 312, yw = u => wy0 - (u / VDD) * (wy0 - wy1);
+    const wx = 30, ww = 26;
+    const wave = spath(`M${wx} ${wy0} H${wx + 50} L${wx + 50 + ww} ${wy1} H${wx + 160} L${wx + 160 + ww} ${wy0} H${wx + 220} L${wx + 220 + ww} ${wy1} H${wx + 300}`, COL.acc, 3);
+    const ly = Math.max(24, Math.min(192, y(v)));
     return srect(X, y(lo), W, B - y(lo), { r: 0, f: 'rgba(56,189,248,.25)', st: 'none', sw: 0 }) + srect(X, y(hi), W, y(lo) - y(hi), { r: 0, f: 'rgba(248,113,113,.22)', st: 'none', sw: 0 }) + srect(X, T, W, y(hi) - T, { r: 0, f: 'rgba(74,222,128,.25)', st: 'none', sw: 0 })
       + srect(X, T, W, B - T, { r: 0, f: 'none', st: COL.mut, sw: 2 })
-      + stext(X - 6, y(VDD) + 4, '1.8 V', { a: 'end', s: 11, c: COL.mut }) + stext(X - 6, y(0) + 4, '0 V', { a: 'end', s: 11, c: COL.mut })
-      + stext(X + W / 2, y(0.85 * VDD) + 5, '1', { a: 'middle', b: 1, s: 16, c: COL.on }) + stext(X + W / 2, y((lo + hi) / 2) + 5, '?', { a: 'middle', b: 1, s: 16, c: COL.bad }) + stext(X + W / 2, y(0.15 * VDD) + 5, '0', { a: 'middle', b: 1, s: 16, c: COL.blue })
-      + sline(X - 8, y(v), X + W + 10, y(v), COL.hi, 4) + sdot(X + W + 10, y(v), COL.hi, 6)
-      + stext(X + W + 22, y(v) + 4, v.toFixed(2) + ' V', { s: 13, b: 1, c: COL.hi })
-      + stext(200, 60, 'Bacaan litar digital:', { s: 12, c: COL.mut }) + stext(200, 92, read[0], { s: 30, b: 1, c: read[1] }) + stext(200, 114, '(' + read[2] + ')', { s: 12, c: read[1] })
-      + stext(200, 150, 'Ambang contoh:', { s: 11, c: COL.mut }) + stext(200, 166, '≤ 30% VDD → 0', { s: 11, c: COL.blue }) + stext(200, 182, '≥ 70% VDD → 1', { s: 11, c: COL.on })
-      + stext(180, 232, 'Isyarat sebenar bila masa berlalu (peralihan tak serta-merta)', { a: 'middle', s: 11, c: COL.mut }) + wave + stext(wx + 100, wy1 - 6, '1', { a: 'middle', c: COL.on, s: 12, b: 1 }) + stext(wx + 18, wy0 - 6, '0', { a: 'middle', c: COL.blue, s: 12, b: 1 });
+      + stext(X - 6, y(VDD) + 4, '1.8 V', { a: 'end', s: 10, c: COL.mut }) + stext(X - 6, y(hi) + 4, hi.toFixed(2) + ' V', { a: 'end', s: 10, c: COL.on }) + stext(X - 6, y(lo) + 4, lo.toFixed(2) + ' V', { a: 'end', s: 10, c: COL.blue }) + stext(X - 6, y(0) + 4, '0 V', { a: 'end', s: 10, c: COL.mut })
+      + stext(X + 14, y(0.85 * VDD) + 5, '1', { a: 'middle', b: 1, s: 15, c: COL.on }) + stext(X + 14, y((lo + hi) / 2) + 5, '?', { a: 'middle', b: 1, s: 15, c: COL.bad }) + stext(X + 14, y(0.15 * VDD) + 5, '0', { a: 'middle', b: 1, s: 15, c: COL.blue })
+      + (noise ? srect(X + 28, y(Math.min(VDD, v + N)), W - 28, y(Math.max(0, v - N)) - y(Math.min(VDD, v + N)), { r: 0, f: 'rgba(251,191,36,.35)', st: 'none', sw: 0 }) : '')
+      + sline(X + 26, y(v), X + W + 8, y(v), COL.hi, 4) + sdot(X + W + 8, y(v), COL.hi, 6) + stext(X + W + 20, ly + 4, v.toFixed(2) + ' V', { s: 13, b: 1, c: COL.hi })
+      + stext(228, 52, 'Bacaan:', { s: 12, c: COL.mut }) + stext(228, 86, read[0], { s: 30, b: 1, c: read[1] }) + stext(228, 106, read[2], { s: 11, c: read[1] })
+      + stext(228, 150, '≤ 30% VDD → 0', { s: 11, c: COL.blue }) + stext(228, 166, '≥ 70% VDD → 1', { s: 11, c: COL.on }) + stext(228, 182, '(ambang contoh)', { s: 10, c: COL.mut })
+      + stext(180, 240, 'Isyarat sebenar melawan masa: peralihan ambil masa', { a: 'middle', s: 11, c: COL.mut })
+      + srect(wx, yw(hi), 310, yw(lo) - yw(hi), { r: 0, f: 'rgba(248,113,113,.2)', st: 'none', sw: 0 }) + `<line x1="${wx}" y1="${yw(v)}" x2="${wx + 310}" y2="${yw(v)}" stroke="${COL.hi}" stroke-width="2" stroke-dasharray="5 4"/>` + wave
+      + stext(wx + 100, wy1 - 6, '1', { a: 'middle', c: COL.on, b: 1 }) + stext(wx + 18, wy0 - 6, '0', { a: 'middle', c: COL.blue, b: 1 }) + stext(wx + 62, (wy0 + wy1) / 2 + 4, 'zon ?', { s: 10, c: COL.bad });
   }, 'Paras voltan dan tafsiran digital');
   sl.oninput = () => { v = +sl.value; box.render(); };
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Seret voltan pada satu wayar, lihat bagaimana ia dibaca</b>' }), box, h('label', { class: 'l' }, 'Voltan pada wayar (V)'), sl,
-    P('<span class="mut">Ambang 30% dan 70% VDD hanyalah <b>contoh umum</b>. Nilai sebenar bergantung pada teknologi (Bab 7–8). Perkara penting: ada <b>zon tak pasti</b>, dan isyarat sebenar mengambil masa untuk beralih.</span>'));
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Seret voltan pada satu wayar, lihat bagaimana ia dibaca</b>' }), box, h('label', { class: 'l' }, 'Voltan pada wayar (V)'), sl, h('div', { class: 'row' }, nb),
+    callout('<b>Kenapa digital?</b> Selagi voltan kekal dalam zon 0 atau zon 1, <b>hingar kecil tak mengubah bacaan</b>. Tekan “Tambah hingar” di sekitar 0.2 V (stabil), kemudian di sekitar 0.54 V (tidak stabil). Ambang 30%/70% ialah <b>contoh umum</b>; nilai sebenar bergantung teknologi (Bab 7–8).'));
+}
+
+function clockLab() {
+  const sf = h('input', { type: 'range', min: 100, max: 1000, step: 50, value: 500, 'aria-label': 'frekuensi clock dalam MHz' });
+  const box = svgBox(360, 150, () => {
+    const f = +sf.value, T = 1000 / f; const x0 = 40, pw = 70, y1 = 40, y0 = 90; let d = `M${x0} ${y0}`;
+    for (let i = 0; i < 4; i++) { const x = x0 + i * pw; d += ` L${x + 4} ${y1} H${x + pw / 2} L${x + pw / 2 + 4} ${y0} H${x + pw}`; }
+    return spath(d, COL.hi, 3) + stext(10, y1 + 4, '1', { c: COL.on, b: 1 }) + stext(10, y0 + 4, '0', { c: COL.blue, b: 1 }) + stext(x0 + 2, 24, '↑ tepi naik (rising edge)', { s: 11, c: COL.on }) + stext(x0 + pw / 2 + 4, 112, '↓ tepi turun', { s: 11, c: COL.blue })
+      + sline(x0 + 4, 124, x0 + pw + 4, 124, COL.pink, 2) + stext(x0 + pw / 2 + 4, 140, 'satu tempoh T = ' + T.toFixed(2) + ' ns', { a: 'middle', s: 12, b: 1, c: COL.pink }) + stext(x0 + 4 * pw - 4, 24, 'f = ' + f + ' MHz', { a: 'end', s: 12, b: 1 });
+  }, 'Isyarat clock: tepi naik, tepi turun dan tempoh');
+  sf.oninput = () => box.render();
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Clock: denyut berulang yang menyelaraskan litar</b>' }), box, h('label', { class: 'l' }, 'Frekuensi clock (MHz)'), sf,
+    P('<span class="mut">Frekuensi f = 1 / tempoh T. Contoh: 500 MHz → T = 2 ns. Dalam litar berjujukan (Bab 5–6), memori hanya mengemas kini pada <b>tepi</b> clock, dan semua bahagian ikut denyut yang sama.</span>'));
 }
 
 function swHwLab() {
-  let a = 1, b = 1, c = 0, pc = 0, X = null, Y = null, snap = null;
-  const bs = [toggleBtn('a', () => a, v => { a = v; draw(); }), toggleBtn('b', () => b, v => { b = v; draw(); }), toggleBtn('c', () => c, v => { c = v; draw(); })];
-  const left = h('div', { class: 'card', style: 'margin:0' }), svgb = svgBox(300, 170, () => {
-    const x = a & b, y = x | c;
-    return gateAt('AND', 70, 14, 0.9, a, b, x) + gateAt('OR', 70, 96, 0.9, x, c, y).replace('', '') + stext(8, 40, 'a', { b: 1 }) + stext(8, 62, 'b', { b: 1 }) + stext(8, 142, 'c', { b: 1 })
-      + sline(24, 36, 70, 36 + 0, wc(a)) + sline(24, 58, 70, 58, wc(b)) + sline(24, 138, 70, 138, wc(c)) + sline(24, 138, 70, 138, wc(c))
-      + stext(172, 66, 'x = ' + x, { b: 1, c: wc(x) }) + stext(172, 146, 'y = ' + y, { b: 1, c: wc(y) });
-  }, 'Litar hardware: a dan b ke gate AND, hasilnya dan c ke gate OR');
-  function stale() { return snap && (snap.a !== a || snap.b !== b || snap.c !== c); }
+  let a = 1, b = 1, c = 0, pc = 0, X = null, Y = null, ux = null, uy = null;
+  let hw = { a: 1, b: 1, c: 0 }, tm = null, calc = false;
+  const setIn = (k, v) => { if (k === 'a') a = v; if (k === 'b') b = v; if (k === 'c') c = v; calc = true; clearTimeout(tm); tm = setTimeout(() => { hw = { a, b, c }; calc = false; svgb.render(); txt2(); }, 220); draw(); };
+  const bs = [toggleBtn('a', () => a, v => setIn('a', v)), toggleBtn('b', () => b, v => setIn('b', v)), toggleBtn('c', () => c, v => setIn('c', v))];
+  const left = h('div', { class: 'card', style: 'margin:0' }), txt = h('div', { class: 'callout', 'aria-live': 'polite' });
+  const svgb = svgBox(330, 130, () => {
+    const x = hw.a & hw.b, y = x | hw.c, K = 0.9;
+    return stext(4, 36, 'a', { b: 1 }) + stext(4, 54, 'b', { b: 1 }) + stext(4, 100, 'c', { b: 1 })
+      + sline(16, 32, 30, 32, wc(hw.a)) + sline(16, 50, 30, 50, wc(hw.b)) + sline(16, 96, 190, 96, wc(hw.c))
+      + gateAt('AND', 30, 14, K, hw.a, hw.b, x) + gateAt('OR', 190, 60, K, x, hw.c, y)
+      + sline(129, 41, 160, 41, wc(x)) + sline(160, 41, 160, 78, wc(x)) + sline(160, 78, 190, 78, wc(x))
+      + stext(134, 36, 'x=' + x, { s: 12, b: 1, c: wc(x) }) + stext(296, 80, 'y=' + y, { s: 12, b: 1, c: wc(y) }) + stext(214, 124, 'OR', { s: 10, c: COL.mut }) + stext(54, 12, 'AND', { s: 10, c: COL.mut });
+  }, 'Litar hardware: a dan b ke gate AND menghasilkan x; x dan c ke gate OR menghasilkan y');
+  function stale() { return (X !== null && (ux.a !== a || ux.b !== b)) || (Y !== null && uy.c !== c) || (Y !== null && X !== null && (ux.a !== a || ux.b !== b)); }
+  function txt2() { txt.innerHTML = calc ? '<b>Hardware:</b> isyarat sedang bergerak melalui gate…' : '<b>Hardware</b> (rajah bawah): selepas awak tukar input, <b>x dan y berubah sendiri</b> tanpa perlu apa-apa arahan; hanya perlu menunggu lengah gate yang sangat kecil (kira-kira puluhan picosaat, lihat Bab 8). <b>Program</b>: nilai tidak berubah sehingga baris itu dijalankan lagi.'; }
   function draw() {
     const code = ['x = a & b', 'y = x | c'];
     left.innerHTML = '<b>Program (CPU jalankan baris demi baris)</b>';
     code.forEach((ln, i) => left.append(h('div', { style: `font-family:monospace;padding:4px 8px;border-radius:8px;margin:4px 0;background:${pc === i ? 'rgba(45,212,191,.28)' : 'var(--card2)'}` }, (pc === i ? '▶ ' : '   ') + ln)));
     left.append(h('div', { html: `x = <b>${X === null ? '?' : X}</b> &nbsp; y = <b>${Y === null ? '?' : Y}</b>` }));
-    if (stale()) left.append(h('div', { class: 'res bad' }, '⚠ a/b/c sudah berubah tetapi x dan y masih nilai lama sehingga program dijalankan semula.'));
-    left.append(h('div', { class: 'row' }, h('button', { class: 'sm pri', onclick: step }, pc >= 2 ? '↻ Jalankan semula' : '▶ Jalankan baris ' + (pc + 1))));
-    svgb.render();
-    txt.innerHTML = `<b>Hardware</b> (bawah): ubah a, b atau c dan <b>x, y berubah serta-merta</b>, kerana kedua-dua gate sentiasa wujud dan aktif. <b>Program</b>: nilai hanya dikemas kini apabila baris dijalankan.`;
+    if (stale()) left.append(h('div', { class: 'res bad' }, '⚠ Nilai di atas dikira dengan input lama. Program tidak tahu input sudah berubah.'));
+    left.append(h('div', { class: 'row' }, h('button', { class: 'sm pri', onclick: step }, pc >= 2 ? '↻ Set semula program' : '▶ Jalankan baris ' + (pc + 1))));
+    txt2();
   }
-  function step() { if (pc >= 2) { pc = 0; X = Y = null; snap = null; draw(); return; } if (pc === 0) { X = a & b; snap = { a, b, c }; } else { Y = X | c; snap = { a, b, c }; } pc++; draw(); }
-  const txt = h('div', { class: 'callout' });
-  const w = card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Program lawan litar: input yang sama, cara kerja berbeza</b>' }), h('div', { class: 'row', style: 'justify-content:center' }, bs), left, h('div', { class: 'mut', style: 'margin-top:8px' }, 'Hardware (litar sebenar):'), svgb, txt);
+  function step() { if (pc >= 2) { pc = 0; X = Y = null; ux = uy = null; draw(); return; } if (pc === 0) { X = a & b; ux = { a, b }; } else { Y = X | c; uy = { c }; } pc++; draw(); }
+  const w = card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Program lawan litar: input yang sama, cara kerja berbeza</b>' }), P('<span class="mut">Tukar a, b, c. Jalankan program baris demi baris. Kemudian tukar input <i>selepas</i> program dijalankan, dan banding dengan litar.</span>'), h('div', { class: 'row', style: 'justify-content:center' }, bs), left, h('div', { class: 'mut', style: 'margin-top:8px' }, 'Hardware (litar sebenar; hijau = 1, kelabu = 0):'), svgb, txt);
   draw(); return w;
 }
 
 function slackLabV2() {
   const sd = h('input', { type: 'range', min: 1.7, max: 2.3, step: 0.05, value: 2.05, 'aria-label': 'masa laluan data dalam ns' }), cb = h('div'), out = h('div', { class: 'big' });
-  const box = svgBox(360, 120, () => {
-    const d = +sd.value, P = 2.0, sl = +(P - d).toFixed(2), sc = 140 / 2.3, x0 = 110;
+  const box = svgBox(360, 130, () => {
+    const d = +sd.value, P = 2.0, sl = +(P - d).toFixed(2), sc = 120 / 2.3, x0 = 110, ex = x0 + P * sc;
     return stext(8, 32, 'Tempoh clock', { s: 11, c: COL.mut }) + srect(x0, 16, P * sc, 24, { r: 4, f: '#26364a', st: COL.hi }) + stext(x0 + P * sc / 2, 33, '2.00 ns', { a: 'middle', s: 12 })
       + stext(8, 74, 'Laluan data', { s: 11, c: COL.mut }) + srect(x0, 58, d * sc, 24, { r: 4, f: d <= P ? '#1f5a3c' : '#6a2a2a', st: d <= P ? COL.on : COL.bad }) + stext(x0 + d * sc / 2, 75, d.toFixed(2) + ' ns', { a: 'middle', s: 12 })
-      + sline(x0 + P * sc, 10, x0 + P * sc, 92, COL.hi, 2) + stext(x0, 108, sl > 0 ? 'slack = +' + sl.toFixed(2) + ' ns (selamat)' : sl === 0 ? 'slack = 0 ns' : 'slack = ' + sl.toFixed(2) + ' ns (terlambat)', { s: 12, b: 1, c: sl > 0 ? COL.on : sl === 0 ? COL.hi : COL.bad });
+      + (sl > 0 ? srect(x0 + d * sc, 58, sl * sc, 24, { r: 0, f: 'rgba(74,222,128,.35)', st: 'none', sw: 0 }) : sl < 0 ? srect(ex, 58, -sl * sc, 24, { r: 0, f: 'rgba(248,113,113,.45)', st: 'none', sw: 0 }) : '')
+      + `<line x1="${ex}" y1="8" x2="${ex}" y2="94" stroke="${COL.hi}" stroke-width="2" stroke-dasharray="4 3"/>` + stext(ex + 4, 12, 'tepi clock seterusnya', { s: 10, c: COL.hi })
+      + stext(x0, 112, sl > 0 ? 'slack = +' + sl.toFixed(2) + ' ns (data sampai sebelum tepi)' : sl === 0 ? 'slack = 0 ns (tepat pada tepi)' : 'slack = ' + sl.toFixed(2) + ' ns (data sampai selepas tepi)', { s: 12, b: 1, c: sl > 0 ? COL.on : sl === 0 ? COL.hi : COL.bad });
   }, 'Bar tempoh clock dan masa laluan data');
   function draw() {
     const v = +(2.0 - +sd.value).toFixed(2), idx = v > 0.0001 ? 2 : (Math.abs(v) < 0.0001 ? 4 : 6);
@@ -1551,8 +1582,8 @@ function slackLabV2() {
 function flowDiagram() {
   const steps = [
     ['Spesifikasi', 'Apa cip mesti buat: kelajuan, kuasa, saiz, kos.', 'Dokumen, simulator peringkat tinggi (MATLAB/Simulink)', 0],
-    ['Senibina (HW/SW)', 'Bahagi kerja: apa dalam hardware (selari, laju) dan apa dalam software (jujukan, fleksibel). Contoh slide: satu pemproses untuk MAC, satu untuk PHY.', 'Blok diagram', 0],
-    ['RTL (Verilog)', 'Tulis hardware sebagai kod: register disambung oleh persamaan Boolean. Bebas teknologi.', 'Verilog / VHDL', 1],
+    ['Senibina (HW/SW)', 'Putuskan tugas mana dibuat oleh hardware (laju, selari) dan mana oleh software yang berjalan pada pemproses (fleksibel, berjujukan).', 'Blok diagram', 0],
+    ['RTL (Verilog)', 'Tulis hardware sebagai teks dalam bahasa Verilog: apa yang disimpan dan bagaimana ia dikira daripada input. Verilog menerangkan litar; ia bukan program yang dijalankan.', 'Verilog / VHDL', 1],
     ['Simulasi fungsi', 'Uji dengan testbench: adakah logik betul sebelum jadi litar?', 'Simulator Verilog; DSCH untuk skematik', 1],
     ['Synthesis', 'Alat menukar RTL kepada gate sebenar daripada pustaka sel.', 'Alat synthesis (EDA)', 0],
     ['Layout (place & route)', 'Lukis transistor sebenar: lapisan diffusion, poly, metal, dan wayar.', 'Microwind / alat layout', 1],
@@ -1563,49 +1594,55 @@ function flowDiagram() {
   function draw() {
     col.innerHTML = '';
     steps.forEach((s, k) => {
-      col.append(h('button', { class: 'chitem' + (k === i ? ' on' : ''), style: `padding:8px 12px;min-height:44px;${s[3] ? 'border-color:var(--acc)' : ''}`, onclick: () => { i = k; draw(); } },
-        h('div', { class: 'ic', style: 'font-size:15px;font-weight:700;width:26px' }, String(k + 1)), h('div', { class: 'tt' }, h('b', {}, s[0]), s[3] ? h('span', {}, 'dibuat dalam kursus ini') : null)));
+      col.append(h('button', { class: 'chitem' + (k === i ? ' on' : ''), style: 'padding:8px 12px;min-height:44px', onclick: () => { i = k; draw(); } },
+        h('div', { class: 'ic', style: 'font-size:15px;font-weight:700;width:26px' }, String(k + 1)), h('div', { class: 'tt' }, h('b', {}, s[0] + (s[3] ? '  ✓' : '')), s[3] ? h('span', {}, 'dibuat dalam kursus ini') : null)));
       if (k < steps.length - 1) col.append(h('div', { style: 'text-align:center;color:var(--mut);line-height:1' }, '▼'));
     });
     const s = steps[i]; det.innerHTML = `<b>${i + 1}. ${s[0]}</b><br>${s[1]}<br><span class="mut">Alat: ${s[2]}</span>`;
   }
   draw();
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Aliran reka bentuk ASIC. Langkah bertanda hijau ialah bahagian kursus ini</b>' }), col, det);
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Aliran reka bentuk ASIC. Langkah bertanda ✓ ialah bahagian kursus ini</b>' }), col, det);
 }
 
 function roadmapDiagram() {
-  const L = [
-    ['Bab 11–13', 'Alat, kertas kerja, peperiksaan', 10, '#4a3b1f', COL.hi], ['Bab 9–10', 'Verilog: tulis semua di bawah sebagai kod', 8, '#3d3a5c', COL.vio], ['Bab 6', 'Counter, register, FSM', 5, '#1f4e5f', COL.acc],
-    ['Bab 4–5', 'Gabungan (adder) dan memori (latch, flip-flop)', 3, '#1f4e5f', COL.acc], ['Bab 3', 'Boolean dan gate', 2, '#26364a', COL.blue], ['Bab 2', 'Nombor binari dan hex', 1, '#26364a', COL.blue], ['Bab 7–8', 'Transistor, CMOS, delay, kuasa (di bawah gate)', 6, '#5a2a3a', COL.pink]
-  ];
+  const ladder = [['Verilog: tulis semua di bawah sebagai teks', 'Bab 9–10', 8, '#3d3a5c', COL.vio], ['Counter, register, FSM', 'Bab 6', 5, '#1f4e5f', COL.acc], ['Memori (latch, flip-flop) dan litar gabungan (adder)', 'Bab 4–5', 3, '#1f4e5f', COL.acc], ['Gate dan algebra Boolean', 'Bab 3', 2, '#26364a', COL.blue], ['Transistor dan CMOS: apa yang ada <i>di bawah</i> gate', 'Bab 7–8', 6, '#5a2a3a', COL.pink]];
   const w = h('div', { class: 'grid' });
-  L.forEach(l => w.append(h('button', { style: `text-align:left;border-color:${l[4]};background:${l[3]};color:#e8eef5`, onclick: () => go(l[2]) }, h('b', {}, l[0] + ': '), l[1])));
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Peta kursus. Ketuk untuk terus ke bab itu</b>' }), w, P('<span class="mut">Urutan belajar: bit → gate → memori → <b>transistor</b> → Verilog → alat. Bab 7–8 menerangkan apa yang ada <i>di bawah</i> gate.</span>'));
+  w.append(h('div', { class: 'mut', style: 'text-align:center;font-size:13px' }, '⬆ lebih abstrak (lebih dekat dengan kod)'));
+  ladder.forEach(l => w.append(h('button', { style: `text-align:left;border-color:${l[4]};background:${l[3]};color:#e8eef5`, onclick: () => go(l[2]) }, h('b', {}, l[1] + ': '), h('span', { html: l[0] }))));
+  w.append(h('div', { class: 'mut', style: 'text-align:center;font-size:13px' }, '⬇ lebih fizikal (lebih dekat dengan silikon)'));
+  const ord = ['Mula', 'Nombor', 'Boolean & gate', 'Gabungan', 'Memori', 'Counter & FSM', 'Transistor', 'CMOS, delay, kuasa', 'Verilog asas', 'Verilog berjujukan', 'Alat', 'Kertas kerja', 'Peperiksaan'];
+  const path = h('div', { class: 'stepper' }, ord.map((n, i) => h('button', { class: 'sm', style: 'text-align:left', onclick: () => go(i) }, `${i + 1}. ${n}`)));
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Peta kursus: lapisan abstraksi dan urutan belajar. Ketuk untuk terus ke bab</b>' }), w, P('<b>Urutan belajar (Bab 1 → 13):</b>'), path);
 }
 
 CH[0] = {
-  icon: '🧭', title: 'Mula di Sini: Peta Jalan', sub: 'Apa itu cip, dan apa yang kita pelajari', min: 25, render(r) {
+  icon: '🧭', title: 'Mula di Sini: Peta Jalan', sub: 'Apa itu cip, dan apa yang kita pelajari', min: 30, render(r) {
     r.append(h('h1', {}, 'Apa itu IC, dan apa kerja IC designer?'),
+      callout('<b>Selepas bab ini, awak boleh:</b><ol style="margin:6px 0 0 18px;padding:0"><li>menerangkan struktur cip: cip → blok → gate → transistor;</li><li>menerangkan bagaimana 0 dan 1 diwakili oleh voltan, dan apa itu clock;</li><li>menerangkan beza antara program dan litar, serta langkah utama reka bentuk cip.</li></ol>'),
       P('<b>IC</b> (integrated circuit) ialah litar elektronik yang dibina atas satu keping silikon. Semua yang digital dalam peranti, daripada kalkulator hingga telefon, dikira oleh litar jenis ini. Kerja <b>IC designer</b> ialah menerangkan litar itu, menguji ia berfungsi, dan menyediakannya untuk dikilangkan.'),
       H2('Dari cip kepada transistor', '🔍'),
-      P('Sebuah cip ialah <b>hierarki</b>: cip → blok → gate → transistor. Seret ke dalam setiap peringkat dan baca apa yang ada di situ.'), chipZoom(),
+      P('Sebuah cip ialah <b>hierarki</b>: cip → blok → gate → transistor. Ketuk setiap peringkat dan baca apa yang ada di situ.'), chipZoom(),
       quiz('c0z1', 'Dalam hierarki cip, urutan dari besar ke kecil ialah…', ['transistor → gate → blok → cip', 'cip → blok → gate → transistor', 'cip → gate → blok → transistor', 'blok → cip → transistor → gate'], 1, 'Cip mengandungi blok; blok mengandungi gate; gate dibina daripada transistor.', 'Zum masuk dalam rajah dan baca tajuk peringkat satu per satu.'));
     r.append(H2('Bagaimana 0 dan 1 diwakili?', '⚡'),
-      P('Dalam litar, 0 dan 1 ialah <b>aras voltan</b> pada wayar: voltan rendah (hampir 0 V, GND) bermaksud logik <b>0</b>; voltan tinggi (hampir VDD, voltan bekalan) bermaksud logik <b>1</b>. Antaranya ada <b>zon tak pasti</b>, dan peralihan antara 0 dan 1 mengambil masa.'), voltageLab(),
-      quiz('c0v1', 'Wayar berada pada voltan di zon tengah (antara 0 dan 1). Apa yang betul?', ['ia dibaca sebagai 1', 'ia dibaca sebagai 0', 'ia di zon tak pasti: bukan digital yang boleh dipercayai', 'ia dibaca sebagai 0.5'], 2, 'Litar digital direka supaya isyarat tidak tinggal di zon tengah, kecuali sekejap semasa peralihan.', 'Cari kawasan merah dalam rajah.'));
+      P('Cip digital menggunakan dua aras sahaja. Voltan rendah (hampir 0 V, dipanggil GND) bermaksud logik <b>0</b>; voltan tinggi (hampir <b>VDD</b>, voltan bekalan) bermaksud logik <b>1</b>. Antaranya ada <b>zon tak pasti</b>, dan peralihan antara 0 dan 1 mengambil masa.'), voltageLab(),
+      quiz('c0v1', 'Wayar berada pada voltan di zon tengah (antara 0 dan 1). Apa yang betul?', ['ia dibaca sebagai 1', 'ia dibaca sebagai 0', 'ia di zon tak pasti: bukan digital yang boleh dipercayai', 'ia dibaca sebagai 0.5'], 2, 'Litar digital direka supaya isyarat tidak tinggal di zon tengah, kecuali sekejap semasa peralihan.', 'Cari kawasan merah dalam rajah.'),
+      quiz('c0v2', 'Voltan 0.2 V ditambah hingar ±0.15 V (julat 0.05–0.35 V). Dengan ambang contoh 0.54 V, apa yang berlaku?', ['bacaan tetap 0 (hingar tak menjejaskan)', 'bacaan bertukar antara 0 dan 1', 'bacaan jadi tak stabil', 'litar rosak'], 0, 'Seluruh julat masih dalam zon 0, jadi bacaan kekal 0. Itulah kelebihan isyarat digital.', 'Hidupkan hingar dan lihat sama ada jalur kuning keluar daripada zon biru.'));
+    r.append(H2('Clock', '⏱️'), P('Banyak litar (terutama yang menyimpan nilai) dikemas kini pada saat tertentu sahaja. Saat itu ditentukan oleh <b>clock</b>: isyarat 0/1 yang berayun berulang-ulang. Kita biasa melihat <b>tepi naik</b> (0→1) sebagai saat kemas kini.'), clockLab(),
+      quiz('c0k1', 'Clock 500 MHz mempunyai tempoh (T) berapa?', ['0.5 ns', '2 ns', '5 ns', '500 ns'], 1, 'T = 1 / f = 1 / 500 MHz = 2 ns.', 'Tetapkan slider pada 500 MHz dan baca T.'));
     r.append(H2('Program lawan litar', '⚙️'),
-      P('Dalam software, baris kod dilaksanakan <b>satu demi satu</b> dan nilai berubah hanya bila baris dijalankan. Dalam hardware, setiap gate <b>wujud dan aktif serentak</b>, jadi output mengikut input serta-merta. Bandingkan dua-dua dengan input yang sama:'), swHwLab(),
-      tbl(['Software', 'Hardware (Verilog)'], [['Variable', '<code>wire</code> (wayar) / <code>reg</code> (simpan nilai)'], ['Function', '<code>module</code>: blok litar yang boleh diguna semula'], ['<code>if / else</code>', 'Multiplexer (pilih satu daripada banyak input)'], ['<code>for</code> loop', 'Litar yang <b>diulang</b> (cth 4 gate AND selari)'], ['Program berjalan baris demi baris', 'Semua serentak'], ['Unit test', 'Testbench + simulasi'], ['Deploy', 'Tape-out ke kilang: tak boleh dipatch']]),
-      quiz('c0q3', 'Kod: <code>assign x = a &amp; b;</code> dan <code>assign y = x | c;</code>. Mana benar?', ['y dikira selepas x kerana baris kedua dijalankan kemudian', 'Dua gate wujud serentak; bila a, b atau c berubah, y dikemas kini melalui x', 'x hanya dikira sekali semasa permulaan', 'Kod ini perlu clock untuk berfungsi'], 1, 'Setiap <code>assign</code> ialah gate sebenar yang sentiasa aktif.', 'Lihat bahagian “Hardware” dalam rajah: berubah serta-merta bila toggle ditekan.'));
-    r.append(H2('Aliran kerja reka bentuk cip', '🧭'), P('Reka bentuk cip mengikut aliran tetap. Kursus ini menumpukan pada langkah <b>RTL, simulasi, layout dan pengesahan</b>.'), flowDiagram(),
-      quiz('c0f1', 'Dalam aliran ASIC, langkah mana menulis hardware sebagai kod Verilog?', ['Spesifikasi', 'RTL', 'Layout', 'Tape-out'], 1, 'RTL (register-transfer level) ialah langkah menulis hardware dalam Verilog.', 'Klik setiap langkah dan baca keterangan.'));
+      P('Dalam software, baris kod dilaksanakan <b>satu demi satu</b> dan nilai berubah hanya bila baris dijalankan. Dalam hardware, setiap gate <b>wujud dan aktif serentak</b>, jadi output mengikut input tanpa sebarang arahan. Bandingkan dua-dua dengan input yang sama:'), swHwLab(),
+      tbl(['Software', 'Hardware (Verilog)'], [['Variable', '<code>wire</code> (wayar) atau <code>reg</code> (diberi nilai dalam blok <code>always</code>, Bab 10)'], ['Function', '<code>module</code>: blok litar yang boleh diguna semula'], ['<code>if / else</code>', 'Multiplexer (pilih satu daripada banyak input)'], ['<code>for</code> loop', 'Litar yang <b>diulang</b> (cth 4 gate AND selari)'], ['Program berjalan baris demi baris', 'Semua serentak'], ['Unit test', 'Testbench + simulasi'], ['Deploy', 'Tape-out ke kilang: tak boleh dipatch']]),
+      quiz('c0q3', 'Kod: <code>assign x = a &amp; b;</code> dan <code>assign y = x | c;</code>. Mana benar?', ['y dikira selepas x kerana baris kedua dijalankan kemudian', 'Dua gate wujud serentak; bila a, b atau c berubah, y dikemas kini melalui x', 'x hanya dikira sekali semasa permulaan', 'Kod ini perlu clock untuk berfungsi'], 1, 'Setiap <code>assign</code> ialah gate sebenar yang sentiasa aktif.', 'Lihat bahagian “Hardware” dalam rajah: berubah sendiri selepas input ditukar.'));
+    r.append(H2('Aliran kerja reka bentuk cip', '🧭'), P('Reka bentuk cip mengikut aliran tetap. Kursus ini menumpukan pada langkah <b>RTL, simulasi, layout dan pengesahan</b>. <b>Verilog</b> ialah bahasa yang kita guna untuk menulis RTL.'), flowDiagram(),
+      quiz('c0f1', 'Dalam aliran ASIC, langkah mana menulis hardware sebagai teks Verilog?', ['Spesifikasi', 'RTL', 'Layout', 'Tape-out'], 1, 'RTL (register-transfer level) ialah langkah menulis hardware dalam Verilog.', 'Klik setiap langkah dan baca keterangan.'));
     r.append(H2('Peta kursus', '🗺️'), roadmapDiagram(),
-      quiz('c0r1', 'Bab 7–8 (transistor dan CMOS) menerangkan apa yang ada…', ['di atas Verilog', 'di bawah gate', 'selepas tape-out', 'dalam program Python'], 1, 'Transistor ialah binaan fizikal di bawah gate.', 'Lihat kedudukan kotak merah dalam peta.'));
-    r.append(H2('Imbas semula Module 1 (Python)', '🐍'),
+      quiz('c0r1', 'Bab 7–8 (transistor dan CMOS) menerangkan apa yang ada…', ['di atas Verilog', 'di bawah gate', 'selepas tape-out', 'dalam program Python'], 1, 'Transistor ialah binaan fizikal di bawah gate.', 'Lihat kedudukan kotak merah jambu dalam tangga abstraksi.'));
+    r.append(callout('<b>Ringkasan Bab 1:</b><ul style="margin:6px 0 0 18px;padding:0"><li>Cip = blok → gate → transistor di atas die silikon.</li><li>0/1 = aras voltan; ada zon tak pasti dan peralihan ambil masa.</li><li>Clock menentukan saat kemas kini; litar tidak dijalankan baris demi baris, semua gate aktif serentak.</li><li>Aliran: spesifikasi → RTL → simulasi → synthesis → layout → pengesahan → tape-out.</li></ul>'),
+      H2('Imbas semula Module 1 (Python)', '🐍'),
       P('Module 1 ialah pemanasan programming, dan skrip berguna dalam EDA untuk semak laporan secara automatik. <b>Timing slack</b> = masa yang berbaki antara tempoh clock dan masa laluan data. Slack negatif bermaksud data sampai lewat (timing violation).'), slackLabV2(),
-      fillIn('c0t1', 'Latihan Module 1: tukar ambang saiz reka bentuk kepada 700 (Block_A = 800 sel)', 'cell_count = 800\nthreshold = ___\nif cell_count > threshold:\n    print("___")\nelse:\n    print("Small")', [['700'], ['Large']], 'Dengan ambang 700, 800 > 700 jadi benar.'),
+      fillIn('c0t1', 'Latihan Module 1: tukar ambang saiz reka bentuk kepada 700 (cell = satu unit logik; Block_A = 800 sel)', 'cell_count = 800\nthreshold = ___\nif cell_count > threshold:\n    print("___")\nelse:\n    print("Small")', [['700'], ['Large']], 'Dengan ambang 700, 800 > 700 jadi benar.'),
       quiz('c0q1', 'Jika laluan data 2.05 ns dan tempoh clock 2.00 ns, apakah slack dan keputusannya?', ['+0.05 ns, Positive timing margin', '−0.05 ns, Timing violation', '0 ns, No timing margin', '+2.05 ns, Positive timing margin'], 1, 'Slack = 2.00 − 2.05 = −0.05 ns, negatif jadi Timing violation.', 'Slack = tempoh clock − masa laluan data.'),
-      quiz('c0q2', 'Verilog menerangkan hardware pada beberapa paras. Paras mana menggunakan <b>register + persamaan Boolean</b>?', ['Algorithmic', 'RTL (register transfer level)', 'Switch level', 'Layout'], 1, 'RTL: register disambung oleh persamaan Boolean.', 'Ingat empat paras Verilog dalam Bab 9.'),
+      quiz('c0q2', 'Verilog boleh menerangkan hardware pada beberapa paras. Paras yang menerangkan litar sebagai <b>register (sel yang menyimpan nilai) disambung oleh persamaan Boolean</b> dipanggil…', ['Algorithmic', 'RTL (register transfer level)', 'Switch level', 'Layout'], 1, 'RTL: register disambung oleh persamaan Boolean. Itulah paras utama untuk reka bentuk digital.', 'Cari nama yang mengandungi perkataan “register”.'),
       h('details', {}, h('summary', {}, 'Istilah awal'), P('<b>Multiplexer</b>: memilih 1 daripada banyak input · <b>Testbench</b>: kod ujian · <b>Synthesis</b>: kod → gate · <b>Layout</b>: lukisan fizikal transistor · <b>Tape-out</b>: hantar reka bentuk ke kilang · <b>EDA</b>: perisian reka bentuk cip. Senarai penuh ada dalam glosari (Bab 13).')));
   }
 };
