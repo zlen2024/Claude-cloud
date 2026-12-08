@@ -123,6 +123,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible,img:focus-visible
 
 button.pri:disabled{background:var(--card2);color:var(--mut);border-color:var(--line);opacity:.7}
 
+h1:focus{outline:none}
+
 </style>
 </head>
 <body>
@@ -953,7 +955,7 @@ function convQuiz(id) {
   const next = () => { cur = gens[Math.floor(Math.random() * gens.length)](); qEl.innerHTML = cur.q; inp.value = ''; sc.textContent = streak >= 3 ? `✓ Selesai (streak ${streak})` : `Betul berturut: ${streak}/3`; };
   const chk = () => { if (!inp.value.trim()) { fb.innerHTML = ''; fb.append(h('div', { class: 'res bad' }, 'Taip jawapan dahulu.')); return; } const FM = { dec: [/^\d+$/, 'nombor desimal, cth 13'], bin: [/^[01]{1,8}$/, 'binari 0 dan 1 sahaja, cth 10110011'], hex: [/^[0-9a-f]{1,2}$/i, 'hex 0–9 dan A–F, cth 3F'] }[cur.k];
     if (!FM[0].test(norm(inp.value))) { fb.innerHTML = ''; fb.append(h('div', { class: 'res bad' }, 'Format jawapan: ' + FM[1])); return; }
-    const ok = cur.k === 'bin' ? parseInt(norm(inp.value), 2) === parseInt(cur.a, 2) : norm(inp.value) === norm(cur.a) || (cur.a.length === 8 && norm(inp.value) === cur.a); fb.innerHTML = ''; if (ok) { streak++; fb.append(h('div', { class: 'res ok' }, '✅ Betul')); if (streak >= 3) { passTask(id); fb.append(P('🎉 Tiga berturut-turut. Latihan selesai (boleh teruskan berlatih).')); } } else { streak = 0; fb.append(h('div', { class: 'res bad', html: `❌ Belum tepat. Soalan tadi: ${cur.q} Jawapan: <b>${cur.k === 'hex' ? cur.a.toUpperCase() : cur.a}</b>` }), P('Kaedah: ' + cur.m)); } next(); };
+    const ok = cur.k === 'bin' ? parseInt(norm(inp.value), 2) === parseInt(cur.a, 2) : cur.k === 'dec' ? parseInt(norm(inp.value), 10) === parseInt(cur.a, 10) : norm(inp.value) === norm(cur.a) || (cur.a.length === 8 && norm(inp.value) === cur.a); fb.innerHTML = ''; if (ok) { streak++; fb.append(h('div', { class: 'res ok' }, '✅ Betul')); if (streak >= 3) { passTask(id); fb.append(P('🎉 Tiga berturut-turut. Latihan selesai (boleh teruskan berlatih).')); } } else { streak = 0; fb.append(h('div', { class: 'res bad' }, '❌ Belum tepat.'), h('div', { style: 'margin:6px 0', html: `Soalan tadi: ${cur.q} Jawapan betul: <b>${cur.k === 'hex' ? cur.a.toUpperCase() : cur.k === 'bin' ? cur.a.replace(/(.{4})(?=.)/g, '$1 ') : cur.a}</b>` }), P('Kaedah: ' + cur.m)); } next(); };
   next();
   return card('', taskTag(), h('div', { html: '<b>Tukar nombor (taip jawapan). Perlu 3 betul berturut-turut</b>' }), qEl, h('div', { class: 'row' }, inp, h('button', { class: 'pri', onclick: chk }, 'Semak')), sc, fb);
 }
@@ -1693,7 +1695,7 @@ function decLab() {
   const lab = h('div', { style: 'text-align:center;font-size:20px;font-weight:700;margin:6px 0' }), cap = h('div', { class: 'callout', 'aria-live': 'polite' }), trail = h('div', { class: 'mut', style: 'font-size:14px;margin:6px 0;min-height:20px' });
   const set = v => { n = Math.max(0, Math.min(255, v)); sl.value = n; i = 0; draw(); };
   const nb = (t, d) => h('button', { class: 'sm', style: 'min-width:48px', onclick: () => set(n + d) }, t);
-  const next = h('button', { class: 'sm pri', onclick: () => { i = Math.min(8, i + 1); draw(); } }, 'Langkah seterusnya ▶'), end = h('button', { class: 'sm', onclick: () => { i = 8; draw(); } }, 'Terus ke akhir'), rst = h('button', { class: 'sm', onclick: () => { i = 0; draw(); } }, '↺ Semula');
+  const next = h('button', { class: 'sm pri', onclick: () => { i = Math.min(8, i + 1); draw(); } }, 'Langkah seterusnya ▶'), end = h('button', { class: 'sm', onclick: () => { i = 8; draw(); } }, 'Terus ke akhir'), rst = h('button', { class: 'sm', onclick: () => { i = 0; draw(); } }, '↺ Semula'), bk = h('button', { class: 'sm', onclick: () => { i = Math.max(0, i - 1); draw(); } }, '◀ Undur');
   function calc() { let rem = n; const dec = [], rems = []; for (let k = 0; k < 8; k++) { const pv = 2 ** (7 - k); rems.push(rem); if (rem >= pv) { dec.push(1); rem -= pv; } else dec.push(0); } return { dec, rems }; }
   const box = svgBox(360, 152, () => {
     const { dec, rems } = calc(); let s = '';
@@ -1711,12 +1713,12 @@ function decLab() {
     const { dec, rems } = calc(); lab.textContent = 'Nombor: ' + n;
     cap.innerHTML = i < 8 ? 'Mulakan dari nilai tempat terbesar (128). Jika baki <b>cukup</b> besar, tulis <b>1</b> dan tolak nilai itu; jika tidak, tulis <b>0</b>. Kemudian ke nilai tempat seterusnya.' : 'Tiada baki lagi. Untuk hex: kumpul bit 4-4 dari kanan, kemudian tukar setiap kumpulan kepada satu digit. Jadi <b>desimal → binari → hex</b>.';
     const steps = []; for (let k = 0; k < i; k++) if (dec[k]) steps.push(`${rems[k]} − ${2 ** (7 - k)} = ${rems[k] - 2 ** (7 - k)}`);
-    trail.textContent = 'Jejak tolak: ' + (steps.length ? steps.join(' · ') : (i ? 'belum ada tolakan' : 'belum ada'));
-    next.disabled = i >= 8; end.disabled = i >= 8; box.render();
+    trail.textContent = 'Jejak tolak: ' + (steps.length ? steps.join('; ') : (i ? 'belum ada tolakan' : 'belum ada'));
+    next.disabled = i >= 8; end.disabled = i >= 8; bk.disabled = i <= 0; box.render();
   }
   sl.oninput = () => set(+sl.value);
   draw();
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Desimal → binari → hex: tolak nilai tempat terbesar dahulu</b>' }), lab, h('div', { class: 'row', style: 'justify-content:center' }, nb('−10', -10), nb('−1', -1), nb('+1', 1), nb('+10', 10)), sl, box, trail, cap, h('div', { class: 'row', style: 'justify-content:center' }, rst, end, next));
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Desimal → binari → hex: tolak nilai tempat terbesar dahulu</b>' }), lab, h('div', { class: 'row', style: 'justify-content:center' }, nb('−10', -10), nb('−1', -1), nb('+1', 1), nb('+10', 10)), sl, box, trail, cap, h('div', { class: 'row', style: 'justify-content:center' }, rst, bk, end, next));
 }
 
 function hexTiles() {
@@ -1738,7 +1740,7 @@ function addLab2() {
   const sa = h('input', { type: 'range', min: 0, max: 15, value: A, 'aria-label': 'nombor A' }), sb = h('input', { type: 'range', min: 0, max: 15, value: B, 'aria-label': 'nombor B' });
   const la = h('label', { class: 'l' }), lb = h('label', { class: 'l' });
   const cap = h('div', { class: 'callout', 'aria-live': 'polite' });
-  const nx = h('button', { class: 'sm pri', onclick: () => { st = Math.min(5, st + 1); draw(); } }, 'Lajur seterusnya ▶'), rs = h('button', { class: 'sm', onclick: () => { st = 0; draw(); } }, '↺ Semula');
+  const nx = h('button', { class: 'sm pri', onclick: () => { st = Math.min(5, st + 1); draw(); } }, 'Lajur seterusnya ▶'), rs = h('button', { class: 'sm', onclick: () => { st = 0; draw(); } }, '↺ Semula'), bk2 = h('button', { class: 'sm', onclick: () => { st = Math.max(0, st - 1); draw(); } }, '◀ Undur');
   function calc() {
     const a = bitstr(A, 4).split('').map(Number), b = bitstr(B, 4).split('').map(Number), col = []; let carry = 0;
     for (let k = 0; k < 4; k++) { const ab = a[3 - k], bb = b[3 - k], t = ab + bb + carry; col.push({ ab, bb, cin: carry, s: t & 1, co: t >> 1 }); carry = t >> 1; }
@@ -1765,12 +1767,12 @@ function addLab2() {
     const { col, carry } = calc(), tot = A + B;
     if (st >= 1 && st <= 4) { const c = col[st - 1]; cap.innerHTML = `<b>Lajur ${st} (dari kanan):</b> ${c.ab} + ${c.bb} + bawa ${c.cin} = ${c.ab + c.bb + c.cin} → tulis <b>${c.s}</b>${c.co ? (st === 4 ? ', <b>bawa 1</b> keluar daripada 4 bit: tiada lajur ke-5 (lihat langkah akhir)' : ', <b>bawa 1</b> ke lajur kiri') : ', tiada bawa'}.`; }
     else if (st === 0) cap.innerHTML = 'Tukar A dan B dengan slider, kemudian tekan “Lajur seterusnya”. Tambah dari lajur paling kanan; jika jumlah lajur ialah 2 atau 3, tulis 0 atau 1 dan <b>bawa 1</b> ke kiri.';
-    else cap.innerHTML = carry ? `Hasil benar ${A} + ${B} = ${tot} (${bitstr(tot, 5)}) memerlukan 5 bit, tetapi hanya <b>4 bit</b> tersedia. Bit ke-5 (dipanggil <b>carry-out</b>) hilang, jadi nilai disimpan ialah <b>${tot & 15}</b> (${tot} − 16). Ini <b>overflow</b>.` : `Hasil: ${A} + ${B} = ${tot} = ${bitstr(tot, 4)}. Semua muat dalam 4 bit, tiada carry-out.`;
-    nx.disabled = st >= 5; nx.textContent = st === 5 ? 'Hasil akhir ✓' : st === 4 ? 'Hasil akhir ▶' : 'Lajur seterusnya ▶'; box.render();
+    else cap.innerHTML = carry ? `Hasil benar ${A} + ${B} = ${tot} (${bitstr(tot, 5)}) memerlukan 5 bit, tetapi hanya <b>4 bit</b> tersedia. Bit ke-5 (dipanggil <b>carry-out</b>) hilang, jadi nilai disimpan ialah <b>${tot & 15}</b> (${tot} − 16). Ini <b>overflow</b> bagi nombor tanpa tanda (nombor negatif dibincang kemudian).` : `Hasil: ${A} + ${B} = ${tot} = ${bitstr(tot, 4)}. Semua muat dalam 4 bit, tiada carry-out.`;
+    nx.disabled = st >= 5; bk2.disabled = st <= 0; nx.textContent = st === 5 ? 'Hasil akhir ✓' : st === 4 ? 'Hasil akhir ▶' : 'Lajur seterusnya ▶'; box.render();
   }
   sa.oninput = sb.oninput = () => { st = 0; draw(); };
   draw();
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Tambah binari: lajur demi lajur dengan bawa</b>' }), la, sa, lb, sb, box, cap, h('div', { class: 'row', style: 'justify-content:center' }, rs, nx));
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Tambah binari: lajur demi lajur dengan bawa</b>' }), la, sa, lb, sb, box, cap, h('div', { class: 'row', style: 'justify-content:center' }, rs, bk2, nx));
 }
 
 function wrapLab() {
@@ -1779,7 +1781,14 @@ function wrapLab() {
   const pos = k => { const an = -Math.PI / 2 + k * Math.PI / 8; return [180 + 92 * Math.cos(an), 120 + 92 * Math.sin(an)]; };
   const box = svgBox(360, 282, () => {
     let s = '';
-    if (step && !reset) { const [x1, y1] = pos(prev), [x2, y2] = pos(v); s += `<path d="M${x1} ${y1} A92 92 0 0 1 ${x2} ${y2}" fill="none" stroke="${COL.hi}" stroke-width="4"/>`; if (prev + step > 15) { const [a1, b1] = pos(15), [a2, b2] = pos(0); s += `<path d="M${a1} ${b1} A92 92 0 0 1 ${a2} ${b2}" fill="none" stroke="${COL.bad}" stroke-width="5"/>`; } }
+    if (step && !reset) {
+      const R2 = 116, an = k => -Math.PI / 2 + k * Math.PI / 8, pt = (k, r) => [180 + r * Math.cos(an(k)), 120 + r * Math.sin(an(k))];
+      const arc = (k, n, col, wd, head) => { if (n <= 0) return ''; const [x1, y1] = pt(k, R2), [x2, y2] = pt(k + n, R2); let o = `<path d="M${x1} ${y1} A${R2} ${R2} 0 0 1 ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linecap="round"/>`; if (head) { const th = an(k + n), tx = -Math.sin(th), ty = Math.cos(th), nx = Math.cos(th), ny = Math.sin(th); o += `<polygon points="${x2 + tx * 11},${y2 + ty * 11} ${x2 + nx * 7},${y2 + ny * 7} ${x2 - nx * 7},${y2 - ny * 7}" fill="${col}"/>`; } return o; };
+      const tick = (k, col) => { const [a1, b1] = pt(k, 106), [a2, b2] = pt(k, R2); return sline(a1, b1, a2, b2, col, 3); };
+      if (prev + step > 15) s += arc(prev, 15 - prev, COL.hi, 4) + arc(15, 1, COL.bad, 5) + arc(0, v, COL.hi, 4, true) + (v === 0 ? '' : '') ; else s += arc(prev, step, COL.hi, 4, true);
+      if (prev + step > 15 && v === 0) s += arc(15, 1, COL.bad, 5, true);
+      s += tick(prev, COL.blue) + tick(v, COL.hi);
+    }
     for (let k = 0; k < 16; k++) { const [x, y] = pos(k), on = k === v; s += `<circle cx="${x}" cy="${y}" r="${on ? 17 : 13}" fill="${on ? COL.acc : '#26364a'}" stroke="${k === prev && step && !reset ? COL.blue : COL.mut}" stroke-width="${k === prev && step && !reset ? 4 : 1.5}"/>` + stext(x, y + 4, k, { a: 'middle', s: on ? 13 : 12, b: on, c: on ? '#06202a' : COL.txt }); }
     s += stext(180, 118, bitstr(v, 4), { a: 'middle', s: 24, b: 1, c: COL.acc }) + stext(180, 140, 'desimal ' + v, { a: 'middle', s: 13, c: COL.mut }) + stext(180, 252, 'Cincin biru = nilai sebelum · garis kuning = laluan', { a: 'middle', s: 13, c: COL.mut }) + stext(180, 272, 'garis merah = melepasi 15 kembali ke 0', { a: 'middle', s: 13, c: COL.bad });
     return s;
