@@ -948,7 +948,7 @@ function convQuiz(id) {
     case 'bin8dec': case 'bin4dec': { const bs = c.q.match(/<code>([01]+)<\/code>/)[1], tm = bs.split('').map((x, i) => x === '1' ? 2 ** (bs.length - 1 - i) : null).filter(x => x); return `${bs} = ${tm.join(' + ')} = ${n}`; }
     case 'hexdec': return `0x${HX(n)} = ${hi} × 16 + ${lo} = ${n}`;
     case 'hexbin': return `${HX(hi)} = ${B4(hi)}, ${HX(lo)} = ${B4(lo)} → ${B4(hi)} ${B4(lo)}`;
-    case 'dechex': return `${n} = ${B4(hi)} ${B4(lo)} → ${hi}, ${lo} → 0x${HX(n)}`;
+    case 'dechex': { const tm = bitstr(n, 8).split('').map((x, i) => x === '1' ? 2 ** (7 - i) : null).filter(x => x); return `${n} = ${tm.join(' + ')} → ${B4(hi)} ${B4(lo)} → ${HX(hi)}, ${HX(lo)} → 0x${HX(n)}`; }
     case 'binhex': return `${B4(hi)} ${B4(lo)} → ${HX(hi)}, ${HX(lo)} → 0x${HX(n)}`; } return ''; };
   const gens = [
     () => { const n = 16 + Math.floor(Math.random() * 240); return { q: `Tukar binari <code>${bitstr(n, 8)}</code> kepada <b>desimal</b>.`, a: String(n), k: 'dec', m: 'Jumlahkan nilai lajur yang bertanda 1 (128, 64, 32, 16, 8, 4, 2, 1).', n, t: 'bin8dec' }; },
@@ -962,7 +962,7 @@ function convQuiz(id) {
   const next = () => { cur = gens[Math.floor(Math.random() * gens.length)](); qEl.innerHTML = cur.q; inp.value = ''; sc.textContent = streak >= 3 ? `✓ Selesai (streak ${streak})` : `Betul berturut: ${streak}/3`; };
   const chk = () => { if (!inp.value.trim()) { fb.innerHTML = ''; fb.append(h('div', { class: 'res bad' }, 'Taip jawapan dahulu.')); return; } const FM = { dec: [/^\d+$/, 'nombor desimal, cth 13'], bin: [/^[01]{1,8}$/, 'binari 0 dan 1 sahaja, cth 10110011'], hex: [/^[0-9a-f]{1,2}$/i, 'hex 0–9 dan A–F, cth 3F'] }[cur.k];
     if (!FM[0].test(norm(inp.value))) { fb.innerHTML = ''; fb.append(h('div', { class: 'res bad' }, 'Format jawapan: ' + FM[1])); return; }
-    const ok = cur.k === 'bin' ? parseInt(norm(inp.value), 2) === parseInt(cur.a, 2) : cur.k === 'dec' ? parseInt(norm(inp.value), 10) === parseInt(cur.a, 10) : norm(inp.value) === norm(cur.a) || (cur.a.length === 8 && norm(inp.value) === cur.a); fb.innerHTML = ''; if (ok) { streak++; fb.append(h('div', { class: 'res ok' }, '✅ Betul')); if (streak >= 3) { passTask(id); fb.append(P('🎉 Tiga berturut-turut. Latihan selesai (boleh teruskan berlatih).')); } } else { streak = 0; fb.append(h('div', { class: 'res bad' }, '❌ Belum tepat.'), h('div', { style: 'margin:6px 0', html: `Soalan tadi: ${cur.q} Jawapan awak: <code>${inp.value.replace(/</g, '&lt;')}</code>. Jawapan betul: <b>${cur.k === 'hex' ? '0x' + cur.a.toUpperCase() : cur.k === 'bin' ? cur.a.replace(/(.{4})(?=.)/g, '$1 ') : cur.a}</b><br><span class="mut">Cara: ${work(cur)}</span>` }), P('Kaedah: ' + cur.m)); } next(); };
+    const ok = cur.k === 'bin' ? parseInt(norm(inp.value), 2) === parseInt(cur.a, 2) : cur.k === 'dec' ? parseInt(norm(inp.value), 10) === parseInt(cur.a, 10) : norm(inp.value) === norm(cur.a) || (cur.a.length === 8 && norm(inp.value) === cur.a); fb.innerHTML = ''; if (ok) { streak++; fb.append(h('div', { class: 'res ok', html: '✅ Betul: ' + cur.q.replace(/^Tukar /, '').replace(/ kepada.*$/, '') + ' → <b>' + (cur.k === 'hex' ? '0x' + cur.a.toUpperCase() : cur.k === 'bin' ? cur.a.replace(/(.{4})(?=.)/g, '$1 ') : cur.a) + '</b>' })); if (streak >= 3) { passTask(id); fb.append(P('🎉 Tiga berturut-turut. Latihan selesai (boleh teruskan berlatih).')); } } else { streak = 0; fb.append(h('div', { class: 'res bad' }, '❌ Belum tepat.'), h('div', { style: 'margin:6px 0', html: `Soalan tadi: ${cur.q} Jawapan awak: <code>${inp.value.replace(/</g, '&lt;')}</code>. Jawapan betul: <b>${cur.k === 'hex' ? '0x' + cur.a.toUpperCase() : cur.k === 'bin' ? cur.a.replace(/(.{4})(?=.)/g, '$1 ') : cur.a}</b><br><span class="mut">Cara: ${work(cur)}</span>` }), P('Kaedah: ' + cur.m)); } next(); };
   next();
   return card('', taskTag(), h('div', { html: '<b>Tukar nombor (taip jawapan). Perlu 3 betul berturut-turut</b>' }), qEl, h('div', { class: 'row' }, inp, h('button', { class: 'pri', onclick: chk }, 'Semak')), sc, fb);
 }
@@ -1720,7 +1720,7 @@ function decLab() {
     const { dec, rems } = calc(); lab.textContent = 'Nombor: ' + n;
     cap.innerHTML = i < 8 ? 'Mulakan dari nilai tempat terbesar (128). Jika baki <b>cukup</b> besar, tulis <b>1</b> dan tolak nilai itu; jika tidak, tulis <b>0</b>. Kemudian ke nilai tempat seterusnya.' : 'Tiada baki lagi. Untuk hex: kumpul bit 4-4 dari kanan, kemudian tukar setiap kumpulan kepada satu digit. Jadi <b>desimal → binari → hex</b>.';
     const steps = []; for (let k = 0; k < i; k++) if (dec[k]) steps.push(`${rems[k]} − ${2 ** (7 - k)} = ${rems[k] - 2 ** (7 - k)}`);
-    trail.textContent = 'Jejak tolak: ' + (steps.length ? steps.join('; ') : (i ? 'belum ada tolakan' : 'belum ada'));
+    trail.innerHTML = 'Jejak tolak: ' + (steps.length ? steps.map(x => `<span style="white-space:nowrap">${x}</span>`).join('; ') : (i ? 'belum ada tolakan' : 'belum ada'));
     next.disabled = i >= 8; end.disabled = i >= 8; bk.disabled = i <= 0; box.render();
   }
   sl.oninput = () => set(+sl.value);
