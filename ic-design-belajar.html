@@ -119,6 +119,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible,img:focus-visible
 .chitem.on span{color:inherit}
 .chitem.on .ic{color:inherit}
 
+.opt:disabled{opacity:1}.opt:disabled:not(.right){opacity:.55}.opt.right{font-weight:700}
+
 </style>
 </head>
 <body>
@@ -975,12 +977,12 @@ function predictLab(id) {
   return card('', taskTag(), h('div', { html: '<b>Ramal state seterusnya (counter), betul 4 kali berturut-turut</b>' }), sel, cur, P('<span class="mut">Set bit Q3..Q0 untuk state selepas <i>satu</i> denyutan clock, kemudian semak.</span>'), bsRow, h('div', { class: 'row' }, h('button', { class: 'pri', onclick: chk }, 'Semak'), st), fb);
 }
 
-function fillIn(id, title, tpl, answers, hint, cs) {
+function fillIn(id, title, tpl, answers, hint, cs, fx) {
   regTask(id);
   const parts = tpl.split('___'); const inputs = []; const box = h('div', { class: 'code', style: 'white-space:pre-wrap;background:var(--code);color:#d7e3f1;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;line-height:2' });
   parts.forEach((p, i) => { box.append(document.createTextNode(p)); if (i < answers.length) { const x = h('input', { type: 'text', style: 'width:' + (Math.max(answers[i][0].length, 3) + 2) + 'ch;min-height:44px;min-width:44px;padding:2px 6px;display:inline-block;font:inherit', autocapitalize: 'off', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'go', onkeydown: e => { if (e.key === 'Enter') chk(); }, 'aria-label': 'ruang kosong ' + (i + 1) }); inputs.push(x); box.append(x); } });
   const fb = fbBox(); let tries = 0;
-  const chk = () => { tries++; const bad = inputs.map((x, i) => answers[i].some(a => cs ? a === x.value.trim() : norm(a) === norm(x.value))).map((ok, i) => ok ? -1 : i + 1).filter(x => x > 0); fb.innerHTML = ''; if (!bad.length) { fb.append(h('div', { class: 'res ok' }, '✅ Betul semua!')); passTask(id, tries === 1); } else fb.append(h('div', { class: 'res bad' }, '❌ Ruang kosong salah: ' + bad.join(', ') + '. Cuba lagi.')); };
+  const chk = () => { tries++; const bad = inputs.map((x, i) => answers[i].some(a => cs ? a === x.value.trim() : norm(a) === norm(x.value))).map((ok, i) => ok ? -1 : i + 1).filter(x => x > 0); fb.innerHTML = ''; if (!bad.length) { fb.append(h('div', { class: 'res ok' }, '✅ Betul semua!')); passTask(id, tries === 1); } else fb.append(h('div', { class: 'res bad' }, '❌ Ruang kosong salah: ' + bad.join(', ') + '. Cuba lagi.' + (fx && inputs.some(x => /^>=$/.test(x.value.trim())) ? ' Pada tepat 700, >= memberi benar (cetak Large), padahal sepatutnya Small.' : ''))); };
   return card('', taskTag(), h('div', { html: '<b>' + title + '</b>' }), box, h('div', { class: 'row' }, h('button', { class: 'pri', onclick: chk }, 'Semak'), h('button', { class: 'sm', onclick: () => { fb.innerHTML = ''; fb.append(callout('Petunjuk: ' + hint)); } }, 'Petunjuk')), fb);
 }
 
@@ -1534,21 +1536,21 @@ function clockLab() {
 
 function swHwLab() {
   let a = 1, b = 1, c = 0, pc = 0, X = null, Y = null, ux = null, uy = null;
-  let hw = { a: 1, b: 1, c: 0 }, tm = null, calc = false;
-  const setIn = (k, v) => { if (k === 'a') a = v; if (k === 'b') b = v; if (k === 'c') c = v; calc = true; clearTimeout(tm); tm = setTimeout(() => { hw = { a, b, c }; calc = false; svgb.render(); txt2(); }, 220); draw(); };
+  let xs = 1, ys = 1, tm = null, tm2 = null, calc = false;
+  const setIn = (k, v) => { if (k === 'a') a = v; if (k === 'b') b = v; if (k === 'c') c = v; calc = true; clearTimeout(tm); clearTimeout(tm2); tm = setTimeout(() => { xs = a & b; svgb.render(); tm2 = setTimeout(() => { ys = xs | c; calc = false; svgb.render(); txt2(); }, 220); }, 220); svgb.render(); draw(); };
   const bs = [toggleBtn('a', () => a, v => setIn('a', v)), toggleBtn('b', () => b, v => setIn('b', v)), toggleBtn('c', () => c, v => setIn('c', v))];
   const left = h('div', { class: 'card', style: 'margin:0' }), txt = h('div', { class: 'callout', 'aria-live': 'polite' });
   const svgb = svgBox(330, 130, () => {
-    const x = hw.a & hw.b, y = x | hw.c, K = 0.9;
+    const x = xs, y = ys, K = 0.9;
     return stext(4, 36, 'a', { b: 1 }) + stext(4, 54, 'b', { b: 1 }) + stext(4, 100, 'c', { b: 1 })
-      + sline(16, 32, 30, 32, wc(hw.a)) + sline(16, 50, 30, 50, wc(hw.b)) + sline(16, 96, 190, 96, wc(hw.c))
-      + gateAt('AND', 30, 14, K, hw.a, hw.b, x) + gateAt('OR', 190, 60, K, x, hw.c, y)
+      + sline(16, 32, 30, 32, wc(a)) + sline(16, 50, 30, 50, wc(b)) + sline(16, 96, 190, 96, wc(c))
+      + gateAt('AND', 30, 14, K, a, b, x) + gateAt('OR', 190, 60, K, x, c, y)
       + sline(129, 41, 160, 41, wc(x)) + sline(160, 41, 160, 78, wc(x)) + sline(160, 78, 190, 78, wc(x))
       + stext(134, 36, 'x=' + x, { s: 12, b: 1, c: wc(x) }) + stext(296, 80, 'y=' + y, { s: 12, b: 1, c: wc(y) }) + stext(214, 124, 'OR', { s: 10, c: COL.mut }) + stext(54, 12, 'AND', { s: 10, c: COL.mut });
   }, 'Litar hardware: a dan b ke gate AND menghasilkan x; x dan c ke gate OR menghasilkan y');
   function stale() { const nx = a & b, ny = nx | c; return (X !== null && X !== nx) || (Y !== null && Y !== ny); }
   function staleOld() { return (X !== null && (ux.a !== a || ux.b !== b)) || (Y !== null && uy.c !== c) || (Y !== null && X !== null && (ux.a !== a || ux.b !== b)); }
-  function txt2() { txt.innerHTML = calc ? '<b>Hardware:</b> isyarat bergerak melalui gate… (diperlahankan supaya nampak; sebenarnya puluhan picosaat)' : '<b>Hardware</b> (rajah di atas): selepas awak tukar input, <b>x dan y berubah sendiri</b> tanpa perlu apa-apa arahan; hanya perlu menunggu lengah gate yang sangat kecil (kira-kira puluhan picosaat, lihat Bab 8). <b>Program</b>: nilai tidak berubah sehingga baris itu dijalankan lagi.'; }
+  function txt2() { txt.innerHTML = calc ? '<b>Hardware:</b> input sudah berubah; isyarat bergerak melalui AND kemudian OR… (diperlahankan supaya nampak; sebenarnya puluhan picosaat)' : '<b>Hardware</b> (rajah di atas): selepas awak tukar input, <b>x dan y berubah sendiri</b> tanpa perlu apa-apa arahan; hanya perlu menunggu lengah gate yang sangat kecil (kira-kira puluhan picosaat, lihat Bab 8). <b>Program</b>: nilai tidak berubah sehingga baris itu dijalankan lagi.'; }
   function draw() {
     const code = ['x = a & b', 'y = x | c'];
     left.innerHTML = '<b>Program (CPU jalankan baris demi baris)</b>';
@@ -1631,12 +1633,12 @@ CH[0] = {
     r.append(H2('Bagaimana 0 dan 1 diwakili?', '⚡'),
       P('Cip digital menggunakan dua aras sahaja. Voltan rendah (hampir 0 V, dipanggil GND) bermaksud logik <b>0</b>; voltan tinggi (hampir <b>VDD</b>, voltan bekalan; dalam contoh ini VDD = 1.8 V) bermaksud logik <b>1</b>. Antaranya ada <b>zon tak pasti</b>, dan peralihan antara 0 dan 1 mengambil masa.'), voltageLab(),
       quiz('c0v1', 'Wayar berada pada voltan di zon tengah (antara 0 dan 1). Apa yang betul?', ['ia dibaca sebagai 1', 'ia dibaca sebagai 0', 'ia di zon tak pasti: bukan digital yang boleh dipercayai', 'ia dibaca sebagai 0.5'], 2, 'Litar digital direka supaya isyarat tidak tinggal di zon tengah, kecuali sekejap semasa peralihan.', 'Cari kawasan merah dalam rajah.'),
-      quiz('c0v2', 'Voltan sebenar pada wayar ialah 1.5 V dan hingar menokok ±0.15 V (julat 1.35–1.65 V). Dengan ambang 1 bermula 1.26 V, apa bacaannya?', ['sentiasa 1 (stabil)', 'kadang-kadang 0', 'berada di zon tak pasti', 'rosak, tiada bacaan'], 0, 'Seluruh julat 1.35–1.65 V di atas 1.26 V, jadi bacaan kekal 1.', 'Bandingkan hujung bawah julat dengan ambang 1.26 V.'));
+      quiz('c0v2', 'Voltan sebenar pada wayar ialah 1.5 V dan hingar mengubah ±0.15 V. Dengan ambang 1 bermula 1.26 V, apa bacaannya?', ['sentiasa 1 (stabil)', 'kadang-kadang 0', 'berada di zon tak pasti', 'rosak, tiada bacaan'], 0, 'Julat 1.35–1.65 V sentiasa di atas 1.26 V, jadi bacaan kekal 1.', 'Cari voltan terendah (1.5 − 0.15) dan bandingkan dengan 1.26 V.'));
     r.append(H2('Clock', '⏱️'), P('Banyak litar (terutama yang menyimpan nilai) dikemas kini pada saat tertentu sahaja. Saat itu ditentukan oleh <b>clock</b>: isyarat 0/1 yang berayun berulang-ulang. Kita biasa melihat <b>tepi naik</b> (0→1) sebagai saat kemas kini.'), clockLab(),
       quiz('c0k1', 'Clock 125 MHz mempunyai tempoh (T) berapa?', ['0.125 ns', '1.25 ns', '8 ns', '125 ns'], 2, 'T = 1 / f = 1 / 125 MHz = 8 ns.', 'Guna T = 1 / f. Satu MHz bermaksud T = 1000 ns, jadi T(ns) = 1000 / f(MHz).'));
     r.append(H2('Program lawan litar', '⚙️'),
       P('Dalam software, baris kod dilaksanakan <b>satu demi satu</b> dan nilai berubah hanya bila baris dijalankan. Dalam hardware, setiap gate <b>wujud dan aktif serentak</b>, jadi output mengikut input tanpa sebarang arahan. Bandingkan dua-dua dengan input yang sama:'), swHwLab(),
-      tbl(['Software', 'Hardware (Verilog)'], [['Variable', '<code>wire</code> (wayar) atau <code>reg</code> (diberi nilai dalam blok <code>always</code>, Bab 10)'], ['Function', '<code>module</code>: blok litar yang boleh diguna semula'], ['<code>assign</code>', 'Satu gate yang <b>sentiasa aktif</b> (Bab 9)'], ['<code>if / else</code>', 'Multiplexer (pilih satu daripada banyak input)'], ['<code>for</code> loop', 'Litar yang <b>diulang</b> (cth 4 gate AND selari)'], ['Program berjalan baris demi baris', 'Semua serentak'], ['Unit test', 'Testbench + simulasi'], ['Deploy', 'Tape-out ke kilang: tak boleh dipatch']]),
+      tbl(['Software', 'Hardware (Verilog)'], [['Variable', '<code>wire</code> (wayar) atau <code>reg</code> (diberi nilai dalam blok <code>always</code>, Bab 10)'], ['Function', '<code>module</code>: blok litar yang boleh diguna semula'], ['<code>assign</code>', 'Litar gabungan (gate) yang <b>sentiasa aktif</b> (Bab 9)'], ['<code>if / else</code>', 'Multiplexer (pilih satu daripada banyak input)'], ['<code>for</code> loop', 'Litar yang <b>diulang</b> (cth 4 gate AND selari)'], ['Program berjalan baris demi baris', 'Semua serentak'], ['Unit test', 'Testbench + simulasi'], ['Deploy', 'Tape-out ke kilang: tak boleh dipatch']]),
       quiz('c0q3', 'Kod: <code>assign x = a &amp; b;</code> dan <code>assign y = x | c;</code>. Mana benar?', ['y dikira selepas x kerana baris kedua dijalankan kemudian', 'Dua gate wujud serentak; bila a, b atau c berubah, y dikemas kini melalui x', 'x hanya dikira sekali semasa permulaan', 'Kod ini perlu clock untuk berfungsi'], 1, 'Setiap <code>assign</code> ialah gate sebenar yang sentiasa aktif.', 'Lihat bahagian “Hardware” dalam rajah: berubah sendiri selepas input ditukar.'));
     r.append(H2('Aliran kerja reka bentuk cip', '🧭'), P('Reka bentuk cip mengikut aliran tetap. Kursus ini menumpukan pada langkah <b>RTL, simulasi, layout dan pengesahan</b>. <b>Verilog</b> ialah bahasa yang kita guna untuk menulis RTL.'), flowDiagram(),
       quiz('c0f1', 'Dalam aliran ASIC, langkah mana menulis hardware sebagai teks Verilog?', ['Spesifikasi', 'RTL', 'Layout', 'Tape-out'], 1, 'RTL (register-transfer level) ialah langkah menulis hardware dalam Verilog.', 'Klik setiap langkah dan baca keterangan.'));
@@ -1645,7 +1647,7 @@ CH[0] = {
     r.append(callout('<b>Ringkasan Bab 1:</b><ul style="margin:6px 0 0 18px;padding:0"><li>Cip = blok → gate → transistor di atas die silikon.</li><li>0/1 = aras voltan; ada zon tak pasti dan peralihan ambil masa.</li><li>Clock menentukan saat kemas kini; litar tidak dijalankan baris demi baris, semua gate aktif serentak.</li><li>Aliran: spesifikasi → senibina → RTL → simulasi → synthesis → layout → pengesahan → tape-out.</li></ul>'),
       H2('Imbas semula Module 1 (Python)', '🐍'),
       P('Module 1 ialah pemanasan programming, dan skrip berguna dalam EDA untuk semak laporan secara automatik. <b>Timing slack</b> = tempoh clock − masa laluan data (dipermudah; masa setup diabaikan). Slack negatif bermaksud data sampai lewat (timing violation).'), slackLabV2(),
-      fillIn('c0t1', 'Latihan Module 1: reka bentuk dianggap "Large" hanya jika sel <b>lebih daripada</b> 700. Dengan cell_count = 700, program mesti cetak Small.', 'cell_count = 700\nif cell_count ___ 700:\n    print("___")\nelse:\n    print("Small")', [['>'], ['Large']], 'Fikir: pada tepat 700, syarat mesti palsu. Operator mana palsu bila nilai sama? Perhatikan huruf besar dalam “Large”.', true),
+      fillIn('c0t1', 'Latihan Module 1: reka bentuk dianggap "Large" hanya jika sel <b>lebih daripada</b> 700. Dengan cell_count = 700, program mesti cetak Small.', 'cell_count = 700\nif cell_count ___ 700:\n    print("___")\nelse:\n    print("Small")', [['>'], ['Large']], 'Fikir: pada tepat 700, syarat mesti palsu. Operator mana palsu bila nilai sama? Jawapan teks dipadan tepat seperti ditaip.', true, true),
       quiz('c0q1', 'Jika laluan data 2.12 ns dan tempoh clock 2.00 ns, apakah slack dan keputusannya?', ['+0.12 ns, Positive timing margin', '−0.12 ns, Timing violation', '0 ns, No timing margin', '+2.12 ns, Positive timing margin'], 1, 'Slack = 2.00 − 2.12 = −0.12 ns, negatif jadi Timing violation.', 'Slack = tempoh clock − masa laluan data. Kira sendiri.'),
       h('details', {}, h('summary', {}, 'Istilah awal'), P('<b>Multiplexer</b>: memilih 1 daripada banyak input · <b>Testbench</b>: kod ujian · <b>Synthesis</b>: kod → gate · <b>Layout</b>: lukisan fizikal transistor · <b>Tape-out</b>: hantar reka bentuk ke kilang · <b>EDA</b>: perisian reka bentuk cip. Senarai penuh ada dalam glosari (Bab 13).')));
   }
