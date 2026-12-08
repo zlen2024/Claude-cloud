@@ -1,0 +1,9 @@
+source/node_modules/
+source/mos-frames/
+renders/
+voice/
+lab/sim
+lab/sim_gagal
+lab/sim_3bit
+
+lab/sim_netlist

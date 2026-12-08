@@ -1,0 +1,10 @@
+pad=1120:520:24:103:color=0x141e34,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='Keratan rentas nMOS':fontsize=38:fontcolor=white:x=33:y=22,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Three.js  •  Model konsep, tanpa skala':fontsize=21:fontcolor=0xb8d3e2:x=35:y=72,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Gate':fontsize=25:fontcolor=0xffd17a:x=823:y=150,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Oksida':fontsize=25:fontcolor=0x81c9ff:x=823:y=195,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Source / drain':fontsize=25:fontcolor=0x74eac2:x=823:y=240,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Substrat jenis P':fontsize=25:fontcolor=0xf197aa:x=823:y=285,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Saluran belum terbentuk':fontsize=20:fontcolor=0xb8d3e2:x=823:y=357:enable='lt(t,4)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Saluran ditunjukkan':fontsize=20:fontcolor=0x9afab9:x=823:y=357:enable='gte(t,4)',
+format=yuv420p

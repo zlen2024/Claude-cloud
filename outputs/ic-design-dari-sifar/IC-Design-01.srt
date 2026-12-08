@@ -1,0 +1,393 @@
+1
+00:00:00,000 --> 00:00:05,662
+Bayangkan kalkulator memaparkan lapan
+selepas kita tekan lima tambah tiga.
+
+2
+00:00:05,662 --> 00:00:06,612
+Nampak mudah.
+
+3
+00:00:06,612 --> 00:00:12,088
+Tetapi di dalamnya, bagaimana sesuatu
+yang dibuat daripada silikon boleh
+
+4
+00:00:12,088 --> 00:00:13,400
+menambah nombor?
+
+5
+00:00:13,400 --> 00:00:19,362
+Kita akan ikut perjalanan itu daripada
+satu bit, ke litar penjumlah, ke sebuah
+
+6
+00:00:19,362 --> 00:00:21,888
+register yang menyimpan jawapan.
+
+7
+00:00:21,888 --> 00:00:27,812
+Di hujung siri ini, awak boleh menulis
+dan menguji sendiri blok penjumlah untuk
+
+8
+00:00:27,812 --> 00:00:29,633
+sebuah reka bentuk cip.
+
+9
+00:00:30,375 --> 00:00:35,288
+Dalam perisian, kita beri arahan kepada
+mesin yang sudah tersedia.
+
+10
+00:00:35,288 --> 00:00:40,612
+Dalam reka bentuk perkakasan, kita
+menentukan blok yang mesin itu perlukan
+
+11
+00:00:40,612 --> 00:00:43,338
+dan bagaimana blok itu bersambung.
+
+12
+00:00:43,338 --> 00:00:48,112
+Mula dengan spesifikasi, iaitu kontrak
+tentang input dan output.
+
+13
+00:00:48,112 --> 00:00:53,062
+Kemudian reka litar, uji tindak
+balasnya, dan tentukan susun atur
+
+14
+00:00:53,062 --> 00:00:53,862
+fizikal.
+
+15
+00:00:53,862 --> 00:00:57,938
+Alat E D A membantu mengautomasi
+langkah-langkah ini.
+
+16
+00:00:57,938 --> 00:01:02,648
+Skrip boleh mengulangi ujian atau
+membaca laporan untuk jurutera.
+
+17
+00:01:03,375 --> 00:01:07,812
+Bit ialah satu digit yang bernilai
+kosong atau satu.
+
+18
+00:01:07,812 --> 00:01:13,938
+Litar membaca julat voltan sebagai nilai
+logik, jadi bit ialah cara kita
+
+19
+00:01:13,938 --> 00:01:16,112
+meringkaskan isyarat fizikal.
+
+20
+00:01:16,112 --> 00:01:19,762
+Untuk menulis nombor, mula dari kanan.
+
+21
+00:01:19,762 --> 00:01:23,238
+Beratnya satu, dua, empat, kemudian
+lapan.
+
+22
+00:01:23,238 --> 00:01:27,688
+Setiap petak yang bernilai satu
+menyumbang beratnya.
+
+23
+00:01:27,688 --> 00:01:30,838
+Di sini hanya empat dan satu menyala.
+
+24
+00:01:30,838 --> 00:01:33,308
+Empat campur satu ialah lima.
+
+25
+00:01:34,000 --> 00:01:36,738
+Kenapa jurutera suka heksadesimal?
+
+26
+00:01:36,738 --> 00:01:42,388
+Sebab setiap kumpulan empat bit boleh
+ditulis sebagai satu digit heks.
+
+27
+00:01:42,388 --> 00:01:46,312
+Dalam contoh ini, lapan campur dua ialah
+sepuluh.
+
+28
+00:01:46,312 --> 00:01:51,312
+Heks menggunakan huruf A untuk sepuluh
+dan F untuk lima belas.
+
+29
+00:01:51,312 --> 00:01:54,612
+Ini cara ringkas menulis nilai yang
+sama.
+
+30
+00:01:54,612 --> 00:01:55,638
+Cuba sendiri.
+
+31
+00:01:55,638 --> 00:02:01,838
+Jika keempat-empat petak bernilai satu,
+beratnya lapan campur empat campur dua
+
+32
+00:02:01,838 --> 00:02:02,888
+campur satu.
+
+33
+00:02:02,888 --> 00:02:06,353
+Jumlahnya lima belas, maka digit heksnya
+F.
+
+34
+00:02:07,000 --> 00:02:10,762
+Get logik ialah litar dengan satu
+peraturan.
+
+35
+00:02:10,762 --> 00:02:16,362
+Jadual kebenaran menyenaraikan semua
+pilihan input dan outputnya.
+
+36
+00:02:16,362 --> 00:02:21,438
+Untuk AND, kedua-dua input mesti satu
+barulah hasilnya satu.
+
+37
+00:02:21,438 --> 00:02:23,912
+NAND songsangkan jawapan AND.
+
+38
+00:02:23,912 --> 00:02:26,562
+Ikut jadual dari atas ke bawah.
+
+39
+00:02:26,562 --> 00:02:28,962
+Kosong dan kosong beri satu.
+
+40
+00:02:28,962 --> 00:02:31,038
+Kosong dan satu beri satu.
+
+41
+00:02:31,038 --> 00:02:33,412
+Satu dan kosong beri satu.
+
+42
+00:02:33,412 --> 00:02:36,788
+Akhir sekali, satu dan satu beri kosong.
+
+43
+00:02:36,788 --> 00:02:43,188
+Jika kedua-dua input disambung pada bit
+yang sama, NAND bertindak sebagai get
+
+44
+00:02:43,188 --> 00:02:44,433
+NOT.
+
+45
+00:02:45,125 --> 00:02:46,638
+XOR membaca perbezaan.
+
+46
+00:02:46,638 --> 00:02:50,862
+Apabila kedua-dua input sama, hasilnya
+kosong.
+
+47
+00:02:50,862 --> 00:02:55,162
+Apabila tepat satu input bernilai satu,
+hasilnya satu.
+
+48
+00:02:55,162 --> 00:03:00,462
+Peraturan ini berguna untuk menjumlahkan
+satu lajur binari.
+
+49
+00:03:00,462 --> 00:03:04,288
+Jika inputnya kosong dan satu, kita
+tulis satu.
+
+50
+00:03:04,288 --> 00:03:10,862
+Jika inputnya satu dan satu, digit bawah
+menjadi kosong dan kita perlu bawa satu
+
+51
+00:03:10,862 --> 00:03:12,288
+ke lajur di kiri.
+
+52
+00:03:12,288 --> 00:03:15,458
+Get AND boleh menentukan bit bawa itu.
+
+53
+00:03:16,125 --> 00:03:18,862
+Pecahkan litar kepada dua laluan.
+
+54
+00:03:18,862 --> 00:03:23,188
+Di atas, XOR memberi digit yang ditulis
+dalam lajur.
+
+55
+00:03:23,188 --> 00:03:27,412
+Di bawah, AND memberi carry, iaitu bit
+yang dibawa.
+
+56
+00:03:27,412 --> 00:03:28,412
+Cuba ramal.
+
+57
+00:03:28,412 --> 00:03:34,862
+Kalau satu tambah satu dalam binari, apa
+yang ditulis dalam lajur ini dan apa
+
+58
+00:03:34,862 --> 00:03:36,478
+yang dibawa ke kiri?
+
+59
+00:03:39,500 --> 00:03:42,212
+Tulis kosong dan bawa satu.
+
+60
+00:03:42,212 --> 00:03:46,438
+Separuh penjumlah hanya membaca dua
+input.
+
+61
+00:03:46,438 --> 00:03:53,588
+Penjumlah penuh terima tiga: A, B, dan
+carry daripada lajur sebelumnya.
+
+62
+00:03:53,588 --> 00:03:56,488
+XOR pertama banding A dengan B.
+
+63
+00:03:56,488 --> 00:03:59,788
+XOR kedua campur bit bawa masuk.
+
+64
+00:03:59,788 --> 00:04:07,262
+Carry keluar bernilai satu jika
+sekurang-kurangnya dua daripada ketiga-
+
+65
+00:04:07,262 --> 00:04:09,612
+tiga input bernilai satu.
+
+66
+00:04:09,612 --> 00:04:17,362
+Sebagai contoh, satu campur satu campur
+satu ialah tiga, atau satu satu dalam
+
+67
+00:04:17,362 --> 00:04:18,573
+binari.
+
+68
+00:04:19,250 --> 00:04:22,488
+Mari sambung empat penjumlah penuh.
+
+69
+00:04:22,488 --> 00:04:23,738
+Mula di kanan.
+
+70
+00:04:23,738 --> 00:04:27,812
+Satu tambah satu, tulis kosong dan bawa
+satu.
+
+71
+00:04:27,812 --> 00:04:32,038
+Lajur kedua membaca kosong, satu, dan
+carry satu.
+
+72
+00:04:32,038 --> 00:04:35,188
+Tulis kosong dan bawa satu lagi.
+
+73
+00:04:35,188 --> 00:04:40,238
+Lajur ketiga juga berjumlah dua, jadi
+carry masih satu.
+
+74
+00:04:40,238 --> 00:04:43,662
+Lajur keempat hanya membaca carry itu.
+
+75
+00:04:43,662 --> 00:04:48,112
+Tulis satu dan carry keluar akhir
+menjadi kosong.
+
+76
+00:04:48,112 --> 00:04:55,062
+Dengan carry akhir dipaparkan sekali,
+hasilnya kosong, satu, kosong, kosong,
+
+77
+00:04:55,062 --> 00:04:56,138
+kosong.
+
+78
+00:04:56,138 --> 00:04:57,323
+Itulah lapan.
+
+79
+00:04:58,000 --> 00:05:00,812
+Sekarang cuba lima belas tambah satu.
+
+80
+00:05:00,812 --> 00:05:03,962
+Hentikan video dan jejak carry dari
+kanan.
+
+81
+00:05:03,962 --> 00:05:06,862
+Semua empat digit jumlah jadi kosong.
+
+82
+00:05:06,862 --> 00:05:12,012
+Carry terakhir bernilai satu, jadi
+jumlah sebenar ialah enam belas.
+
+83
+00:05:12,012 --> 00:05:18,066
+Kalau kita sediakan cuma empat bit untuk
+menyimpan jawapan, satu di sebelah kiri
+
+84
+00:05:18,066 --> 00:05:19,038
+itu hilang.
+
+85
+00:05:19,038 --> 00:05:24,962
+Catat spesifikasi projek pertama kita:
+dua input empat bit, hasil lima bit.
+
+86
+00:05:24,962 --> 00:05:29,962
+Dalam video seterusnya, kita akan
+belajar bagaimana litar menyimpan lima
+
+87
+00:05:29,962 --> 00:05:31,113
+bit itu.

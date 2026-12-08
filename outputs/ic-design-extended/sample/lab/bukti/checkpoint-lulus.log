@@ -1,0 +1,4 @@
+VCD info: dumpfile banding.vcd opened for output.
+PASS t=16 ns A=0101 B=0011 Q=01000
+PASS t=26 ns A=1111 B=0001 Q=10000
+/workspace/Claude-cloud/outputs/ic-design-extended/sample/lab/checkpoints/02-compare.v:31: $finish called at 26000 (1ps)

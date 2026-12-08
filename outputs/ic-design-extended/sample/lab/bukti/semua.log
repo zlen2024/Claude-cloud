@@ -1,0 +1,6 @@
+VCD info: dumpfile lulus.vcd opened for output.
+PASS t=26 ns A=1111 B=0001 Q=10000
+PASS reset: Q tahan pada 31 ns, kosong selepas tepi 35 ns
+PASS t=2456 ns A=1111 B=0001 Q=10000
+PASS: 256 pasangan
+../tb_adder4.v:67: $finish called at 2596000 (1ps)

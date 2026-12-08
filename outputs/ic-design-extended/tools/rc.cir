@@ -1,0 +1,16 @@
+RC step response, teaching model
+Vstep in 0 PULSE(0 1 5n 0.02n 0.02n 120n 250n)
+Rfast in out10 1k
+Cfast out10 0 10p
+Rslow in out20 1k
+Cslow out20 0 20p
+.control
+set wr_vecnames
+set wr_singlescale
+tran 0.05n 75n
+meas tran delay10 TRIG v(in) VAL=0.5 RISE=1 TARG v(out10) VAL=0.5 RISE=1
+meas tran delay20 TRIG v(in) VAL=0.5 RISE=1 TARG v(out20) VAL=0.5 RISE=1
+wrdata rc-data.txt v(in) v(out10) v(out20)
+quit
+.endc
+.end

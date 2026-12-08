@@ -1,0 +1,29 @@
+01-01|1|path|Daripada bit ke cip|Apakah yang berlaku bila cip mengira 5 + 3?|M1 slaid 2–5 · Manual hlm 7–8
+Bayangkan kalkulator memaparkan lapan selepas kita tekan lima tambah tiga. Nampak mudah. Tetapi di dalamnya, bagaimana sesuatu yang dibuat daripada silikon boleh menambah nombor? Kita akan ikut perjalanan itu daripada satu bit, ke litar penjumlah, ke sebuah register yang menyimpan jawapan. Di hujung siri ini, awak boleh menulis dan menguji sendiri blok penjumlah untuk sebuah reka bentuk cip.
+
+01-02|1|flow|Perisian, perkakasan dan cip|Tiga cara melihat tugas yang sama|M1 slaid 2–5 · Manual hlm 43–45
+Dalam perisian, kita beri arahan kepada mesin yang sudah tersedia. Dalam reka bentuk perkakasan, kita menentukan blok yang mesin itu perlukan dan bagaimana blok itu bersambung. Mula dengan spesifikasi, iaitu kontrak tentang input dan output. Kemudian reka litar, uji tindak balasnya, dan tentukan susun atur fizikal. Alat E D A membantu mengautomasi langkah-langkah ini. Skrip boleh mengulangi ujian atau membaca laporan untuk jurutera.
+
+01-03|2|bits5|Bit, berat dan nilai|0101₂ = 4 + 1 = 5₁₀|M2 hlm 5–6
+Bit ialah satu digit yang bernilai kosong atau satu. Litar membaca julat voltan sebagai nilai logik, jadi bit ialah cara kita meringkaskan isyarat fizikal. Untuk menulis nombor, mula dari kanan. Beratnya satu, dua, empat, kemudian lapan. Setiap petak yang bernilai satu menyumbang beratnya. Di sini hanya empat dan satu menyala. Empat campur satu ialah lima.
+
+01-04|2|bitshex|Empat bit, satu digit heks|1010₂ = 10₁₀ = A₁₆|M2 hlm 5–7
+Kenapa jurutera suka heksadesimal? Sebab setiap kumpulan empat bit boleh ditulis sebagai satu digit heks. Dalam contoh ini, lapan campur dua ialah sepuluh. Heks menggunakan huruf A untuk sepuluh dan F untuk lima belas. Ini cara ringkas menulis nilai yang sama. Cuba sendiri. Jika keempat-empat petak bernilai satu, beratnya lapan campur empat campur dua campur satu. Jumlahnya lima belas, maka digit heksnya F.
+
+01-05|3|nand|Get logik membaca dua input|NAND hanya memberi 0 apabila A = B = 1|M2 hlm 8–10 · Manual hlm 43–44
+Get logik ialah litar dengan satu peraturan. Jadual kebenaran menyenaraikan semua pilihan input dan outputnya. Untuk AND, kedua-dua input mesti satu barulah hasilnya satu. NAND songsangkan jawapan AND. Ikut jadual dari atas ke bawah. Kosong dan kosong beri satu. Kosong dan satu beri satu. Satu dan kosong beri satu. Akhir sekali, satu dan satu beri kosong. Jika kedua-dua input disambung pada bit yang sama, NAND bertindak sebagai get NOT.
+
+01-06|3|xor|XOR mengesan perbezaan|A ⊕ B = 1 apabila hanya satu input bernilai 1|M2 hlm 8–11
+XOR membaca perbezaan. Apabila kedua-dua input sama, hasilnya kosong. Apabila tepat satu input bernilai satu, hasilnya satu. Peraturan ini berguna untuk menjumlahkan satu lajur binari. Jika inputnya kosong dan satu, kita tulis satu. Jika inputnya satu dan satu, digit bawah menjadi kosong dan kita perlu bawa satu ke lajur di kiri. Get AND boleh menentukan bit bawa itu.
+
+01-07|4|half|Separuh penjumlah|S = A ⊕ B  •  C = A ∧ B|M3 hlm 6 · Manual hlm 56–59
+Pecahkan litar kepada dua laluan. Di atas, XOR memberi digit yang ditulis dalam lajur. Di bawah, AND memberi carry, iaitu bit yang dibawa. Cuba ramal. Kalau satu tambah satu dalam binari, apa yang ditulis dalam lajur ini dan apa yang dibawa ke kiri?
+
+01-08|4|full|Penjumlah penuh|S = A ⊕ B ⊕ Cᵢₙ  •  Cₒᵤₜ = AB + Cᵢₙ(A ⊕ B)|M3 hlm 6 · Manual hlm 58–60
+Tulis kosong dan bawa satu. Separuh penjumlah hanya membaca dua input. Penjumlah penuh terima tiga: A, B, dan carry daripada lajur sebelumnya. XOR pertama banding A dengan B. XOR kedua campur bit bawa masuk. Carry keluar bernilai satu jika sekurang-kurangnya dua daripada ketiga-tiga input bernilai satu. Sebagai contoh, satu campur satu campur satu ialah tiga, atau satu satu dalam binari.
+
+01-09|4|add|Jejak 5 + 3 dalam empat lajur|0101₂ + 0011₂ = 01000₂|M2 hlm 7 · M3 hlm 6 · Manual hlm 59–62
+Mari sambung empat penjumlah penuh. Mula di kanan. Satu tambah satu, tulis kosong dan bawa satu. Lajur kedua membaca kosong, satu, dan carry satu. Tulis kosong dan bawa satu lagi. Lajur ketiga juga berjumlah dua, jadi carry masih satu. Lajur keempat hanya membaca carry itu. Tulis satu dan carry keluar akhir menjadi kosong. Dengan carry akhir dipaparkan sekali, hasilnya kosong, satu, kosong, kosong, kosong. Itulah lapan.
+
+01-10|4|overflow|Ujian pertama: 15 + 1|1111₂ + 0001₂ = 10000₂|M2 hlm 7 · M3 hlm 6
+Sekarang cuba lima belas tambah satu. Hentikan video dan jejak carry dari kanan. Semua empat digit jumlah jadi kosong. Carry terakhir bernilai satu, jadi jumlah sebenar ialah enam belas. Kalau kita sediakan cuma empat bit untuk menyimpan jawapan, satu di sebelah kiri itu hilang. Catat spesifikasi projek pertama kita: dua input empat bit, hasil lima bit. Dalam video seterusnya, kita akan belajar bagaimana litar menyimpan lima bit itu.

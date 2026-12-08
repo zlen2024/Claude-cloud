@@ -1,0 +1,3 @@
+VCD info: dumpfile gelombang.vcd opened for output.
+PASS: 256 pasangan
+/workspace/Claude-cloud/outputs/ic-design-dari-sifar/lab/tb_adder4.v:56: $finish called at 2586000 (1ps)

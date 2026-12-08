@@ -1,0 +1,2 @@
+OBSERVED t=16 ns A=0101 B=0011 Q=01000
+../checkpoints/01-observed.v:18: $finish called at 16000 (1ps)

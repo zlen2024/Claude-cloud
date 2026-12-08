@@ -1,0 +1,29 @@
+S01|1|open|Cari bit bawa yang hilang|Apa yang akan keluar untuk 15 + 1?
+Kita akan baiki penjumlah empat bit yang menyimpan jawapan dalam register. Testbench memberi input kepada reka bentuk. Ia akan cuba lima campur tiga dahulu, kemudian lima belas campur satu. Kalau kes kedua rosak, kita akan cari puncanya pada gelombang.
+
+S02|1|preflight|Pastikan dua fail berada dalam folder yang betul|pwd → ls → iverilog → vvp
+Dalam terminal, semak folder dengan P W D dan nama fail dengan L S. Kalau compiler kata fail tak dijumpai, semak ejaan dan sambungan dot V. Taip perintah Icarus di skrin. Kemudian jalankan V V P untuk melihat bacaan pertama.
+
+S03|1|observed|Satu pemerhatian, kemudian dua ujian|16 ns: Q = 01000
+Pada run pertama, testbench beri lima dan tiga. Selepas tepi menaik pada lima belas nanosaat, ia papar Q pada enam belas nanosaat. Nilainya kosong satu kosong kosong kosong. Label observed bermaksud kita baru lihat satu output. Selepas tambah semakan dan vektor kedua, simulator sendiri bandingkan nilai jangkaan dengan nilai yang dibaca. Jalankan sekali lagi. Kes pertama lulus. Kes kedua memaparkan baris gagal.
+
+S04|1|failure|Baca mesej gagal daripada kanan ke kiri|expected = 10000 · got = 00000
+Pada dua puluh enam nanosaat, inputnya satu satu satu satu, dan kosong kosong kosong satu. Itu lima belas dan satu. Jangkaannya satu diikuti empat kosong. Yang tiba di Q ialah lima kosong. Simpan mesej gagal ini sebagai petunjuk. Sebelum ubah kod, tanya diri: adakah register terlepas tepi clock, atau sama ada angka yang sampai ke register sudah salah? Jeda dan buat ramalan sebelum kita gerakkan kursor.
+
+S05|1|wave20|Cari perubahan input pada 20 ns|Jumlah sementara berubah dahulu · Q masih 01000
+Ini waveform sebenar dari fail simulasi. Untuk buka sendiri, jalankan G T K Wave dengan fail V C D. Tambah clock, A, B, jumlah dan Q. Pilih format binari dan klik dua puluh nanosaat. Clock turun dan input baharu tiba. Q masih lapan. Tetapi jumlah empat bit sudah kosong. Data untuk sampel seterusnya sudah salah.
+
+S06|1|wave25|Ikut satu tepi menaik pada 25 ns|Q menerima 00000 selepas tepi
+Gerakkan kursor ke dua puluh lima nanosaat. Clock berubah dari kosong ke satu. Reset tidak aktif. Q berubah dari lapan kepada sifar, jadi register memang mengambil sampel. Pada dua puluh enam nanosaat, testbench membaca nilai itu dan melaporkan kesalahan. Jeda satu nanosaat ini memberi masa untuk kemas kini Verilog selesai dalam model ideal. Ia tidak mengukur kelewatan fizikal pada cip.
+
+S07|1|carry|Kenapa empat bit memberi 0000?|1111 + 0001 = 1 0000
+Bina semula penambahan dari kanan. Satu campur satu memberi digit kosong dan carry satu. Pada lajur kedua, satu campur kosong campur carry satu juga memberi kosong dan carry satu. Ulang untuk lajur ketiga dan keempat. Masih ada satu di kiri. Kalau wayar sementara hanya ada empat bit, bit kiri itu hilang. Memanjangkan hasil yang sudah terpotong hanya meletakkan sifar di kiri. Ia tidak memulangkan carry.
+
+S08|1|repair|Lebarkan sebelum tambah|Tambah 0 di kiri setiap operand, kemudian simpan 5 bit
+Dalam fail reka bentuk, cari baris wayar yang menyimpan sum four. Di sinilah empat bit ditetapkan. Ganti dengan wayar lima bit. Di sebelah kanan, kurungan berlengkung menyambung satu bit kosong di kiri A, dan satu lagi di kiri B. Sekarang kedua-dua nombor ada lima bit sebelum operasi tambah. Sambungkan jumlah itu kepada input register. Q dah lima bit, jadi blok clock dan reset kekal sama.
+
+S09|1|rerun|Kompil semula dan jalankan testbench yang sama|26 ns: PASS · Q = 10000
+Simpan fail. Kompil semula supaya simulasi menggunakan perubahan terbaru. Jalankan V V P pada hasil kompil tadi. Output pertama masih lapan. Pada dua puluh enam nanosaat, output kedua kini satu diikuti empat kosong. Simulator melaporkan lulus kerana Q benar-benar dibandingkan dengan jawapan bebas. Lihat dua waveform. Sebelum kedua-dua tepi, Q memegang lapan. Pada masa sampel yang sama, yang berubah hanyalah hasil yang sampai kepada register.
+
+S10|1|next|Ulang langkah debug dengan lebar baharu|Ramal → jalankan → jejak → baiki → uji semula
+Kes yang sama gagal pada versi lama dan lulus selepas pembaikan. Ujian penuh juga lulus dua ratus lima puluh enam pasangan. Cuba versi tiga bit dari fail kosong. Ramal tujuh campur satu, kemudian semak gelombang dan log menggunakan langkah yang sama.

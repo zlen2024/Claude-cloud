@@ -1,0 +1,374 @@
+1
+00:00:00,000 --> 00:00:04,812
+Dalam video pertama, penjumlah kita
+mengira lima campur tiga.
+
+2
+00:00:04,812 --> 00:00:10,688
+Tetapi apabila input berubah, jawapan
+litar gabungan ikut berubah selepas
+
+3
+00:00:10,688 --> 00:00:11,612
+kelewatannya.
+
+4
+00:00:11,612 --> 00:00:16,812
+Bagaimana kalau kita mahu menyimpan
+lapan dan membacanya kemudian?
+
+5
+00:00:16,812 --> 00:00:19,362
+Kita perlukan keadaan tersimpan.
+
+6
+00:00:19,362 --> 00:00:25,538
+Fikirkan lampu penunjuk yang memegang
+nilai terakhir sehingga tiba masa untuk
+
+7
+00:00:25,538 --> 00:00:26,338
+kemas kini.
+
+8
+00:00:26,338 --> 00:00:31,273
+Untuk cip kita, setiap lampu mewakili
+satu bit dalam register.
+
+9
+00:00:32,000 --> 00:00:35,262
+Baca bentuk gelombang dari kiri ke
+kanan.
+
+10
+00:00:35,262 --> 00:00:38,838
+Di setiap garis, paras atas bermaksud
+satu.
+
+11
+00:00:38,838 --> 00:00:41,112
+Paras bawah bermaksud kosong.
+
+12
+00:00:41,112 --> 00:00:47,588
+D ialah data yang masuk, E N ialah
+enable, dan Q ialah data yang tersimpan.
+
+13
+00:00:47,588 --> 00:00:51,662
+Ketika enable tinggi, latch terbuka dan
+Q ikut D.
+
+14
+00:00:51,662 --> 00:00:56,138
+Apabila enable turun, latch pegang nilai
+yang terakhir.
+
+15
+00:00:56,138 --> 00:01:01,753
+Walaupun D bertukar selepas itu, Q kekal
+hingga enable aktif semula.
+
+16
+00:01:02,500 --> 00:01:05,213
+Sekarang perhatikan garis clock.
+
+17
+00:01:05,213 --> 00:01:07,688
+Clock memberi denyut berkala.
+
+18
+00:01:07,688 --> 00:01:13,462
+Flip-flop D ini mengambil nilai D
+apabila clock bertukar dari kosong ke
+
+19
+00:01:13,462 --> 00:01:14,712
+satu.
+
+20
+00:01:14,712 --> 00:01:21,488
+Lihat tanda menegak pertama: D bernilai
+satu, jadi Q menjadi satu selepas tepi
+
+21
+00:01:21,488 --> 00:01:22,362
+itu.
+
+22
+00:01:22,362 --> 00:01:27,888
+Jika D jadi kosong selepas tanda
+pertama, adakah Q flip-flop jatuh
+
+23
+00:01:27,888 --> 00:01:28,973
+sekali?
+
+24
+00:01:32,000 --> 00:01:35,438
+Q kekal satu hingga tepi menaik
+seterusnya.
+
+25
+00:01:35,438 --> 00:01:40,538
+Pada tepi itu, D sudah kosong, jadi Q
+bertukar kepada kosong.
+
+26
+00:01:40,538 --> 00:01:46,862
+Dalam perkakasan sebenar, D perlu stabil
+seketika sebelum dan selepas tepi clock.
+
+27
+00:01:46,862 --> 00:01:49,662
+Tempoh itu dipanggil setup dan hold.
+
+28
+00:01:49,662 --> 00:01:55,838
+Rajah ini memudahkan kelewatan kecil
+dari clock ke Q, supaya kita boleh fokus
+
+29
+00:01:55,838 --> 00:01:57,573
+pada masa pensampelan.
+
+30
+00:01:58,250 --> 00:02:02,288
+Untuk menyimpan jumlah lima bit, guna
+lima flip-flop.
+
+31
+00:02:02,288 --> 00:02:08,088
+Kelima-limanya berkongsi clock, jadi
+pada tepi aktif, masing-masing ambil
+
+32
+00:02:08,088 --> 00:02:08,788
+satu bit.
+
+33
+00:02:08,788 --> 00:02:14,288
+Bayangkan input register mula-mula
+kosong, satu, kosong, kosong, kosong.
+
+34
+00:02:14,288 --> 00:02:15,262
+Itulah lapan.
+
+35
+00:02:15,262 --> 00:02:20,062
+Selepas register menyampel lapan, input
+berubah kepada sembilan.
+
+36
+00:02:20,062 --> 00:02:24,112
+Output kekal lapan sehingga tepi aktif
+seterusnya.
+
+37
+00:02:24,112 --> 00:02:29,412
+Inilah perbezaan antara jumlah yang
+sedang dikira dan jumlah yang terakhir
+
+38
+00:02:29,412 --> 00:02:30,543
+disimpan.
+
+39
+00:02:31,250 --> 00:02:36,488
+Sekarang sambung output register kembali
+ke litar yang menambah satu.
+
+40
+00:02:36,488 --> 00:02:40,812
+Setiap kali clock naik, register tangkap
+hasil tambah itu.
+
+41
+00:02:40,812 --> 00:02:46,938
+Bermula dengan kosong kosong, kita dapat
+kosong satu, satu kosong, kemudian satu
+
+42
+00:02:46,938 --> 00:02:47,738
+satu.
+
+43
+00:02:47,738 --> 00:02:52,412
+Pada denyutan berikutnya, dua bit paling
+bawah kembali kosong.
+
+44
+00:02:52,412 --> 00:02:55,212
+Inilah counter dua bit modulo empat.
+
+45
+00:02:55,212 --> 00:02:59,938
+Pada counter segerak, semua flip-flop
+berkongsi clock yang sama.
+
+46
+00:02:59,938 --> 00:03:04,383
+Hanya nilai seterusnya yang dikira
+daripada keadaan semasa.
+
+47
+00:03:05,125 --> 00:03:09,062
+Counter sentiasa bergerak mengikut
+turutan nombor.
+
+48
+00:03:09,062 --> 00:03:13,788
+Mesin keadaan terhingga boleh menukar
+laluan mengikut input.
+
+49
+00:03:13,788 --> 00:03:19,562
+Bayangkan pintu masuk yang hanya kenal
+dua keadaan: terkunci dan terbuka.
+
+50
+00:03:19,562 --> 00:03:25,388
+Apabila akses diluluskan, sistem beralih
+ke keadaan terbuka di tepi clock.
+
+51
+00:03:25,388 --> 00:03:29,488
+Apabila isyarat tutup diterima, ia
+kembali terkunci.
+
+52
+00:03:29,488 --> 00:03:32,388
+Di antara kedua-duanya keadaan kekal.
+
+53
+00:03:32,388 --> 00:03:37,138
+Dalam contoh Moore ini, lampu hanya
+melihat keadaan semasa.
+
+54
+00:03:37,138 --> 00:03:41,228
+Pengawal dalam sebuah cip menggunakan
+idea yang sama.
+
+55
+00:03:41,875 --> 00:03:45,462
+Apa yang benar-benar membuat get logik
+berfungsi?
+
+56
+00:03:45,462 --> 00:03:47,512
+Di dalam cip ada transistor.
+
+57
+00:03:47,512 --> 00:03:51,512
+Model tiga dimensi ini menunjukkan
+transistor N MOS.
+
+58
+00:03:51,512 --> 00:03:54,312
+Di kiri dan kanan ialah source dan
+drain.
+
+59
+00:03:54,312 --> 00:03:56,512
+Di bawahnya, substrat jenis P.
+
+60
+00:03:56,512 --> 00:04:00,462
+Elektrod gate berada di atas lapisan
+penebat yang nipis.
+
+61
+00:04:00,462 --> 00:04:04,688
+Gate tidak perlu menyentuh laluan arus
+untuk mengawalnya.
+
+62
+00:04:04,688 --> 00:04:09,388
+Voltan gate berbanding source
+menghasilkan medan elektrik yang
+
+63
+00:04:09,388 --> 00:04:11,788
+mengubah kawasan di bawah penebat.
+
+64
+00:04:12,500 --> 00:04:17,712
+Apabila voltan gate relatif kepada
+source cukup tinggi, saluran elektron
+
+65
+00:04:17,712 --> 00:04:19,362
+terbentuk di permukaan.
+
+66
+00:04:19,362 --> 00:04:24,650
+Jika ada beza voltan antara drain dan
+source, arus boleh mengalir melalui
+
+67
+00:04:24,650 --> 00:04:25,512
+saluran itu.
+
+68
+00:04:25,512 --> 00:04:28,738
+Perubahan warna di sini melambangkan
+saluran.
+
+69
+00:04:28,738 --> 00:04:32,012
+Ini keratan rentas ilustratif, tanpa
+skala.
+
+70
+00:04:32,012 --> 00:04:37,788
+Dalam logik digital, kita boleh anggap
+transistor sebagai suis pada dua keadaan
+
+71
+00:04:37,788 --> 00:04:38,462
+yang stabil.
+
+72
+00:04:38,462 --> 00:04:42,513
+Dalam cip sebenar, peralihannya berlaku
+secara beransur.
+
+73
+00:04:43,250 --> 00:04:48,962
+P MOS di atas menyambung output ke
+bekalan apabila input rendah.
+
+74
+00:04:48,962 --> 00:04:54,512
+N MOS di bawah menyambung output ke bumi
+apabila input tinggi.
+
+75
+00:04:54,512 --> 00:04:58,088
+Kedua-dua gate menerima input yang sama.
+
+76
+00:04:58,088 --> 00:04:59,962
+Ikut laluan berwarna.
+
+77
+00:04:59,962 --> 00:05:05,138
+Apabila input kosong, laluan atas aktif
+dan output tinggi.
+
+78
+00:05:05,138 --> 00:05:10,488
+Apabila input satu, laluan bawah aktif
+dan output rendah.
+
+79
+00:05:10,488 --> 00:05:15,138
+Itulah fungsi NOT yang kita nampak dalam
+video pertama.
+
+80
+00:05:15,138 --> 00:05:21,223
+Seterusnya kita ukur bagaimana proses
+menukar output mengambil masa.

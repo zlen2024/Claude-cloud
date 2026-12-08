@@ -1,0 +1,38 @@
+04-01|11|dsch|Bina dan uji litar di DSCH|Skematik → stimulus → timing diagram|M3 hlm 5–8 · M5 Seq hlm 31–33
+Kita sudah ada reka bentuk blok dan testbench. Dalam aliran kursus asal, D S C H membenarkan pelajar melukis skematik, menyambung input dan melihat timing diagram. Untuk penjumlah, pilih beberapa pasangan input. Semak satu kes biasa dan satu kes yang menghasilkan carry. Cari output yang berubah pada sela yang betul. Untuk penjumlah berdaftar, bezakan delay get dan saat register mengambil sampel.
+
+04-02|11|physical|Daripada logik ke objek fizikal|RTL → netlist → letak sel → lalukan sambungan|M3 hlm 5–6 · M4 hlm 8–9 · Manual hlm 35–45, 50
+Dalam aliran RTL, sintesis menukar perihalan logik kepada netlist, iaitu senarai blok dan sambungan. Selepas itu sel diletakkan, dan sambungan dilalukan melalui lapisan logam. Dalam latihan asal, Microwind membolehkan pelajar melihat layout, lapisan dan kapasitans nod. Proses sebenar bergantung pada perpustakaan sel, peraturan teknologi dan alat. Rajah ini menerangkan turutan dan satu contoh layout ilustratif untuk membantu kita membaca lapisan.
+
+04-03|11|checks|Pemeriksaan geometri dan sambungan|DRC semak peraturan bentuk · LVS banding sambungan|Manual hlm 170–172 · Konsep LVS
+Bayangkan dua jalur logam berasingan diletakkan terlalu rapat. Litar masih boleh kelihatan betul dalam skematik. Pemeriksaan peraturan reka bentuk, atau D R C, menguji perkara seperti lebar dan ruang minimum. L V S membandingkan litar yang diekstrak daripada layout dengan rujukan skematik atau netlist. Kalau geometri terlalu rapat tetapi sambungan sepadan, pemeriksaan yang mana patut gagal?
+
+04-04|11|checkanswer|Sambungan betul pun boleh gagal DRC|Jarak terlalu kecil → semak dan baiki layout|Manual hlm 170–172 · Konsep LVS
+D R C patut gagal. Dalam contoh ini, L V S boleh lulus kerana sambungan sepadan. Bayangkan pula satu via hilang dan memutuskan sambungan di antara lapisan. Dalam kes itu, kita boleh mendapat masalah sambungan yang dikesan oleh L V S. D R C dan L V S ialah dua daripada semakan yang perlu dibuat. Jurutera juga menilai timing, kuasa dan keadaan operasi sebelum set reka bentuk dihantar ke fabrikasi.
+
+04-05|12|alu|Kajian 1 · ALU satu bit|Pemilih menetapkan operasi yang muncul di output|Paper 1 hlm 4, Rajah 9–10 dan Jadual 2
+Kajian pertama membina unit aritmetik dan logik satu bit. Lihat bagaimana pemilih menentukan hasil logik atau aritmetik yang dihantar ke output. Penulis mengkaji pass transistor logic dan teknik G D I untuk mengubah cara fungsi itu dibina. Apabila kita membandingkan topologi, bilangan transistor cuma satu ukuran. Paras logik, kelewatan, kuasa dan sama ada isyarat masih jelas untuk peringkat seterusnya turut penting.
+
+04-06|12|cdma|Kajian 2 · DPU untuk penerima CDMA|Pengesanan → korelasi → penjumlahan → paparan|Paper 2 hlm 3–4, Rajah 3(b)
+Kajian kedua menunjukkan pemprosesan digital dalam pembaca. Ikut sampel selepas ia sampai ke bahagian digital. Pengesan membentuk keputusan awal. Correlator mencari padanan dengan corak rujukan, blok penjumlah mengumpul hasil, kemudian keputusan dipaparkan. Rajah ini meringkaskan pembahagian fungsi dalam kajian. Perhatikan bahawa fungsi tambah yang kita belajar boleh muncul sebagai satu blok kecil dalam sistem yang lebih besar.
+
+04-07|12|tg|Kajian 3 · Carry sebagai pilihan dua laluan|P = A XOR B; C_out = B jika P=0, C_in jika P=1|Paper 3 hlm 3, Rajah 9–11; hlm 4, Jadual 2
+Kajian ketiga membina full adder menggunakan transmission gate. Untuk carry, fikirkan pemilih dua laluan. Jika A dan B sama, carry keluar ikut B. Jika A dan B berbeza, satu daripadanya sudah bernilai satu, jadi carry keluar ikut carry masuk. Dua kes ini meliputi semua input. Kajian melaporkan perbandingan untuk reka bentuk dan keadaan ujian tertentu. Di sini kita gunakan penyusunan litar itu untuk memahami logiknya.
+
+04-08|12|encoding|Kajian 4 · FM0 dan Manchester|Perhatikan kedudukan peralihan, bukan paras sahaja|Paper 4 hlm 2, Rajah 3–4
+Kajian keempat menunjukkan cara menjadikan bit satu bentuk gelombang untuk dihantar. Dalam konvensyen Manchester yang kita pilih, bit satu naik di tengah dan bit kosong turun di tengah. FM sifar mempunyai peralihan di sempadan setiap bit. Ia tambah peralihan di tengah apabila bitnya kosong. Tonton urutan satu, kosong, satu. Bandingkan tanda peralihan di tengah sel dan di sempadan sel untuk kedua-dua kod.
+
+04-09|12|cpu|Kajian 5 · Pemproses ringkas|Fetch → decode → execute|Paper 5 VSM hlm 2–3
+Kajian kelima menggabungkan blok yang sudah kita kenal. Program counter menentukan alamat arahan. Memori program mengeluarkan arahan dan pengawal mentafsir tindakan yang perlu diambil. Register menyimpan operand dan hasil. Unit aritmetik mengira. Bayangkan pengawal mengarahkan operasi tambah dengan lima dan tiga. Penanda mula di counter, bergerak ke memori dan pengawal, kemudian melalui register ke unit aritmetik. Hasil lapan boleh dihantar ke register output.
+
+04-10|12|cpuout|Arahan dan unit yang melaksanakan arahan|Litar penjumlah memenuhi satu langkah dalam sistem|Paper 5 VSM hlm 2–3
+Kitar fetch ialah saat arahan diambil. Semasa decode, pengawal memilih blok dan tindakan. Dalam execute, laluan data menghasilkan jawapan dan register mengemas kini keadaan. Contoh lima campur tiga ini ialah penerangan konsep, dengan komponen yang diilhamkan oleh kajian. Ia menunjukkan mengapa kita menguji litar penjumlah sendiri dahulu. Apabila blok sudah berfungsi, barulah kita gabungkan dengan memori dan pengawal.
+
+04-11|12|bug|Amali · Sengaja hilangkan carry|Fail latihan: hadkan jumlah sementara kepada 4 bit|M5 Day 1 hlm 8 · Makmal RTL siri ini
+Buka fail penjumlah makmal. Cuba laluan rosak yang menyimpan jumlah dalam wayar sementara empat bit sebelum memanjangkannya menjadi lima. Uji lima belas campur satu. Jawapan yang sepatutnya enam belas hilang kerana carry sudah dibuang. Testbench melaporkan kegagalan. Pulihkan cara asal, iaitu tambah dua input yang sudah dipanjangkan dengan sifar. Jalankan semula. Apabila kedua-dua ratus lima puluh enam pasangan lulus, simpan log dan buka fail gelombang untuk semak tepi clock.
+
+04-12|13|quiz|Kuiz ringkas · dua bacaan|15 + 1 dalam 5 bit? Bilakah register berubah?|M2 hlm 7, 13 · M5 Seq hlm 8–10
+Uji diri dengan dua soalan. Pertama, tulis lima belas campur satu dalam lima bit. Kedua, jika input berubah di antara dua tepi menaik, adakah register kita menukar output ketika itu? Hentikan video kalau mahu masa tambahan.
+
+04-13|13|recap|Langkah pertama sebagai pereka|Spesifikasi · RTL · log ujian · waveform · catatan pembaikan|M3 hlm 6 · M5 Seq hlm 31–33 · Makmal RTL siri ini
+Jawapan pertama satu diikuti empat kosong. Register pula menunggu tepi aktif yang berikutnya, dengan aturan reset yang kita tetapkan. Untuk latihan sendiri, ubah projek menjadi penjumlah tiga bit dengan hasil empat bit dan uji tujuh tambah satu. Masukkan spesifikasi, kod, log ujian, gambar gelombang dan nota pembaikan dalam portfolio. Langkah seterusnya, tambah operasi XOR untuk membuat ALU kecil. Itulah cara memulakan perjalanan ke reka bentuk cip: bina satu blok, uji, faham kegagalannya dan baiki.

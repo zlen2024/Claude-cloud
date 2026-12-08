@@ -1,0 +1,4 @@
+VCD info: dumpfile gagal.vcd opened for output.
+PASS t=16 ns A=0101 B=0011 Q=01000
+FATAL: ../tb_adder4.v:28: FAIL t=26 ns expected=10000 got=00000 A=1111 B=0001
+       Time: 26000  Scope: tb_adder4.check

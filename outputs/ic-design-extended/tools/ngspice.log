@@ -1,0 +1,25 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: rc step response, teaching model
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+in                                           0
+out10                                        0
+out20                                        0
+vstep#branch                                 0
+
+
+No. of Data Rows : 1516
+delay10             =  6.931383e-09 targ=  1.194138e-08 trig=  5.010000e-09
+delay20             =  1.386285e-08 targ=  1.887285e-08 trig=  5.010000e-09
+ngspice-44.2 done

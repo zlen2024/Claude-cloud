@@ -1,0 +1,18 @@
+# Local renders, voice tracks and export bundles
+/outputs/**/*.mp4
+/outputs/**/*.mov
+/outputs/**/*.webm
+/outputs/**/*.wav
+/outputs/**/*.mp3
+/outputs/**/*.flac
+/outputs/**/*.m4a
+/outputs/**/*.aac
+/outputs/**/*.ogg
+/outputs/**/*.zip
+/outputs/**/node_modules/
+/outputs/**/__pycache__/
+
+# Local credentials
+.env
+.env.*
+!.env.example

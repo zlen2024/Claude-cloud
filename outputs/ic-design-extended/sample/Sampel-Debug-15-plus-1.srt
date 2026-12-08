@@ -1,0 +1,348 @@
+1
+00:00:00,000 --> 00:00:05,500
+Kita akan baiki penjumlah empat bit yang
+menyimpan jawapan dalam register.
+
+2
+00:00:05,500 --> 00:00:08,700
+Testbench memberi input kepada reka
+bentuk.
+
+3
+00:00:08,700 --> 00:00:14,025
+Ia akan cuba lima campur tiga dahulu,
+kemudian lima belas campur satu.
+
+4
+00:00:14,025 --> 00:00:18,690
+Kalau kes kedua rosak, kita akan cari
+puncanya pada gelombang.
+
+5
+00:00:19,958 --> 00:00:24,808
+Dalam terminal, semak folder dengan P W
+D dan nama fail dengan L S.
+
+6
+00:00:24,808 --> 00:00:30,033
+Kalau compiler kata fail tak dijumpai,
+semak ejaan dan sambungan dot V.
+
+7
+00:00:30,033 --> 00:00:32,108
+Taip perintah Icarus di skrin.
+
+8
+00:00:32,108 --> 00:00:35,928
+Kemudian jalankan V V P untuk melihat
+bacaan pertama.
+
+9
+00:00:42,958 --> 00:00:46,783
+Pada run pertama, testbench beri lima
+dan tiga.
+
+10
+00:00:46,783 --> 00:00:52,608
+Selepas tepi menaik pada lima belas
+nanosaat, ia papar Q pada enam belas
+
+11
+00:00:52,608 --> 00:00:53,347
+nanosaat.
+
+12
+00:00:53,347 --> 00:00:56,808
+Nilainya kosong satu kosong kosong
+kosong.
+
+13
+00:00:56,808 --> 00:01:01,333
+Label observed bermaksud kita baru lihat
+satu output.
+
+14
+00:01:01,333 --> 00:01:07,083
+Selepas tambah semakan dan vektor kedua,
+simulator sendiri bandingkan nilai
+
+15
+00:01:07,083 --> 00:01:09,908
+jangkaan dengan nilai yang dibaca.
+
+16
+00:01:09,908 --> 00:01:11,608
+Jalankan sekali lagi.
+
+17
+00:01:11,608 --> 00:01:13,058
+Kes pertama lulus.
+
+18
+00:01:13,058 --> 00:01:15,748
+Kes kedua memaparkan baris gagal.
+
+19
+00:01:17,000 --> 00:01:21,625
+Pada dua puluh enam nanosaat, inputnya
+satu satu satu satu, dan kosong kosong
+
+20
+00:01:21,625 --> 00:01:22,500
+kosong satu.
+
+21
+00:01:22,500 --> 00:01:23,975
+Itu lima belas dan satu.
+
+22
+00:01:23,975 --> 00:01:26,575
+Jangkaannya satu diikuti empat kosong.
+
+23
+00:01:26,575 --> 00:01:28,525
+Yang tiba di Q ialah lima kosong.
+
+24
+00:01:28,525 --> 00:01:30,900
+Simpan mesej gagal ini sebagai petunjuk.
+
+25
+00:01:30,900 --> 00:01:35,350
+Sebelum ubah kod, tanya diri: adakah
+register terlepas tepi clock, atau sama
+
+26
+00:01:35,350 --> 00:01:38,325
+ada angka yang sampai ke register sudah
+salah?
+
+27
+00:01:38,325 --> 00:01:41,502
+Jeda dan buat ramalan sebelum kita
+gerakkan kursor.
+
+28
+00:01:47,542 --> 00:01:50,967
+Ini waveform sebenar dari fail simulasi.
+
+29
+00:01:50,967 --> 00:01:55,242
+Untuk buka sendiri, jalankan G T K Wave
+dengan fail V C D.
+
+30
+00:01:55,242 --> 00:01:57,642
+Tambah clock, A, B, jumlah dan Q.
+
+31
+00:01:57,642 --> 00:02:01,442
+Pilih format binari dan klik dua puluh
+nanosaat.
+
+32
+00:02:01,442 --> 00:02:03,767
+Clock turun dan input baharu tiba.
+
+33
+00:02:03,767 --> 00:02:05,017
+Q masih lapan.
+
+34
+00:02:05,017 --> 00:02:07,867
+Tetapi jumlah empat bit sudah kosong.
+
+35
+00:02:07,867 --> 00:02:11,033
+Data untuk sampel seterusnya sudah
+salah.
+
+36
+00:02:12,292 --> 00:02:15,392
+Gerakkan kursor ke dua puluh lima
+nanosaat.
+
+37
+00:02:15,392 --> 00:02:17,842
+Clock berubah dari kosong ke satu.
+
+38
+00:02:17,842 --> 00:02:19,217
+Reset tidak aktif.
+
+39
+00:02:19,217 --> 00:02:24,367
+Q berubah dari lapan kepada sifar, jadi
+register memang mengambil sampel.
+
+40
+00:02:24,367 --> 00:02:29,367
+Pada dua puluh enam nanosaat, testbench
+membaca nilai itu dan melaporkan
+
+41
+00:02:29,367 --> 00:02:30,267
+kesalahan.
+
+42
+00:02:30,267 --> 00:02:35,577
+Jeda satu nanosaat ini memberi masa
+untuk kemas kini Verilog selesai dalam
+
+43
+00:02:35,577 --> 00:02:36,442
+model ideal.
+
+44
+00:02:36,442 --> 00:02:39,673
+Ia tidak mengukur kelewatan fizikal pada
+cip.
+
+45
+00:02:40,958 --> 00:02:43,533
+Bina semula penambahan dari kanan.
+
+46
+00:02:43,533 --> 00:02:47,558
+Satu campur satu memberi digit kosong
+dan carry satu.
+
+47
+00:02:47,558 --> 00:02:53,183
+Pada lajur kedua, satu campur kosong
+campur carry satu juga memberi kosong
+
+48
+00:02:53,183 --> 00:02:54,533
+dan carry satu.
+
+49
+00:02:54,533 --> 00:02:57,008
+Ulang untuk lajur ketiga dan keempat.
+
+50
+00:02:57,008 --> 00:02:58,846
+Masih ada satu di kiri.
+
+51
+00:02:58,846 --> 00:03:03,508
+Kalau wayar sementara hanya ada empat
+bit, bit kiri itu hilang.
+
+52
+00:03:03,508 --> 00:03:09,083
+Memanjangkan hasil yang sudah terpotong
+hanya meletakkan sifar di kiri.
+
+53
+00:03:09,083 --> 00:03:11,048
+Ia tidak memulangkan carry.
+
+54
+00:03:17,083 --> 00:03:22,408
+Dalam fail reka bentuk, cari baris wayar
+yang menyimpan sum four.
+
+55
+00:03:22,408 --> 00:03:25,033
+Di sinilah empat bit ditetapkan.
+
+56
+00:03:25,033 --> 00:03:27,458
+Ganti dengan wayar lima bit.
+
+57
+00:03:27,458 --> 00:03:33,533
+Di sebelah kanan, kurungan berlengkung
+menyambung satu bit kosong di kiri A,
+
+58
+00:03:33,533 --> 00:03:35,508
+dan satu lagi di kiri B.
+
+59
+00:03:35,508 --> 00:03:40,583
+Sekarang kedua-dua nombor ada lima bit
+sebelum operasi tambah.
+
+60
+00:03:40,583 --> 00:03:44,183
+Sambungkan jumlah itu kepada input
+register.
+
+61
+00:03:44,183 --> 00:03:48,533
+Q dah lima bit, jadi blok clock dan
+reset kekal sama.
+
+62
+00:03:53,542 --> 00:03:54,367
+Simpan fail.
+
+63
+00:03:54,367 --> 00:03:58,467
+Kompil semula supaya simulasi
+menggunakan perubahan terbaru.
+
+64
+00:03:58,467 --> 00:04:01,292
+Jalankan V V P pada hasil kompil tadi.
+
+65
+00:04:01,292 --> 00:04:02,867
+Output pertama masih lapan.
+
+66
+00:04:02,867 --> 00:04:08,367
+Pada dua puluh enam nanosaat, output
+kedua kini satu diikuti empat kosong.
+
+67
+00:04:08,367 --> 00:04:13,567
+Simulator melaporkan lulus kerana Q
+benar-benar dibandingkan dengan jawapan
+
+68
+00:04:13,567 --> 00:04:14,217
+bebas.
+
+69
+00:04:14,217 --> 00:04:15,220
+Lihat dua waveform.
+
+70
+00:04:15,220 --> 00:04:18,078
+Sebelum kedua-dua tepi, Q memegang
+lapan.
+
+71
+00:04:18,078 --> 00:04:23,317
+Pada masa sampel yang sama, yang berubah
+hanyalah hasil yang sampai kepada
+
+72
+00:04:23,317 --> 00:04:23,863
+register.
+
+73
+00:04:25,125 --> 00:04:30,075
+Kes yang sama gagal pada versi lama dan
+lulus selepas pembaikan.
+
+74
+00:04:30,075 --> 00:04:34,575
+Ujian penuh juga lulus dua ratus lima
+puluh enam pasangan.
+
+75
+00:04:34,575 --> 00:04:37,425
+Cuba versi tiga bit dari fail kosong.
+
+76
+00:04:37,425 --> 00:04:43,300
+Ramal tujuh campur satu, kemudian semak
+gelombang dan log menggunakan langkah
+
+77
+00:04:43,300 --> 00:04:44,155
+yang sama.

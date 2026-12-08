@@ -1,0 +1,62 @@
+{
+  "S01": {
+    "start": 0,
+    "end": 19.0,
+    "audio_sha256": "bf830ff12bcf05aaa32545d9dfeb8fc75c6d2599f9011a621fb6a36b19a9656e",
+    "script_sha256": "6c9ea40e1645bd5cd3ae2c0ecc99ebb1755931d123048be2bedf615aa7350ecd"
+  },
+  "S02": {
+    "start": 24.55,
+    "end": 41.14,
+    "audio_sha256": "427c7ed0557aaa7d509552465144501ef80e0c65d60c5f939175f9962f51ead3",
+    "script_sha256": "b40be94d5693bd9b58b28ca4ebe9629423f8d79b7f317d4f72fed6ebc6dc6f04"
+  },
+  "S03": {
+    "start": 0,
+    "end": 33.04,
+    "audio_sha256": "481f19b1adb77bf44a843f9cb7459d376ab9c02718aad6684d66bf0e333634bd",
+    "script_sha256": "2670c9020f921154fa6b98af1466396fcd7abdcf0b0761f2a6860fce9a307bb8"
+  },
+  "S04": {
+    "start": 25.2,
+    "end": 50.56166666666667,
+    "audio_sha256": "b04daf8a2d20355ee4a3d2fde04bf5b50204ab6d32960705fe7adb14cc21f916",
+    "script_sha256": "eafab3d3678012dd7506de8ce3675ecd00613094598e3b14923533c2cb777356"
+  },
+  "S05": {
+    "start": 24.25,
+    "end": 48.041666666666664,
+    "audio_sha256": "bbc4dc933bec4932ddef1ab2979ab56adfbebdc8372444bef5bdb86acb7e304e",
+    "script_sha256": "5b1cb246e3f04095d82eb282c29aa7950c627678f29830d8331c0981ca75e716"
+  },
+  "S06": {
+    "start": 28.2,
+    "end": 55.861666666666665,
+    "audio_sha256": "902256afe70c17cdf016c4ca1046c772b788b6edfc04796e13f1bd3927b080ae",
+    "script_sha256": "3fabbf8a642dad7ac8a4f3ad2ee9bd46827f5155c454c33e0451f4aa8582fab4"
+  },
+  "S07": {
+    "start": 0,
+    "end": 30.36,
+    "audio_sha256": "3ce5fbd7119da27f2ec901b480cb25e9942215ff0d2a7ee9731c615e6c3e2861",
+    "script_sha256": "28678e31b64d8d6ca2ed04eafe656b8c3acff64b469dc80f185220dc9c17afeb"
+  },
+  "S08": {
+    "start": 0,
+    "end": 31.76,
+    "audio_sha256": "75847af325be87a118baf3bff5efb7f6ba2ba525431261337f0b2a821cf110d8",
+    "script_sha256": "1cc080ad22f09a04147de21c2d15bb45488eef0ea993150b9ba0a467732d5956"
+  },
+  "S09": {
+    "start": 25.35,
+    "end": 56.05166666666667,
+    "audio_sha256": "372493862d3e4f78c95dd4ebac2d9a361349ac5487ccc783e7659bcda110a420",
+    "script_sha256": "3271698a338cb9bf2d31ac404659a819d9d9d5de7482e57152bb05773e6c8461"
+  },
+  "S10": {
+    "start": 0,
+    "end": 19.44,
+    "audio_sha256": "236fe0b13095256badd34f96c3eb613f49f7a19668a54353410d9ebb554ef4e7",
+    "script_sha256": "a9bc42fa3cd11a9f3cd65b0ea13196eda0751c87c685f5041e88b0c35cf74abd"
+  }
+}

@@ -1,0 +1,29 @@
+02-01|5|keep|Bagaimana cip mengingat?|Simpan hasil 01000 walaupun input berubah|M2 hlm 12–13 · M5 Seq hlm 5
+Dalam video pertama, penjumlah kita mengira lima campur tiga. Tetapi apabila input berubah, jawapan litar gabungan ikut berubah selepas kelewatannya. Bagaimana kalau kita mahu menyimpan lapan dan membacanya kemudian? Kita perlukan keadaan tersimpan. Fikirkan lampu penunjuk yang memegang nilai terakhir sehingga tiba masa untuk kemas kini. Untuk cip kita, setiap lampu mewakili satu bit dalam register.
+
+02-02|5|latch|Latch ikut input semasa enable aktif|EN = 1: ikut D  •  EN = 0: pegang Q|M2 hlm 12–13 · M5 Seq hlm 8–9
+Baca bentuk gelombang dari kiri ke kanan. Di setiap garis, paras atas bermaksud satu. Paras bawah bermaksud kosong. D ialah data yang masuk, E N ialah enable, dan Q ialah data yang tersimpan. Ketika enable tinggi, latch terbuka dan Q ikut D. Apabila enable turun, latch pegang nilai yang terakhir. Walaupun D bertukar selepas itu, Q kekal hingga enable aktif semula.
+
+02-03|5|dff|Flip-flop mengambil sampel pada tepi|Tepi menaik ialah perubahan clock 0 → 1|M2 hlm 13 · M5 Seq hlm 8–10
+Sekarang perhatikan garis clock. Clock memberi denyut berkala. Flip-flop D ini mengambil nilai D apabila clock bertukar dari kosong ke satu. Lihat tanda menegak pertama: D bernilai satu, jadi Q menjadi satu selepas tepi itu. Jika D jadi kosong selepas tanda pertama, adakah Q flip-flop jatuh sekali?
+
+02-04|5|dffhold|Masa untuk ambil gambar baharu|Q kekal antara dua tepi menaik|M2 hlm 13 · M5 Seq hlm 8–10
+Q kekal satu hingga tepi menaik seterusnya. Pada tepi itu, D sudah kosong, jadi Q bertukar kepada kosong. Dalam perkakasan sebenar, D perlu stabil seketika sebelum dan selepas tepi clock. Tempoh itu dipanggil setup dan hold. Rajah ini memudahkan kelewatan kecil dari clock ke Q, supaya kita boleh fokus pada masa pensampelan.
+
+02-05|6|register|Satu flip-flop setiap bit|Lima flip-flop menyimpan 01000 bersama-sama|M2 hlm 15–16 · M5 Seq hlm 25–26
+Untuk menyimpan jumlah lima bit, guna lima flip-flop. Kelima-limanya berkongsi clock, jadi pada tepi aktif, masing-masing ambil satu bit. Bayangkan input register mula-mula kosong, satu, kosong, kosong, kosong. Itulah lapan. Selepas register menyampel lapan, input berubah kepada sembilan. Output kekal lapan sehingga tepi aktif seterusnya. Inilah perbezaan antara jumlah yang sedang dikira dan jumlah yang terakhir disimpan.
+
+02-06|6|counter|Counter mengira denyutan clock|00 → 01 → 10 → 11 → 00|M2 hlm 14–16 · M5 Seq hlm 18–21
+Sekarang sambung output register kembali ke litar yang menambah satu. Setiap kali clock naik, register tangkap hasil tambah itu. Bermula dengan kosong kosong, kita dapat kosong satu, satu kosong, kemudian satu satu. Pada denyutan berikutnya, dua bit paling bawah kembali kosong. Inilah counter dua bit modulo empat. Pada counter segerak, semua flip-flop berkongsi clock yang sama. Hanya nilai seterusnya yang dikira daripada keadaan semasa.
+
+02-07|6|fsm|Mesin keadaan terhingga|Keadaan semasa + input menentukan keadaan seterusnya|M2 hlm 17 · Intro to Verilog hlm 25–26
+Counter sentiasa bergerak mengikut turutan nombor. Mesin keadaan terhingga boleh menukar laluan mengikut input. Bayangkan pintu masuk yang hanya kenal dua keadaan: terkunci dan terbuka. Apabila akses diluluskan, sistem beralih ke keadaan terbuka di tepi clock. Apabila isyarat tutup diterima, ia kembali terkunci. Di antara kedua-duanya keadaan kekal. Dalam contoh Moore ini, lampu hanya melihat keadaan semasa. Pengawal dalam sebuah cip menggunakan idea yang sama.
+
+02-08|7|mos|Di dalam transistor MOS|Gate, oksida, source, drain dan substrat · ilustrasi tanpa skala|M4 hlm 4–5 · Manual hlm 13–17
+Apa yang benar-benar membuat get logik berfungsi? Di dalam cip ada transistor. Model tiga dimensi ini menunjukkan transistor N MOS. Di kiri dan kanan ialah source dan drain. Di bawahnya, substrat jenis P. Elektrod gate berada di atas lapisan penebat yang nipis. Gate tidak perlu menyentuh laluan arus untuk mengawalnya. Voltan gate berbanding source menghasilkan medan elektrik yang mengubah kawasan di bawah penebat.
+
+02-09|7|moson|Medan membuka saluran|Apabila VGS melebihi ambang, saluran boleh terbentuk|M4 hlm 4–5 · Manual hlm 13–17
+Apabila voltan gate relatif kepada source cukup tinggi, saluran elektron terbentuk di permukaan. Jika ada beza voltan antara drain dan source, arus boleh mengalir melalui saluran itu. Perubahan warna di sini melambangkan saluran. Ini keratan rentas ilustratif, tanpa skala. Dalam logik digital, kita boleh anggap transistor sebagai suis pada dua keadaan yang stabil. Dalam cip sebenar, peralihannya berlaku secara beransur.
+
+02-10|7|inverter|Inverter CMOS menggunakan dua transistor|A = 0 → Y = 1  •  A = 1 → Y = 0|M4 hlm 6 · Manual hlm 29, 33–34
+P MOS di atas menyambung output ke bekalan apabila input rendah. N MOS di bawah menyambung output ke bumi apabila input tinggi. Kedua-dua gate menerima input yang sama. Ikut laluan berwarna. Apabila input kosong, laluan atas aktif dan output tinggi. Apabila input satu, laluan bawah aktif dan output rendah. Itulah fungsi NOT yang kita nampak dalam video pertama. Seterusnya kita ukur bagaimana proses menukar output mengambil masa.

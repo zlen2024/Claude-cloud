@@ -1,0 +1,505 @@
+1
+00:00:00,000 --> 00:00:03,238
+Kita sudah ada reka bentuk blok dan
+testbench.
+
+2
+00:00:03,238 --> 00:00:08,312
+Dalam aliran kursus asal, D S C H
+membenarkan pelajar melukis skematik,
+
+3
+00:00:08,312 --> 00:00:11,338
+menyambung input dan melihat timing
+diagram.
+
+4
+00:00:11,338 --> 00:00:14,662
+Untuk penjumlah, pilih beberapa pasangan
+input.
+
+5
+00:00:14,662 --> 00:00:18,738
+Semak satu kes biasa dan satu kes yang
+menghasilkan carry.
+
+6
+00:00:18,738 --> 00:00:21,988
+Cari output yang berubah pada sela yang
+betul.
+
+7
+00:00:21,988 --> 00:00:27,613
+Untuk penjumlah berdaftar, bezakan delay
+get dan saat register mengambil sampel.
+
+8
+00:00:28,250 --> 00:00:33,888
+Dalam aliran RTL, sintesis menukar
+perihalan logik kepada netlist, iaitu
+
+9
+00:00:33,888 --> 00:00:35,612
+senarai blok dan sambungan.
+
+10
+00:00:35,612 --> 00:00:41,162
+Selepas itu sel diletakkan, dan
+sambungan dilalukan melalui lapisan
+
+11
+00:00:41,162 --> 00:00:42,238
+logam.
+
+12
+00:00:42,238 --> 00:00:47,062
+Dalam latihan asal, Microwind
+membolehkan pelajar melihat layout,
+
+13
+00:00:47,062 --> 00:00:48,962
+lapisan dan kapasitans nod.
+
+14
+00:00:48,962 --> 00:00:54,038
+Proses sebenar bergantung pada
+perpustakaan sel, peraturan teknologi
+
+15
+00:00:54,038 --> 00:00:55,238
+dan alat.
+
+16
+00:00:55,238 --> 00:01:01,262
+Rajah ini menerangkan turutan dan satu
+contoh layout ilustratif untuk membantu
+
+17
+00:01:01,262 --> 00:01:02,833
+kita membaca lapisan.
+
+18
+00:01:03,500 --> 00:01:07,988
+Bayangkan dua jalur logam berasingan
+diletakkan terlalu rapat.
+
+19
+00:01:07,988 --> 00:01:11,562
+Litar masih boleh kelihatan betul dalam
+skematik.
+
+20
+00:01:11,562 --> 00:01:17,361
+Pemeriksaan peraturan reka bentuk, atau
+D R C, menguji perkara seperti lebar dan
+
+21
+00:01:17,361 --> 00:01:18,438
+ruang minimum.
+
+22
+00:01:18,438 --> 00:01:24,212
+L V S membandingkan litar yang diekstrak
+daripada layout dengan rujukan skematik
+
+23
+00:01:24,212 --> 00:01:25,138
+atau netlist.
+
+24
+00:01:25,138 --> 00:01:30,738
+Kalau geometri terlalu rapat tetapi
+sambungan sepadan, pemeriksaan yang mana
+
+25
+00:01:30,738 --> 00:01:31,513
+patut gagal?
+
+26
+00:01:34,625 --> 00:01:35,962
+D R C patut gagal.
+
+27
+00:01:35,962 --> 00:01:40,735
+Dalam contoh ini, L V S boleh lulus
+kerana sambungan sepadan.
+
+28
+00:01:40,735 --> 00:01:46,488
+Bayangkan pula satu via hilang dan
+memutuskan sambungan di antara lapisan.
+
+29
+00:01:46,488 --> 00:01:52,288
+Dalam kes itu, kita boleh mendapat
+masalah sambungan yang dikesan oleh L V
+
+30
+00:01:52,288 --> 00:01:53,112
+S.
+
+31
+00:01:53,112 --> 00:01:57,838
+D R C dan L V S ialah dua daripada
+semakan yang perlu dibuat.
+
+32
+00:01:57,838 --> 00:02:03,962
+Jurutera juga menilai timing, kuasa dan
+keadaan operasi sebelum set reka bentuk
+
+33
+00:02:03,962 --> 00:02:05,638
+dihantar ke fabrikasi.
+
+34
+00:02:06,375 --> 00:02:13,762
+Kajian pertama membina unit aritmetik
+dan logik satu bit.
+
+35
+00:02:13,762 --> 00:02:23,988
+Lihat bagaimana pemilih menentukan hasil
+logik atau aritmetik yang dihantar ke
+
+36
+00:02:23,988 --> 00:02:25,338
+output.
+
+37
+00:02:25,338 --> 00:02:35,412
+Penulis mengkaji pass transistor logic
+dan teknik G D I untuk mengubah cara
+
+38
+00:02:35,412 --> 00:02:37,862
+fungsi itu dibina.
+
+39
+00:02:37,862 --> 00:02:47,462
+Apabila kita membandingkan topologi,
+bilangan transistor cuma satu ukuran.
+
+40
+00:02:47,462 --> 00:02:57,233
+Paras logik, kelewatan, kuasa dan sama
+ada isyarat masih jelas untuk peringkat
+
+41
+00:02:57,233 --> 00:03:00,477
+seterusnya turut penting.
+
+42
+00:03:01,125 --> 00:03:05,562
+Kajian kedua menunjukkan pemprosesan
+digital dalam pembaca.
+
+43
+00:03:05,562 --> 00:03:09,312
+Ikut sampel selepas ia sampai ke
+bahagian digital.
+
+44
+00:03:09,312 --> 00:03:12,062
+Pengesan membentuk keputusan awal.
+
+45
+00:03:12,062 --> 00:03:17,788
+Correlator mencari padanan dengan corak
+rujukan, blok penjumlah mengumpul hasil,
+
+46
+00:03:17,788 --> 00:03:20,288
+kemudian keputusan dipaparkan.
+
+47
+00:03:20,288 --> 00:03:24,362
+Rajah ini meringkaskan pembahagian
+fungsi dalam kajian.
+
+48
+00:03:24,362 --> 00:03:29,925
+Perhatikan bahawa fungsi tambah yang
+kita belajar boleh muncul sebagai satu
+
+49
+00:03:29,925 --> 00:03:33,008
+blok kecil dalam sistem yang lebih
+besar.
+
+50
+00:03:33,750 --> 00:03:41,488
+Kajian ketiga membina full adder
+menggunakan transmission gate.
+
+51
+00:03:41,488 --> 00:03:47,038
+Untuk carry, fikirkan pemilih dua
+laluan.
+
+52
+00:03:47,038 --> 00:03:51,738
+Jika A dan B sama, carry keluar ikut B.
+
+53
+00:03:51,738 --> 00:04:01,838
+Jika A dan B berbeza, satu daripadanya
+sudah bernilai satu, jadi carry keluar
+
+54
+00:04:01,838 --> 00:04:03,862
+ikut carry masuk.
+
+55
+00:04:03,862 --> 00:04:08,212
+Dua kes ini meliputi semua input.
+
+56
+00:04:08,212 --> 00:04:17,938
+Kajian melaporkan perbandingan untuk
+reka bentuk dan keadaan ujian tertentu.
+
+57
+00:04:17,938 --> 00:04:26,352
+Di sini kita gunakan penyusunan litar
+itu untuk memahami logiknya.
+
+58
+00:04:27,000 --> 00:04:32,288
+Kajian keempat menunjukkan cara
+menjadikan bit satu bentuk gelombang
+
+59
+00:04:32,288 --> 00:04:33,362
+untuk dihantar.
+
+60
+00:04:33,362 --> 00:04:39,338
+Dalam konvensyen Manchester yang kita
+pilih, bit satu naik di tengah dan bit
+
+61
+00:04:39,338 --> 00:04:40,938
+kosong turun di tengah.
+
+62
+00:04:40,938 --> 00:04:44,938
+FM sifar mempunyai peralihan di sempadan
+setiap bit.
+
+63
+00:04:44,938 --> 00:04:48,912
+Ia tambah peralihan di tengah apabila
+bitnya kosong.
+
+64
+00:04:48,912 --> 00:04:51,438
+Tonton urutan satu, kosong, satu.
+
+65
+00:04:51,438 --> 00:04:57,653
+Bandingkan tanda peralihan di tengah sel
+dan di sempadan sel untuk kedua-dua kod.
+
+66
+00:04:58,375 --> 00:05:05,312
+Kajian kelima menggabungkan blok yang
+sudah kita kenal.
+
+67
+00:05:05,312 --> 00:05:10,212
+Program counter menentukan alamat
+arahan.
+
+68
+00:05:10,212 --> 00:05:19,762
+Memori program mengeluarkan arahan dan
+pengawal mentafsir tindakan yang perlu
+
+69
+00:05:19,762 --> 00:05:21,512
+diambil.
+
+70
+00:05:21,512 --> 00:05:25,762
+Register menyimpan operand dan hasil.
+
+71
+00:05:25,762 --> 00:05:28,588
+Unit aritmetik mengira.
+
+72
+00:05:28,588 --> 00:05:36,862
+Bayangkan pengawal mengarahkan operasi
+tambah dengan lima dan tiga.
+
+73
+00:05:36,862 --> 00:05:45,991
+Penanda mula di counter, bergerak ke
+memori dan pengawal, kemudian melalui
+
+74
+00:05:45,991 --> 00:05:49,212
+register ke unit aritmetik.
+
+75
+00:05:49,212 --> 00:05:54,997
+Hasil lapan boleh dihantar ke register
+output.
+
+76
+00:05:55,625 --> 00:06:00,488
+Kitar fetch ialah saat arahan diambil.
+
+77
+00:06:00,488 --> 00:06:06,912
+Semasa decode, pengawal memilih blok dan
+tindakan.
+
+78
+00:06:06,912 --> 00:06:16,562
+Dalam execute, laluan data menghasilkan
+jawapan dan register mengemas kini
+
+79
+00:06:16,562 --> 00:06:18,188
+keadaan.
+
+80
+00:06:18,188 --> 00:06:27,538
+Contoh lima campur tiga ini ialah
+penerangan konsep, dengan komponen yang
+
+81
+00:06:27,538 --> 00:06:30,488
+diilhamkan oleh kajian.
+
+82
+00:06:30,488 --> 00:06:39,179
+Ia menunjukkan mengapa kita menguji
+litar penjumlah sendiri dahulu.
+
+83
+00:06:39,179 --> 00:06:48,226
+Apabila blok sudah berfungsi, barulah
+kita gabungkan dengan memori dan
+
+84
+00:06:48,226 --> 00:06:49,777
+pengawal.
+
+85
+00:06:50,500 --> 00:06:52,612
+Buka fail penjumlah makmal.
+
+86
+00:06:52,612 --> 00:06:58,362
+Cuba laluan rosak yang menyimpan jumlah
+dalam wayar sementara empat bit sebelum
+
+87
+00:06:58,362 --> 00:07:00,862
+memanjangkannya menjadi lima.
+
+88
+00:07:00,862 --> 00:07:03,212
+Uji lima belas campur satu.
+
+89
+00:07:03,212 --> 00:07:08,312
+Jawapan yang sepatutnya enam belas
+hilang kerana carry sudah dibuang.
+
+90
+00:07:08,312 --> 00:07:10,438
+Testbench melaporkan kegagalan.
+
+91
+00:07:10,438 --> 00:07:16,038
+Pulihkan cara asal, iaitu tambah dua
+input yang sudah dipanjangkan dengan
+
+92
+00:07:16,038 --> 00:07:17,362
+sifar.
+
+93
+00:07:17,362 --> 00:07:18,375
+Jalankan semula.
+
+94
+00:07:18,375 --> 00:07:24,512
+Apabila kedua-dua ratus lima puluh enam
+pasangan lulus, simpan log dan buka fail
+
+95
+00:07:24,512 --> 00:07:27,053
+gelombang untuk semak tepi clock.
+
+96
+00:07:27,750 --> 00:07:32,712
+Uji diri dengan dua soalan.
+
+97
+00:07:32,712 --> 00:07:42,362
+Pertama, tulis lima belas campur satu
+dalam lima bit.
+
+98
+00:07:42,362 --> 00:07:56,138
+Kedua, jika input berubah di antara dua
+tepi menaik, adakah register kita
+
+99
+00:07:56,138 --> 00:08:00,952
+menukar output ketika itu?
+
+100
+00:08:00,952 --> 00:08:08,372
+Hentikan video kalau mahu masa tambahan.
+
+101
+00:08:11,375 --> 00:08:16,588
+Jawapan pertama satu diikuti empat
+kosong.
+
+102
+00:08:16,588 --> 00:08:26,588
+Register pula menunggu tepi aktif yang
+berikutnya, dengan aturan reset yang
+
+103
+00:08:26,588 --> 00:08:28,638
+kita tetapkan.
+
+104
+00:08:28,638 --> 00:08:38,138
+Untuk latihan sendiri, ubah projek
+menjadi penjumlah tiga bit dengan hasil
+
+105
+00:08:38,138 --> 00:08:42,912
+empat bit dan uji tujuh tambah satu.
+
+106
+00:08:42,912 --> 00:08:52,488
+Masukkan spesifikasi, kod, log ujian,
+gambar gelombang dan nota pembaikan
+
+107
+00:08:52,488 --> 00:08:54,462
+dalam portfolio.
+
+108
+00:08:54,462 --> 00:09:02,538
+Langkah seterusnya, tambah operasi XOR
+untuk membuat ALU kecil.
+
+109
+00:09:02,538 --> 00:09:13,012
+Itulah cara memulakan perjalanan ke reka
+bentuk cip: bina satu blok, uji, faham
+
+110
+00:09:13,012 --> 00:09:16,007
+kegagalannya dan baiki.

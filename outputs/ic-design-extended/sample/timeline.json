@@ -1,0 +1,82 @@
+[
+  {
+    "id": "S01",
+    "title": "Cari bit bawa yang hilang",
+    "subtitle": "Apa yang akan keluar untuk 15 + 1?",
+    "speech": 18.69,
+    "frames": 479,
+    "seconds": 19.958333333333332
+  },
+  {
+    "id": "S02",
+    "title": "Pastikan dua fail berada dalam folder yang betul",
+    "subtitle": "pwd → ls → iverilog → vvp",
+    "speech": 15.97,
+    "frames": 552,
+    "seconds": 23.0
+  },
+  {
+    "id": "S03",
+    "title": "Satu pemerhatian, kemudian dua ujian",
+    "subtitle": "16 ns: Q = 01000",
+    "speech": 32.79,
+    "frames": 817,
+    "seconds": 34.041666666666664
+  },
+  {
+    "id": "S04",
+    "title": "Baca mesej gagal daripada kanan ke kiri",
+    "subtitle": "expected = 10000 · got = 00000",
+    "speech": 24.501666666666665,
+    "frames": 733,
+    "seconds": 30.541666666666668
+  },
+  {
+    "id": "S05",
+    "title": "Cari perubahan input pada 20 ns",
+    "subtitle": "Jumlah sementara berubah dahulu · Q masih 01000",
+    "speech": 23.491666666666667,
+    "frames": 594,
+    "seconds": 24.75
+  },
+  {
+    "id": "S06",
+    "title": "Ikut satu tepi menaik pada 25 ns",
+    "subtitle": "Q menerima 00000 selepas tepi",
+    "speech": 27.381666666666668,
+    "frames": 688,
+    "seconds": 28.666666666666668
+  },
+  {
+    "id": "S07",
+    "title": "Kenapa empat bit memberi 0000?",
+    "subtitle": "1111 + 0001 = 1 0000",
+    "speech": 30.09,
+    "frames": 867,
+    "seconds": 36.125
+  },
+  {
+    "id": "S08",
+    "title": "Lebarkan sebelum tambah",
+    "subtitle": "Tambah 0 di kiri setiap operand, kemudian simpan 5 bit",
+    "speech": 31.45,
+    "frames": 875,
+    "seconds": 36.458333333333336
+  },
+  {
+    "id": "S09",
+    "title": "Kompil semula dan jalankan testbench yang sama",
+    "subtitle": "26 ns: PASS · Q = 10000",
+    "speech": 30.321666666666665,
+    "frames": 758,
+    "seconds": 31.583333333333332
+  },
+  {
+    "id": "S10",
+    "title": "Ulang langkah debug dengan lebar baharu",
+    "subtitle": "Ramal → jalankan → jejak → baiki → uji semula",
+    "speech": 19.03,
+    "frames": 601,
+    "seconds": 25.041666666666668
+  }
+]

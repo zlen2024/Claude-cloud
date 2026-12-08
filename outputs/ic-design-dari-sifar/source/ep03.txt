@@ -1,0 +1,32 @@
+03-01|8|cmosnand|Daripada inverter ke NAND|pMOS selari menarik naik · nMOS bersiri menarik turun|M3 hlm 5 · Manual hlm 43–44
+Kita tahu NAND hanya beri kosong apabila kedua-dua input bernilai satu. Sekarang bina peraturan itu dengan empat transistor. Di bahagian atas, dua P MOS disambung selari. Mana-mana satu input rendah sudah cukup untuk membuka laluan ke bekalan. Di bahagian bawah, dua N MOS disambung bersiri. Laluan ke bumi lengkap hanya bila kedua-duanya aktif. Warnakan kedua-dua laluan itu untuk empat kombinasi dan lihat mengapa jadual kebenarannya sama.
+
+03-02|8|delay|Output perlukan masa untuk bertukar|Delay diukur antara titik 50% input dan output|M3 hlm 4 · M4 hlm 8–9 · Manual hlm 40–41
+Wayar dan input get seterusnya memberi kesan seperti kapasitans yang perlu dicas atau dinyahcas. Output jadi lebih perlahan apabila kapasitans beban meningkat, jika laluan pemacunya sama. Di sini lengkung contoh datang daripada model R C ringkas. Paksi menegak ialah voltan relatif kepada bekalan. Paksi mendatar ialah masa dalam unit relatif. Untuk mengukur delay peralihan ini, cari titik lima puluh peratus pada input dan output. Ukur jarak mendatar antara dua titik itu.
+
+03-03|8|power|Suis yang bertukar menggunakan tenaga|P pensuisan ≈ α C V² f|M4 hlm 10 · Manual hlm 40–41
+Semasa cas dipindahkan untuk mengubah output, tenaga diambil daripada bekalan. Lebih kerap beralih, lebih banyak kuasa pensuisan digunakan. Dalam model ini, alfa ialah purata bilangan peralihan naik setiap kitar, C ialah kapasitans beban, V voltan bekalan dan f frekuensi kitar. Dengan semuanya lain tetap, jika voltan dua kali ganda, kuasa pensuisan menjadi empat kali ganda. Jumlah kuasa sebenar juga boleh melibatkan kebocoran dan arus seketika semasa kedua-dua transistor menghantar.
+
+03-04|9|verilog|Verilog menerangkan litar|Port ialah pintu masuk dan keluar blok|M5 Day 1 hlm 4–7 · Intro to Verilog hlm 11–12
+Jurutera boleh melukis get satu persatu, atau menerangkan sambungannya dalam bahasa perihalan perkakasan. Di sini nama modul mengenal pasti blok. A dan B ialah input. Y satu dan Y dua ialah output. Setiap assign menerangkan sambungan berterusan. Apabila input berubah, kedua-dua sambungan berfungsi secara serentak. Tanda ampersand ialah AND mengikut bit. Tanda bumbung ialah XOR mengikut bit. Baca setiap baris bersama get yang sepadan.
+
+03-05|9|width|Nyatakan lebar hasil|4 bit + 4 bit → 5 bit; 15 + 1 → 10000|M5 Day 1 hlm 8 · Manual hlm 59–62
+Kita mahu dua input empat bit, tetapi hasilnya boleh jadi lima bit. Dalam RTL, kita letak satu sifar di kiri setiap input sebelum menambah, dan sediakan wayar hasil lima bit. Nilai input tetap sama. Ruang tambahan memastikan carry akhir ada tempat. Untuk input lima dan tiga, hasil lima bitnya ialah kosong satu kosong kosong kosong. Untuk lima belas dan satu, hasilnya satu diikuti empat kosong.
+
+03-06|10|regcode|Simpan hasil pada tepi clock|Reset segerak · ambil sampel dengan nonblocking|M5 Seq hlm 5–10 · Intro to Verilog hlm 13–14
+Sekarang masukkan jumlah itu ke register. Posedge clock bermaksud blok ini aktif pada tepi menaik. Di tepi itu, jika reset aktif, register mengambil sifar. Jika reset tidak aktif, register mengambil jumlah input. Tanda kurang daripada sama dengan di sini ialah tugasan nonblocking. Baca nilai lama pada tepi, jadualkan kemas kini output selepas sampel. Ini membantu kita menerangkan beberapa register yang berfungsi serentak.
+
+03-07|10|shift|Dua register berkongsi satu clock|Peringkat 2 menerima nilai lama peringkat 1|M5 Seq hlm 7, 25–26, 30
+Untuk nampak mengapa istilah nilai lama penting, sambung dua register dalam siri. Mula dengan kedua-duanya kosong. Pada tepi pertama, data satu masuk register pertama. Register kedua masih mengambil kosong daripada register pertama sebelum kemas kini itu. Pada tepi berikutnya, satu sampai ke register kedua. Setiap denyut mengalihkan data satu peringkat. Itulah operasi asas shift register.
+
+03-08|10|countercode|Clock berbeza daripada gelung kod|Satu tepi aktif → satu langkah counter|M5 Seq hlm 14–15, 18–21
+Untuk counter segerak, kita boleh tulis nilai seterusnya sebagai Q campur satu dalam blok tepi clock. Setiap tepi menyebabkan hanya satu pertambahan. Gelung Verilog yang digunakan untuk membina perkakasan boleh menghasilkan beberapa salinan sambungan daripada corak yang sama. Ia tidak dengan sendirinya menambah denyut clock. Lihat empat get yang wujud serentak berbanding empat denyut yang datang mengikut masa.
+
+03-09|10|sim|Testbench jadi pemeriksa|256 pasangan · reset · perubahan di antara tepi|M5 Day 1 hlm 8 · Intro to Verilog hlm 30–31
+Testbench membekalkan input dan menyemak output simulasi. Kita uji reset dahulu. Kemudian beri setiap pasangan nombor empat bit. Ada enam belas pilihan untuk A, enam belas untuk B, jadi dua ratus lima puluh enam pasangan. Beri input di tepi turun, semak jawapan selepas tepi naik, dan pastikan register tidak berubah sebelum tepi itu. Fail latihan boleh dijalankan dengan Icarus Verilog dan menghasilkan log serta fail gelombang.
+
+03-10|10|edgequiz|Ramal nilai register|A = 5, B = 3, reset = 0. Apa Q selepas tepi naik?|M5 Seq hlm 5–10
+Sekarang cuba satu ujian sebelum kita teruskan. A ialah lima. B ialah tiga. Reset tidak aktif. Jumlah pada wayar ialah lapan, tetapi register masih memegang nilai sebelumnya. Apakah nilai register sebaik sahaja kemas kini selepas tepi clock menaik berlaku?
+
+03-11|10|pass|Jawapan dan bukti|Q = 01000 · PASS: 256 pasangan|M5 Seq hlm 5–10 · Makmal RTL siri ini
+Selepas tepi menaik, register menyimpan lapan. Pada paparan lima bit, baca kosong satu kosong kosong kosong. Jalankan fail makmal untuk menguji ramalan ini dan semua pasangan yang lain. Simpan log ujian bersama fail sumber. Apabila awak ubah reka bentuk, jalankan testbench sekali lagi. Dalam video seterusnya, kita ikut langkah selepas simulasi dan sengaja rosakkan satu bahagian untuk tengok sama ada ujian menangkapnya.
