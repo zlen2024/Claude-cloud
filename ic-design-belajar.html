@@ -942,16 +942,16 @@ function exprChallenge(id, vars, target, story, hint) {
 function convQuiz(id) {
   regTask(id); let streak = 0, cur;
   const gens = [
-    () => { const n = 1 + Math.floor(Math.random() * 15); return { q: `Tukar binari <code>${bitstr(n, 4)}</code> kepada <b>desimal</b>.`, a: String(n), k: 'dec' }; },
-    () => { const n = 16 + Math.floor(Math.random() * 240); return { q: `Tukar hex <code>0x${n.toString(16).toUpperCase()}</code> kepada <b>binari 8-bit</b>.`, a: bitstr(n, 8), k: 'bin' }; },
-    () => { const n = 16 + Math.floor(Math.random() * 240); return { q: `Tukar desimal <code>${n}</code> kepada <b>hex</b> (cth: 3F).`, a: n.toString(16), k: 'hex' }; },
-    () => { const n = 16 + Math.floor(Math.random() * 240); return { q: `Tukar binari <code>${bitstr(n, 8)}</code> kepada <b>hex</b>.`, a: n.toString(16), k: 'hex' }; }
+    () => { const n = 1 + Math.floor(Math.random() * 15); return { q: `Tukar binari <code>${bitstr(n, 4)}</code> kepada <b>desimal</b>.`, a: String(n), k: 'dec', m: 'Jumlahkan nilai lajur yang bertanda 1 (8, 4, 2, 1).' }; },
+    () => { const n = 16 + Math.floor(Math.random() * 240); return { q: `Tukar hex <code>0x${n.toString(16).toUpperCase()}</code> kepada <b>binari 8-bit</b>.`, a: bitstr(n, 8), k: 'bin', m: 'Tukar setiap digit hex kepada 4 bit, kemudian sambung.' }; },
+    () => { const n = 16 + Math.floor(Math.random() * 240); return { q: `Tukar desimal <code>${n}</code> kepada <b>hex</b> (cth: 3F).`, a: n.toString(16), k: 'hex', m: 'Tukar ke binari dahulu (tolak nilai tempat 128, 64, … 1), kumpul 4-4 dari kanan, kemudian tukar setiap kumpulan kepada satu digit hex.' }; },
+    () => { const n = 16 + Math.floor(Math.random() * 240); return { q: `Tukar binari <code>${bitstr(n, 8)}</code> kepada <b>hex</b>.`, a: n.toString(16), k: 'hex', m: 'Kumpul bit 4-4 dari kanan, kemudian tukar setiap kumpulan kepada satu digit hex.' }; }
   ];
   const qEl = h('div'), inp = h('input', { type: 'text', autocapitalize: 'off', autocomplete: 'off', inputmode: 'text', enterkeyhint: 'go', onkeydown: e => { if (e.key === 'Enter') chk(); }, 'aria-label': 'jawapan' }), fb = fbBox(), sc = h('span', { class: 'pill' });
   const next = () => { cur = gens[Math.floor(Math.random() * gens.length)](); qEl.innerHTML = cur.q; inp.value = ''; sc.textContent = streak >= 3 ? `✓ Selesai (streak ${streak})` : `Betul berturut: ${streak}/3`; };
   const chk = () => { if (!inp.value.trim()) { fb.innerHTML = ''; fb.append(h('div', { class: 'res bad' }, 'Taip jawapan dahulu.')); return; } const FM = { dec: [/^\d+$/, 'nombor desimal, cth 13'], bin: [/^[01]{1,8}$/, 'binari 0 dan 1 sahaja, cth 10110011'], hex: [/^[0-9a-f]{1,2}$/i, 'hex 0–9 dan A–F, cth 3F'] }[cur.k];
     if (!FM[0].test(norm(inp.value))) { fb.innerHTML = ''; fb.append(h('div', { class: 'res bad' }, 'Format jawapan: ' + FM[1])); return; }
-    const ok = cur.k === 'bin' ? parseInt(norm(inp.value), 2) === parseInt(cur.a, 2) : norm(inp.value) === norm(cur.a) || (cur.a.length === 8 && norm(inp.value) === cur.a); fb.innerHTML = ''; if (ok) { streak++; fb.append(h('div', { class: 'res ok' }, '✅ Betul')); if (streak >= 3) { passTask(id); fb.append(P('🎉 Tiga berturut-turut. Latihan selesai (boleh teruskan berlatih).')); } } else { streak = 0; fb.append(h('div', { class: 'res bad' }, `❌ Belum tepat. Jawapan: ${cur.a}`), P('Ingat: setiap lajur binari = 8, 4, 2, 1 dan satu digit hex = 4 bit.')); } next(); };
+    const ok = cur.k === 'bin' ? parseInt(norm(inp.value), 2) === parseInt(cur.a, 2) : norm(inp.value) === norm(cur.a) || (cur.a.length === 8 && norm(inp.value) === cur.a); fb.innerHTML = ''; if (ok) { streak++; fb.append(h('div', { class: 'res ok' }, '✅ Betul')); if (streak >= 3) { passTask(id); fb.append(P('🎉 Tiga berturut-turut. Latihan selesai (boleh teruskan berlatih).')); } } else { streak = 0; fb.append(h('div', { class: 'res bad' }, `❌ Belum tepat. Soalan tadi: ${cur.q} Jawapan: ${cur.k === 'hex' ? cur.a.toUpperCase() : cur.a}`), P('Kaedah: ' + cur.m)); } next(); };
   next();
   return card('', taskTag(), h('div', { html: '<b>Tukar nombor (taip jawapan). Perlu 3 betul berturut-turut</b>' }), qEl, h('div', { class: 'row' }, inp, h('button', { class: 'pri', onclick: chk }, 'Semak')), sc, fb);
 }
@@ -1656,7 +1656,7 @@ CH[0] = {
   }
 };
 
-/* ===== BAB 2: Nombor Binari & Hex (visual-first) ===== */
+/* ===== BAB 2: Nombor Binari & Hex (visual-first) v2 ===== */
 function bitBoard() {
   let w = 8; const bits = [0, 0, 0, 0, 1, 1, 0, 1]; // MSB first, start 13
   const root = h('div'), wsel = h('div', { class: 'row', style: 'justify-content:center' });
@@ -1664,19 +1664,21 @@ function bitBoard() {
   function val() { let v = 0; bits.slice(8 - w).forEach(b => v = v * 2 + b); return v; }
   function draw() {
     wsel.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', [4, 8][i] === w));
-    const sub = bits.slice(8 - w), v = val();
+    const sub = bits.slice(8 - w), v = val(), mx = 2 ** w - 1;
     root.innerHTML = '';
     const grid = h('div', { style: `display:grid;grid-template-columns:repeat(${w},minmax(0,1fr));gap:4px;max-width:${w * 44}px;margin:0 auto` });
-    sub.forEach((b, i) => grid.append(h('div', { class: 'mut', style: `text-align:center;font-size:12px;${b ? 'color:var(--ok);font-weight:700' : ''}` }, String(2 ** (w - 1 - i)))));
-    sub.forEach((b, i) => grid.append(h('button', { class: 'bit' + (b ? ' on' : ''), style: 'min-height:48px;width:100%;min-width:0;padding:0;margin:0', 'aria-pressed': b ? 'true' : 'false', 'aria-label': `bit bernilai ${2 ** (w - 1 - i)}`, onclick: () => { bits[8 - w + i] ^= 1; draw(); } }, String(b))));
+    sub.forEach((b, i) => grid.append(h('div', { class: 'mut', style: 'text-align:center;font-size:11px' }, 'bit ' + (w - 1 - i))));
+    sub.forEach((b, i) => grid.append(h('div', { style: `text-align:center;font-size:13px;${b ? 'color:var(--ok);font-weight:700' : 'color:var(--mut)'}` }, String(2 ** (w - 1 - i)))));
+    sub.forEach((b, i) => grid.append(h('button', { class: 'bit' + (b ? ' on' : ''), style: 'min-height:48px;width:100%;min-width:0;padding:0;margin:0', 'aria-pressed': b ? 'true' : 'false', 'aria-label': `bit ${w - 1 - i}, nilai tempat ${2 ** (w - 1 - i)}`, onclick: () => { bits[8 - w + i] ^= 1; draw(); } }, String(b))));
     sub.forEach((b, i) => grid.append(h('div', { style: 'text-align:center;font-size:12px;color:' + (b ? 'var(--ok)' : 'var(--mut)') }, b ? '+' + 2 ** (w - 1 - i) : '0')));
     for (let g = 0; g < w / 4; g++) {
       const nib = sub.slice(g * 4, g * 4 + 4).reduce((a, x) => a * 2 + x, 0);
-      grid.append(h('div', { style: `grid-column:span 4;text-align:center;border:2px solid var(--line);border-radius:10px;padding:4px;margin-top:4px` }, h('div', { class: 'mut', style: 'font-size:11px' }, 'hex'), h('b', { style: 'font-size:22px;font-family:monospace' }, nib.toString(16).toUpperCase())));
+      grid.append(h('div', { style: 'grid-column:span 4;text-align:center;border:2px solid var(--line);border-radius:10px;padding:4px;margin-top:4px' }, h('div', { class: 'mut', style: 'font-size:11px' }, 'digit hex'), h('b', { style: 'font-size:22px;font-family:monospace' }, nib.toString(16).toUpperCase())));
     }
     const terms = sub.map((b, i) => b ? 2 ** (w - 1 - i) : null).filter(x => x !== null);
-    root.append(grid, h('div', { style: 'text-align:center;margin:10px 0 4px;font-size:18px' }, h('b', {}, v + ' (desimal)'), h('span', { class: 'mut', style: 'font-size:14px' }, '   = ' + (terms.length ? terms.join(' + ') : '0'))));
-    root.append(svgBox(360, 34, () => srect(10, 8, 340, 18, { r: 6, f: '#26364a', st: COL.mut, sw: 1 }) + srect(10, 8, Math.max(0, 340 * v / (2 ** w - 1)), 18, { r: 6, f: COL.acc, st: 'none', sw: 0 }) + stext(180, 21, v + ' / ' + (2 ** w - 1), { a: 'middle', s: 11, b: 1, c: v / (2 ** w - 1) > .5 ? '#06202a' : COL.txt }), 'Bar nilai berbanding maksimum'));
+    root.append(grid, h('div', { style: 'text-align:center;margin:10px 0 4px;font-size:18px' }, h('b', {}, v + ' (desimal)'), h('div', { class: 'mut', style: 'font-size:14px' }, '= ' + (terms.length ? terms.join(' + ') : '0'))));
+    if (w === 8) root.append(h('div', { class: 'mut', style: 'text-align:center;font-size:14px;margin-bottom:6px' }, `Hex: 0x${v.toString(16).toUpperCase().padStart(2, '0')} = ${v >> 4} × 16 + ${v & 15} = ${v}`));
+    root.append(svgBox(360, 44, () => stext(180, 13, v + ' daripada ' + mx + ' (nilai maksimum ' + w + ' bit = 2' + (w === 4 ? '⁴' : '⁸') + ' − 1)', { a: 'middle', s: 12, c: COL.txt }) + srect(10, 22, 340, 16, { r: 6, f: '#26364a', st: COL.mut, sw: 1 }) + srect(10, 22, Math.max(0, 340 * v / mx), 16, { r: 6, f: COL.acc, st: 'none', sw: 0 }), 'Bar nilai berbanding maksimum'));
   }
   draw();
   return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Papan bit: ketuk bit untuk menghidupkan/mematikan</b>' }), wsel, root,
@@ -1686,98 +1688,109 @@ function bitBoard() {
 function decLab() {
   let n = 37, i = 0;
   const sl = h('input', { type: 'range', min: 0, max: 255, value: n, 'aria-label': 'nombor desimal 0 hingga 255' });
-  const cap = h('div', { class: 'callout', 'aria-live': 'polite' });
-  const next = h('button', { class: 'sm pri', onclick: () => { i = Math.min(8, i + 1); draw(); } }, 'Langkah seterusnya ▶'), rst = h('button', { class: 'sm', onclick: () => { i = 0; draw(); } }, '↺ Mula semula');
+  const lab = h('div', { style: 'text-align:center;font-size:20px;font-weight:700;margin:6px 0' }), cap = h('div', { class: 'callout', 'aria-live': 'polite' }), trail = h('div', { class: 'mut', style: 'font-size:14px;margin:6px 0;min-height:20px' });
+  const set = v => { n = Math.max(0, Math.min(255, v)); sl.value = n; i = 0; draw(); };
+  const nb = (t, d) => h('button', { class: 'sm', style: 'min-width:48px', onclick: () => set(n + d) }, t);
+  const next = h('button', { class: 'sm pri', onclick: () => { i = Math.min(8, i + 1); draw(); } }, 'Langkah seterusnya ▶'), end = h('button', { class: 'sm', onclick: () => { i = 8; draw(); } }, 'Terus ke akhir'), rst = h('button', { class: 'sm', onclick: () => { i = 0; draw(); } }, '↺ Semula');
+  function calc() { let rem = n; const dec = [], rems = []; for (let k = 0; k < 8; k++) { const pv = 2 ** (7 - k); rems.push(rem); if (rem >= pv) { dec.push(1); rem -= pv; } else dec.push(0); } return { dec, rems }; }
   const box = svgBox(360, 150, () => {
-    let rem = n; const dec = [], rems = [];
-    for (let k = 0; k < 8; k++) { const pv = 2 ** (7 - k); rems.push(rem); if (rem >= pv) { dec.push(1); rem -= pv; } else dec.push(0); }
-    let s = '';
+    const { dec, rems } = calc(); let s = '';
     for (let k = 0; k < 8; k++) {
       const x = 14 + k * 42, pv = 2 ** (7 - k), cur = k === i, done = k < i;
-      s += srect(x, 30, 38, 44, { r: 6, f: done ? (dec[k] ? '#1f5a3c' : '#26364a') : '#1b2a3a', st: cur ? COL.hi : (done && dec[k] ? COL.on : COL.mut), sw: cur ? 3 : 1.5 }) + stext(x + 19, 20, pv, { a: 'middle', s: 12, c: cur ? COL.hi : COL.mut, b: cur });
+      s += srect(x, 30, 38, 44, { r: 6, f: done ? (dec[k] ? '#1f5a3c' : '#26364a') : '#1b2a3a', st: cur ? COL.hi : (done && dec[k] ? COL.on : COL.mut), sw: cur ? 3 : 1.5 }) + stext(x + 19, 20, pv, { a: 'middle', s: 13, c: cur ? COL.hi : COL.mut, b: cur });
       s += stext(x + 19, 59, done ? dec[k] : '', { a: 'middle', s: 22, b: 1, c: dec[k] ? COL.on : COL.mut });
     }
-    const remNow = i < 8 ? rems[i] : rem;
-    s += stext(14, 100, 'Baki: ' + remNow, { s: 15, b: 1, c: COL.hi });
-    if (i < 8) { const pv = 2 ** (7 - i); s += stext(14, 124, `${remNow} ≥ ${pv} ?  →  ${remNow >= pv ? 'YA: tulis 1, tolak ' + pv + ' (baki ' + (remNow - pv) + ')' : 'TIDAK: tulis 0'}`, { s: 13, c: remNow >= pv ? COL.on : COL.mut }); }
-    else s += stext(14, 124, `Siap: ${n} = ${dec.join('')} (binari)`, { s: 15, b: 1, c: COL.on });
+    const remNow = i < 8 ? rems[i] : 0;
+    if (i < 8) { const pv = 2 ** (7 - i); s += stext(14, 100, 'Baki: ' + remNow, { s: 16, b: 1, c: COL.hi }) + stext(14, 126, `${remNow} ≥ ${pv} ?  →  ${remNow >= pv ? 'YA: tulis 1' : 'TIDAK: tulis 0'}`, { s: 14, c: remNow >= pv ? COL.on : COL.txt }); }
+    else s += stext(14, 100, `${n} = ${dec.slice(0, 4).join('')} ${dec.slice(4).join('')} (binari)`, { s: 16, b: 1, c: COL.on }) + stext(14, 126, `= 0x${n.toString(16).toUpperCase().padStart(2, '0')} (hex, kumpul 4-4)`, { s: 15, b: 1, c: COL.acc });
     return s;
   }, 'Penukaran desimal kepada binari langkah demi langkah');
-  function draw() { cap.innerHTML = i < 8 ? 'Mulakan dari nilai tempat terbesar (128). Jika baki <b>cukup</b> besar, tulis <b>1</b> dan tolak nilai itu; jika tidak, tulis <b>0</b>. Kemudian ke nilai tempat seterusnya.' : 'Tiada baki lagi. Semak: jumlahkan nilai tempat yang bertanda 1 = nombor asal.'; box.render(); next.disabled = i >= 8; }
-  sl.oninput = () => { n = +sl.value; i = 0; draw(); };
+  function draw() {
+    const { dec, rems } = calc(); lab.textContent = 'Nombor: ' + n;
+    cap.innerHTML = i < 8 ? 'Mulakan dari nilai tempat terbesar (128). Jika baki <b>cukup</b> besar, tulis <b>1</b> dan tolak nilai itu; jika tidak, tulis <b>0</b>. Kemudian ke nilai tempat seterusnya.' : 'Tiada baki lagi. Untuk hex: kumpul bit 4-4 dari kanan, kemudian tukar setiap kumpulan kepada satu digit. Jadi <b>desimal → binari → hex</b>.';
+    const steps = []; for (let k = 0; k < i; k++) if (dec[k]) steps.push(`${rems[k]} − ${2 ** (7 - k)} = ${rems[k] - 2 ** (7 - k)}`);
+    trail.textContent = 'Jejak tolak: ' + (steps.length ? steps.join(' · ') : (i ? 'tiada (nombor 0)' : '–'));
+    next.disabled = i >= 8; end.disabled = i >= 8; box.render();
+  }
+  sl.oninput = () => set(+sl.value);
   draw();
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Desimal → binari: tolak nilai tempat terbesar dahulu</b>' }), h('label', { class: 'l' }, 'Pilih nombor (0–255)'), sl, box, cap, h('div', { class: 'row', style: 'justify-content:center' }, rst, next));
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Desimal → binari → hex: tolak nilai tempat terbesar dahulu</b>' }), lab, h('div', { class: 'row', style: 'justify-content:center' }, nb('−10', -10), nb('−1', -1), nb('+1', 1), nb('+10', 10)), sl, box, trail, cap, h('div', { class: 'row', style: 'justify-content:center' }, rst, end, next));
 }
 
 function hexTiles() {
   let sel = 10;
-  const grid = h('div', { style: 'display:grid;grid-template-columns:repeat(8,1fr);gap:6px' }), info = h('div', { class: 'callout', 'aria-live': 'polite' });
+  const grid = h('div', { style: 'display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:300px;margin:0 auto' }), info = h('div', { class: 'callout', 'aria-live': 'polite' }), cells = h('div', { style: 'display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:260px;margin:10px auto 0' });
   function draw() {
-    grid.innerHTML = '';
-    for (let v = 0; v < 16; v++) grid.append(h('button', { class: 'sm' + (v === sel ? ' on' : ''), style: 'min-height:48px;padding:2px;font-family:monospace;font-size:18px', 'aria-label': 'hex ' + v.toString(16), onclick: () => { sel = v; draw(); } }, v.toString(16).toUpperCase()));
+    grid.innerHTML = ''; cells.innerHTML = '';
+    for (let v = 0; v < 16; v++) grid.append(h('button', { class: 'sm' + (v === sel ? ' on' : ''), style: 'min-height:48px;padding:2px;font-family:monospace;font-size:20px;min-width:0', 'aria-label': 'hex ' + v.toString(16), onclick: () => { sel = v; draw(); } }, v.toString(16).toUpperCase()));
+    [8, 4, 2, 1].forEach(p => { const on = sel & p; cells.append(h('div', { style: `text-align:center;border-radius:10px;padding:6px 0;border:2px solid ${on ? 'var(--ok)' : 'var(--line)'};background:${on ? 'rgba(74,222,128,.2)' : 'transparent'}` }, h('div', { style: 'font-family:monospace;font-size:22px;font-weight:700' }, on ? '1' : '0'), h('div', { class: 'mut', style: 'font-size:11px' }, 'nilai ' + p))); });
     info.innerHTML = `Hex <b style="font-size:20px">${sel.toString(16).toUpperCase()}</b> = binari <b style="font-size:20px;font-family:monospace">${bitstr(sel, 4)}</b> = desimal <b style="font-size:20px">${sel}</b>`;
   }
   draw();
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>16 digit hex = 16 corak 4 bit</b>' }), grid, info,
-    P('<span class="mut">Dua digit hex = 8 bit = 1 byte. Contoh: <code>A7</code> = A (1010) + 7 (0111) = 1010 0111.</span>'));
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>16 digit hex = 16 corak 4 bit</b>' }), grid, cells, info,
+    P('<span class="mut">Dua digit hex = 8 bit = 1 byte. Digit kiri bernilai 16 kali ganda: <code>0xB4</code> = 11 × 16 + 4 = 180. Awalan <code>0x</code> hanya menandakan “ini nombor hex”.</span>'));
 }
 
 function addLab2() {
   let A = 6, B = 7, st = 0;
   const sa = h('input', { type: 'range', min: 0, max: 15, value: A, 'aria-label': 'nombor A' }), sb = h('input', { type: 'range', min: 0, max: 15, value: B, 'aria-label': 'nombor B' });
+  const la = h('label', { class: 'l' }), lb = h('label', { class: 'l' });
   const cap = h('div', { class: 'callout', 'aria-live': 'polite' });
-  const nx = h('button', { class: 'sm pri', onclick: () => { st = Math.min(5, st + 1); draw(); } }, 'Lajur seterusnya ▶'), rs = h('button', { class: 'sm', onclick: () => { st = 0; draw(); } }, '↺ Mula semula');
+  const nx = h('button', { class: 'sm pri', onclick: () => { st = Math.min(5, st + 1); draw(); } }, 'Lajur seterusnya ▶'), rs = h('button', { class: 'sm', onclick: () => { st = 0; draw(); } }, '↺ Semula');
   function calc() {
-    const a = bitstr(A, 4).split('').map(Number), b = bitstr(B, 4).split('').map(Number), col = [], c = [0, 0, 0, 0, 0];
-    // index 0 = rightmost column
-    let carry = 0;
+    const a = bitstr(A, 4).split('').map(Number), b = bitstr(B, 4).split('').map(Number), col = []; let carry = 0;
     for (let k = 0; k < 4; k++) { const ab = a[3 - k], bb = b[3 - k], t = ab + bb + carry; col.push({ ab, bb, cin: carry, s: t & 1, co: t >> 1 }); carry = t >> 1; }
     return { col, carry };
   }
-  const box = svgBox(360, 190, () => {
+  const box = svgBox(360, 210, () => {
     const { col, carry } = calc(); const X = k => 275 - k * 50; let s = '';
-    s += stext(6, 42, 'bawa', { s: 11, c: COL.hi }) + stext(6, 82, 'A', { s: 13, b: 1 }) + stext(6, 117, 'B', { s: 13, b: 1 }) + stext(6, 173, 'hasil', { s: 11, c: COL.acc });
-    s += sline(40, 130, 305, 130, COL.mut, 2) + stext(40, 119, '+', { s: 16, b: 1 });
+    s += stext(6, 48, 'bawa', { s: 12, c: COL.hi }) + stext(6, 84, 'A', { s: 14, b: 1 }) + stext(6, 119, 'B', { s: 14, b: 1 }) + stext(6, 175, 'hasil', { s: 12, c: COL.acc });
+    s += sline(40, 132, 305, 132, COL.mut, 2) + stext(40, 119, '+', { s: 16, b: 1 });
+    s += `<rect x="${X(3) - 24}" y="22" width="${X(0) - X(3) + 48}" height="166" rx="10" fill="none" stroke="${COL.mut}" stroke-width="1.5" stroke-dasharray="5 4"/>` + stext((X(0) + X(3)) / 2, 204, 'muat dalam 4 bit', { a: 'middle', s: 12, c: COL.mut });
     for (let k = 0; k < 4; k++) {
       const x = X(k), done = k < st, cur = k === st - 1, c = col[k];
-      if (cur) s += srect(x - 22, 22, 44, 160, { r: 8, f: 'rgba(251,191,36,.10)', st: COL.hi, sw: 2 });
-      s += stext(x, 82, c.ab, { a: 'middle', s: 22, b: 1, c: wc(c.ab) }) + stext(x, 117, c.bb, { a: 'middle', s: 22, b: 1, c: wc(c.bb) });
-      if (done) { s += stext(x, 173, c.s, { a: 'middle', s: 24, b: 1, c: wc(c.s) }); if (c.cin) s += stext(x, 48, c.cin, { a: 'middle', s: 16, b: 1, c: COL.hi }); }
+      if (cur) s += srect(x - 22, 24, 44, 162, { r: 8, f: 'rgba(251,191,36,.10)', st: COL.hi, sw: 2 });
+      s += stext(x, 84, c.ab, { a: 'middle', s: 24, b: 1, c: wc(c.ab) }) + stext(x, 119, c.bb, { a: 'middle', s: 24, b: 1, c: wc(c.bb) });
+      if (done) { s += stext(x, 175, c.s, { a: 'middle', s: 26, b: 1, c: wc(c.s) }); if (c.co) s += stext(X(k + 1), 50, '1', { a: 'middle', s: 18, b: 1, c: COL.hi }); }
     }
-    if (st >= 4) { s += stext(X(4), 173, carry, { a: 'middle', s: 24, b: 1, c: carry ? COL.hi : COL.off }) ; if (carry) s += srect(X(4) - 22, 150, 44, 32, { r: 8, f: 'none', st: COL.bad, sw: 2 }); }
+    if (st >= 5) { if (carry) s += srect(X(4) - 22, 150, 44, 38, { r: 8, f: 'rgba(248,113,113,.15)', st: COL.bad, sw: 2 }) + stext(X(4), 175, '1', { a: 'middle', s: 26, b: 1, c: COL.bad }) + stext(X(4), 204, 'hilang', { a: 'middle', s: 12, c: COL.bad }); }
     const tot = A + B;
-    s += stext(312, 82, '= ' + A, { s: 12, c: COL.mut }) + stext(312, 117, '= ' + B, { s: 12, c: COL.mut }) + (st >= 4 ? stext(312, 173, '= ' + (tot & 15), { s: 12, b: 1, c: COL.acc }) : '');
+    s += stext(310, 84, '= ' + A, { s: 13, c: COL.mut }) + stext(310, 119, '= ' + B, { s: 13, c: COL.mut }) + (st >= 5 ? stext(310, 175, '= ' + (tot & 15), { s: 13, b: 1, c: COL.acc }) : '');
     return s;
   }, 'Penambahan binari 4-bit lajur demi lajur');
   function draw() {
-    A = +sa.value; B = +sb.value; const { col, carry } = calc(), tot = A + B;
+    A = +sa.value; B = +sb.value; la.textContent = 'A = ' + A + ' (' + bitstr(A, 4) + ')'; lb.textContent = 'B = ' + B + ' (' + bitstr(B, 4) + ')';
+    const { col, carry } = calc(), tot = A + B;
     if (st >= 1 && st <= 4) { const c = col[st - 1]; cap.innerHTML = `<b>Lajur ${st} (dari kanan):</b> ${c.ab} + ${c.bb} + bawa ${c.cin} = ${c.ab + c.bb + c.cin} → tulis <b>${c.s}</b>${c.co ? ', <b>bawa 1</b> ke lajur kiri' : ', tiada bawa'}.`; }
     else if (st === 0) cap.innerHTML = 'Tukar A dan B dengan slider, kemudian tekan “Lajur seterusnya”. Tambah dari lajur paling kanan; jika jumlah lajur ialah 2 atau 3, tulis 0 atau 1 dan <b>bawa 1</b> ke kiri.';
-    else cap.innerHTML = carry ? `Hasil benar ialah ${tot} (${bitstr(tot, 5)}, perlu 5 bit), tetapi hanya <b>4 bit</b> tersedia. Bit bawa terakhir hilang, jadi nilai disimpan ialah <b>${tot & 15}</b> (${tot} − 16). Ini dipanggil <b>overflow</b>.` : `Hasil: ${A} + ${B} = ${tot} = ${bitstr(tot, 4)}. Semua muat dalam 4 bit.`;
-    nx.disabled = st >= 5; if (st === 4) nx.textContent = 'Bawa terakhir ▶'; else nx.textContent = 'Lajur seterusnya ▶'; box.render();
+    else cap.innerHTML = carry ? `Hasil benar ${A} + ${B} = ${tot} (${bitstr(tot, 5)}) memerlukan 5 bit, tetapi hanya <b>4 bit</b> tersedia. Bit ke-5 (dipanggil <b>carry-out</b>) hilang, jadi nilai disimpan ialah <b>${tot & 15}</b> (${tot} − 16). Ini <b>overflow</b>.` : `Hasil: ${A} + ${B} = ${tot} = ${bitstr(tot, 4)}. Semua muat dalam 4 bit, tiada carry-out.`;
+    nx.disabled = st >= 5; nx.textContent = st === 4 ? 'Hasil akhir ▶' : 'Lajur seterusnya ▶'; box.render();
   }
   sa.oninput = sb.oninput = () => { st = 0; draw(); };
   draw();
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Tambah binari: lajur demi lajur dengan bawa</b>' }), h('label', { class: 'l' }, 'A (0–15)'), sa, h('label', { class: 'l' }, 'B (0–15)'), sb, box, cap, h('div', { class: 'row', style: 'justify-content:center' }, rs, nx));
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>Tambah binari: lajur demi lajur dengan bawa</b>' }), la, sa, lb, sb, box, cap, h('div', { class: 'row', style: 'justify-content:center' }, rs, nx));
 }
 
 function wrapLab() {
-  let v = 13;
+  let v = 13, prev = 13, step = 0, reset = false;
   const cap = h('div', { class: 'callout', 'aria-live': 'polite' });
+  const pos = k => { const an = -Math.PI / 2 + k * Math.PI / 8; return [180 + 92 * Math.cos(an), 120 + 92 * Math.sin(an)]; };
   const box = svgBox(360, 250, () => {
-    const cx = 180, cy = 120, R = 92; let s = '';
-    for (let k = 0; k < 16; k++) {
-      const an = -Math.PI / 2 + k * Math.PI / 8, x = cx + R * Math.cos(an), y = cy + R * Math.sin(an), on = k === v;
-      s += `<circle cx="${x}" cy="${y}" r="${on ? 17 : 13}" fill="${on ? COL.acc : '#26364a'}" stroke="${k === 0 ? COL.hi : COL.mut}" stroke-width="${k === 0 ? 3 : 1.5}"/>` + stext(x, y + 4, k, { a: 'middle', s: on ? 13 : 11, b: on, c: on ? '#06202a' : COL.txt });
-    }
-    s += stext(cx, cy - 6, bitstr(v, 4), { a: 'middle', s: 24, b: 1, c: COL.acc }) + stext(cx, cy + 16, 'desimal ' + v, { a: 'middle', s: 12, c: COL.mut });
-    s += stext(cx, 236, 'Cincin kuning = 0: selepas 15, kembali ke 0', { a: 'middle', s: 11, c: COL.hi });
+    let s = '';
+    if (step && !reset) { const [x1, y1] = pos(prev), [x2, y2] = pos(v); s += `<path d="M${x1} ${y1} Q180 120 ${x2} ${y2}" fill="none" stroke="${COL.hi}" stroke-width="2.5" stroke-dasharray="5 4"/>`; }
+    for (let k = 0; k < 16; k++) { const [x, y] = pos(k), on = k === v; s += `<circle cx="${x}" cy="${y}" r="${on ? 17 : 13}" fill="${on ? COL.acc : '#26364a'}" stroke="${k === 0 ? COL.hi : (k === prev && step && !reset ? COL.hi : COL.mut)}" stroke-width="${k === 0 || (k === prev && step && !reset) ? 3 : 1.5}"/>` + stext(x, y + 4, k, { a: 'middle', s: on ? 13 : 12, b: on, c: on ? '#06202a' : COL.txt }); }
+    s += stext(180, 118, bitstr(v, 4), { a: 'middle', s: 24, b: 1, c: COL.acc }) + stext(180, 140, 'desimal ' + v, { a: 'middle', s: 13, c: COL.mut }) + stext(180, 240, 'Cincin kuning: 0 (selepas 15) dan nilai sebelum ini', { a: 'middle', s: 12, c: COL.hi });
     return s;
   }, 'Pembilang 4-bit berpusing 0 hingga 15');
-  function draw() { box.render(); cap.innerHTML = v === 0 ? 'Nilai kembali ke <b>0000</b>. Dalam 4 bit, 1111 + 1 = 10000, tetapi bit ke-5 tidak ada tempat, jadi hanya 0000 tersimpan. Inilah <b>wrap-around</b>.' : `Nilai semasa <b>${bitstr(v, 4)}</b> = ${v}. Tekan +1 dan perhatikan apa berlaku selepas 15.`; }
-  const add = n => h('button', { class: 'sm' + (n === 1 ? ' pri' : ''), onclick: () => { v = (v + n) % 16; draw(); } }, '+' + n);
+  function draw() {
+    box.render();
+    if (reset) cap.innerHTML = 'Disetkan semula ke <b>0000</b>. Tekan +1, +3 atau +5 dan lihat apa berlaku bila nilai melepasi 15.';
+    else if (!step) cap.innerHTML = `Nilai semasa <b>${bitstr(v, 4)}</b> = ${v}. Tekan +1, +3 atau +5. Cuba cukupkan sehingga melepasi 15.`;
+    else { const t = prev + step; cap.innerHTML = t > 15 ? `${prev} + ${step} = ${t}, tetapi 4 bit hanya ada 0–15. Bit ke-5 hilang: ${t} − 16 = <b>${v}</b> (${bitstr(v, 4)}). Inilah <b>wrap-around</b>.` : `${prev} + ${step} = <b>${v}</b> (${bitstr(v, 4)}). Masih dalam 0–15, jadi tiada wrap.`; }
+  }
+  const add = n => h('button', { class: 'sm' + (n === 1 ? ' pri' : ''), onclick: () => { prev = v; step = n; reset = false; v = (v + n) % 16; draw(); } }, '+' + n);
   draw();
-  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>4 bit hanya ada 16 nilai: kemudian berpusing semula</b>' }), box, cap, h('div', { class: 'row', style: 'justify-content:center' }, add(1), add(3), add(5), h('button', { class: 'sm', onclick: () => { v = 0; draw(); } }, '↺ 0')));
+  return card('lab vis', h('span', { class: 'tag n' }, 'Visual'), h('div', { html: '<b>4 bit hanya ada 16 nilai: kemudian berpusing semula</b>' }), box, cap, h('div', { class: 'row', style: 'justify-content:center' }, add(1), add(3), add(5), h('button', { class: 'sm', onclick: () => { v = 0; prev = 0; step = 0; reset = true; draw(); } }, '↺ 0')));
 }
 
 CH[1] = {
@@ -1786,27 +1799,31 @@ CH[1] = {
       callout('<b>Selepas bab ini, awak boleh:</b><ol style="margin:6px 0 0 18px;padding:0"><li>menukar antara binari, desimal dan hex;</li><li>menambah dua nombor binari dengan bawa (carry);</li><li>menerangkan apa jadi bila hasil tak muat dalam bilangan bit yang ada (overflow).</li></ol>'),
       P('Dalam Bab 1, kita lihat satu wayar hanya boleh jadi <b>0</b> atau <b>1</b>. Satu wayar = satu <b>bit</b>. Untuk mewakili nombor lebih besar, kita guna banyak wayar bersama-sama: <b>8 bit = 1 byte</b>. Nombor yang ditulis dengan digit 0 dan 1 sahaja dipanggil <b>binari</b>.'),
       tbl(['Bilangan bit', '1', '2', '3', '4', '8', 'n'], [['Bilangan nilai berbeza', '2', '4', '8', '16', '256', '2ⁿ']]),
-      quiz('c1s1', 'Berapa bit minimum untuk mewakili 100 nilai berbeza (0–99)?', ['5', '6', '7', '8'], 2, '2⁶ = 64 (kurang daripada 100), 2⁷ = 128 (cukup). Jadi 7 bit.', 'Cari kuasa 2 pertama yang ≥ 100.'),
+      quiz('c1ns1', 'Berapa bit minimum untuk mewakili 100 nilai berbeza (0–99)?', ['5', '6', '7', '8'], 2, '2⁶ = 64 (kurang daripada 100), 2⁷ = 128 (cukup). Jadi 7 bit.', 'Cari kuasa 2 pertama yang ≥ 100.'),
       H2('Membaca nombor binari', '👁️'),
       P('Dalam desimal, setiap lajur bernilai 1, 10, 100… (kuasa 10). Dalam binari, setiap lajur bernilai <b>kuasa 2</b>: 1, 2, 4, 8, 16… dari kanan. Nilai nombor = jumlah nilai lajur yang bertanda <b>1</b>.'), bitBoard(),
-      quiz('c1q1', 'Ramal: bit lajur 8, 2 dan 1 dihidupkan (4 mati). Berapa nilai desimal?', ['10', '11', '13', '14'], 1, '8 + 2 + 1 = 11 (binari 1011).', 'Jumlahkan hanya lajur yang bertanda 1.'),
-      quiz('c1q2', 'Berapa nilai berbeza yang boleh disimpan oleh 4 bit?', ['4', '8', '16', '32'], 2, '2⁴ = 16 nilai (0 hingga 15).', 'Gunakan 2ⁿ.'),
-      H2('Dari desimal ke binari', '🔁'),
-      P('Untuk menukar sebaliknya, mula dengan nilai lajur terbesar dan tanya: “adakah baki cukup besar?”'), decLab(),
-      quiz('c1q5', 'Tukar 20 kepada binari 8-bit. Mana betul?', ['00010100', '00011000', '00010010', '00101000'], 0, '20 = 16 + 4, jadi lajur 16 dan 4 ialah 1: 0001 0100.', 'Cari nilai tempat yang jumlahnya 20.'),
+      P('Bit paling kiri dipanggil <b>MSB</b> (most significant bit, paling bernilai) dan paling kanan <b>LSB</b> (least significant bit). Setiap bit ada <b>indeks</b>: bit 0 ialah LSB. Dalam Verilog nanti, <code>a[3]</code> bermaksud “bit nombor 3 bagi a” (lajur bernilai 8).'),
+      quiz('c1nq1', 'Ramal: lajur 8, 2 dan 1 dihidupkan (lajur 4 mati). Berapa nilai desimal?', ['10', '11', '13', '14'], 1, '8 + 2 + 1 = 11 (binari 1011).', 'Jumlahkan hanya lajur yang bertanda 1.'),
+      quiz('c1nq2', 'Apakah nilai maksimum yang boleh disimpan oleh 8 bit?', ['128', '255', '256', '512'], 1, '8 bit ada 2⁸ = 256 nilai, bermula dari 0, jadi nilai terbesar ialah 256 − 1 = 255 (1111 1111).', 'Ingat: bermula dari 0, bukan 1.'),
+      H2('Dari desimal ke binari dan hex', '🔁'),
+      P('Untuk menukar sebaliknya, mula dengan nilai lajur terbesar dan tanya: “adakah baki cukup besar?” Selepas dapat binari, hex diperoleh dengan mengumpul bit 4-4.'), decLab(),
+      quiz('c1nq5', 'Tukar 20 kepada binari 8-bit. Mana betul?', ['00010100', '00011000', '00010010', '00101000'], 0, '20 = 16 + 4, jadi lajur 16 dan 4 ialah 1: 0001 0100.', 'Cari nilai tempat yang jumlahnya 20.'),
       H2('Hex: tulisan ringkas untuk binari', '🔣'),
       P('Binari panjang susah dibaca. Satu digit <b>hex</b> (asas 16) mewakili tepat <b>4 bit</b>. Digit hex: 0–9, kemudian A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Ketuk digit untuk lihat corak bitnya.'), hexTiles(),
-      quiz('c1s2', 'Satu digit hex mewakili berapa bit?', ['2', '3', '4', '8'], 2, '16 = 2⁴, jadi 1 digit hex = 4 bit; 2 digit hex = 1 byte.', 'Berapa nilai berbeza dalam satu digit hex (0–F)?'),
-      quiz('c1q3', '<code>0xB4</code> dalam binari ialah…', ['1011 0100', '1011 0010', '0100 1011', '1101 0100'], 0, 'B = 1011, 4 = 0100. Sambung: 1011 0100.', 'Tukar setiap digit hex kepada 4 bit.'),
-      P('Dalam Verilog, nombor ditulis sebagai <b>lebar&apos;asas nilai</b>: <code>4\'b1010</code> = 4 bit, binari 1010; <code>8\'hFF</code> = 8 bit, hex FF (semua 1).'),
-      convQuiz('c1t1'),
+      quiz('c1ns2', 'Satu digit hex mewakili berapa bit?', ['2', '3', '4', '8'], 2, '16 = 2⁴, jadi 1 digit hex = 4 bit; 2 digit hex = 1 byte.', 'Berapa nilai berbeza dalam satu digit hex (0–F)?'),
+      quiz('c1nq3', '<code>0xB4</code> dalam binari ialah…', ['1011 0100', '1011 0010', '0100 1011', '1101 0100'], 0, 'B = 1011, 4 = 0100. Sambung: 1011 0100.', 'Tukar setiap digit hex kepada 4 bit.'),
+      P('Dalam Verilog, nombor ditulis sebagai <b>lebar\'asas nilai</b>: <code>4\'b1010</code> = 4 bit, binari 1010; <code>8\'hFF</code> = 8 bit, hex FF (semua 1).'),
+      quiz('c1nv1', 'Apakah maksud <code>8\'hA5</code> dalam Verilog?', ['8 bit, nilai hex A5 (1010 0101)', '8 bit, nilai desimal 5', 'A5 bit, nilai 8', '16 bit, nilai hex A5'], 0, '8 = lebar (bit), h = hex, A5 = nilai: 1010 0101.', 'Baca dari kiri: lebar, asas, nilai.'),
+      convQuiz('c1nt1'),
       H2('Tambah dalam binari', '➕'),
       P('Hanya ada 4 kes untuk dua bit: <code>0+0=0</code>, <code>0+1=1</code>, <code>1+0=1</code>, <code>1+1=10</code> (tulis <b>0</b>, bawa <b>1</b>). Dengan bawa masuk dari lajur kanan, jumlah satu lajur boleh jadi 0 hingga 3.'), addLab2(),
-      quiz('c1q4', 'Dalam satu lajur binari, 1 + 1 + (bawa 1) = 3. Apa yang ditulis dan dibawa?', ['tulis 3, bawa 0', 'tulis 1, bawa 1', 'tulis 0, bawa 1', 'tulis 1, bawa 0'], 1, '3 = binari 11: tulis 1, bawa 1.', 'Tukar 3 kepada binari dua digit.'),
+      quiz('c1nq4', 'Dalam satu lajur binari, 1 + 1 + (bawa 1) = 3. Apa yang ditulis dan dibawa?', ['tulis 3, bawa 0', 'tulis 1, bawa 1', 'tulis 0, bawa 1', 'tulis 1, bawa 0'], 1, '3 = binari 11: tulis 1, bawa 1.', 'Tukar 3 kepada binari dua digit.'),
+      quiz('c1nq7', 'Kira dalam 4 bit: <code>0111 + 0101</code> (7 + 5). Apa hasilnya?', ['1100', '1010', '0010', '10010'], 0, '7 + 5 = 12 = 1100. Muat dalam 4 bit, tiada carry-out.', 'Tambah dari kanan: 1+1 = 10 (tulis 0, bawa 1)…'),
       H2('Bila hasil tak muat?', '🔄'),
-      P('Litar sebenar ada bilangan bit tetap. Jika hasil memerlukan lebih bit, bit yang lebih <b>hilang</b>, dan nilai berpusing semula dari 0. Ini sebab pembilang (counter) 4-bit kembali ke 0 selepas 15.'), wrapLab(),
-      quiz('c1q6', 'Pembilang 4-bit bernilai 1101 (13). Selepas +4, apa nilainya?', ['17', '1', '0', '15'], 1, '13 + 4 = 17, tetapi 4 bit hanya simpan 17 − 16 = 1 (0001).', 'Tolak 16 jika hasil melebihi 15.'),
-      callout('<b>Ringkasan Bab 2:</b><ul style="margin:6px 0 0 18px;padding:0"><li>n bit ada 2ⁿ nilai; nilai binari = jumlah lajur bertanda 1.</li><li>1 digit hex = 4 bit; 2 digit hex = 1 byte.</li><li>Tambah binari: jumlah lajur 2 → tulis 0 bawa 1; 3 → tulis 1 bawa 1.</li><li>Jika hasil tak muat, bit lebihan hilang (overflow, wrap-around).</li></ul>'));
+      P('Litar sebenar ada bilangan bit tetap. Jika hasil memerlukan lebih bit, bit yang lebih <b>hilang</b>, dan nilai berpusing semula dari 0. Ini sebab pembilang (counter) 4-bit kembali ke 0 selepas 15. Dalam software kita lihat perkara sama: <code>uint8_t x = 255; x++;</code> menjadikan x = 0. Dalam Verilog, <code>wire [3:0] s = a + b;</code> hanya menyimpan 4 bit terendah hasil.'), wrapLab(),
+      quiz('c1nq6', 'Pembilang 4-bit bernilai 1101 (13). Selepas +4, apa nilainya?', ['17', '1', '0', '15'], 1, '13 + 4 = 17, tetapi 4 bit hanya simpan 17 − 16 = 1 (0001).', 'Tolak 16 jika hasil melebihi 15.'),
+      quiz('c1nq8', 'Kira dalam 4 bit: <code>1001 + 1000</code> (9 + 8). Apa nilai yang disimpan?', ['17', '0001', '1001', '10001'], 1, '9 + 8 = 17 (10001) perlukan 5 bit. Bit ke-5 hilang, tinggal 0001.', 'Hasil 5 bit: buang bit paling kiri.'),
+      callout('<b>Ringkasan Bab 2:</b><ul style="margin:6px 0 0 18px;padding:0"><li>n bit ada 2ⁿ nilai (0 hingga 2ⁿ − 1); nilai binari = jumlah lajur bertanda 1.</li><li>1 digit hex = 4 bit; 2 digit hex = 1 byte. Desimal → binari → hex.</li><li>Tambah binari: jumlah lajur 2 → tulis 0 bawa 1; 3 → tulis 1 bawa 1.</li><li>Jika hasil tak muat, bit lebihan (carry-out) hilang: overflow, wrap-around.</li></ul>'));
   }
 };
 
